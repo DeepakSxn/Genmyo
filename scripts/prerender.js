@@ -36,6 +36,8 @@ const routes = [
   "/reflection-questions/overwhelmed",
   "/reflection-questions/after-rejection",
   "/privacy",
+  "/crisis",
+  "/faq",
 
   // Cluster 1
   "/ai-journaling-vs-therapy",

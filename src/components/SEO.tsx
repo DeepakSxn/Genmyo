@@ -27,10 +27,17 @@ export const SEO = ({
   const routePath = canonical || location.pathname;
   const canonicalUrl = `${siteUrl}${routePath.startsWith("/") ? "" : "/"}${routePath}`;
 
+  // Avoid "… | GenMyo | GenMyo" when a page title already carries the brand suffix
+  const documentTitle = !title
+    ? "GenMyo"
+    : /\|\s*GenMyo\s*$/i.test(title)
+      ? title
+      : `${title} | GenMyo`;
+
   return (
     <Helmet>
       {/* Standard metadata tags */}
-      <title>{title ? `${title} | GenMyo` : "GenMyo"}</title>
+      <title>{documentTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonicalUrl} />
 

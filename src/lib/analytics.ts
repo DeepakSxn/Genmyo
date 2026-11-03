@@ -26,11 +26,17 @@ export type CtaButtonLocation =
   | "content"
   | "unknown";
 
+/** Only production traffic is sent to GA4 (keeps dev/preview out of reports). */
+export function isProductionAnalyticsHost(): boolean {
+  if (typeof window === "undefined") return false;
+  return /^(www\.)?genmyo\.ai$/.test(window.location.hostname);
+}
+
 export function initGA() {
   if (typeof window === "undefined") return;
 
   if (!window._gaInitialized) {
-    if (typeof window.gtag !== "function") {
+    if (typeof window.gtag !== "function" && isProductionAnalyticsHost()) {
       const script = document.createElement("script");
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
