@@ -85,16 +85,6 @@ const IDX = Object.fromEntries(BEAT_ORDER.map((b, i) => [b, i])) as Record<
   number
 >;
 
-const BEAT_CRUMB: Record<BeatId, string> = {
-  name: "Name",
-  country: "Country",
-  whatsapp: "Number",
-  email: "Email",
-  dob: "Birthday",
-  context: "Today",
-  terms: "Agree",
-};
-
 type JoinConversationProps = {
   formData: JoinFormFields;
   errors: Partial<Record<keyof JoinFormFields, string>>;
@@ -769,68 +759,6 @@ export function JoinConversation({
         </p>
       </header>
 
-      <div className="flex w-full items-center justify-center gap-3 sm:gap-6">
-        <nav
-          aria-label="Form progress"
-          className="flex h-[min(82svh,780px)] min-h-[520px] w-[4.5rem] shrink-0 flex-col py-10 sm:w-[5.5rem]"
-        >
-          <ol className="flex h-full flex-col">
-            {BEAT_ORDER.map((beat, i) => {
-              const done = finale || i < displayIndex;
-              const active = !finale && i === displayIndex;
-              const last = i === BEAT_ORDER.length - 1;
-              const label = BEAT_CRUMB[beat];
-              const row = (
-                <>
-                  <span className="flex h-full flex-col items-center">
-                    <span
-                      aria-current={active ? "step" : undefined}
-                      className={
-                        done || active
-                          ? "block h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C1A16]"
-                          : "block h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C1A16]/20"
-                      }
-                    />
-                    {!last && (
-                      <span
-                        aria-hidden
-                        className={`my-1 w-px flex-1 ${done ? "bg-[#1C1A16]/35" : "bg-[#1C1A16]/12"}`}
-                      />
-                    )}
-                  </span>
-                  <span
-                    className={`pt-0.5 text-[10px] leading-none tracking-wide ${
-                      active
-                        ? "text-[#1C1A16]"
-                        : done
-                          ? "text-[#1C1A16]/45"
-                          : "text-[#1C1A16]/25"
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </>
-              );
-              return (
-                <li key={beat} className={`flex min-h-0 ${last ? "" : "flex-1"}`}>
-                  {done && !finale ? (
-                    <button
-                      type="button"
-                      onClick={() => startEdit(beat)}
-                      aria-label={`Edit ${label}`}
-                      className="flex h-full gap-2.5 text-left"
-                    >
-                      {row}
-                    </button>
-                  ) : (
-                    <div className="flex h-full gap-2.5">{row}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-
       {/* entrance + idle float */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 48, scale: 0.94 }}
@@ -911,7 +839,7 @@ export function JoinConversation({
                 ? undefined
                 : { rotateX: rotX, rotateY: rotY, transformPerspective: 1000 }
             }
-            className="relative h-[min(82svh,780px)] min-h-[520px] w-[min(calc(100vw-6.5rem),340px)] rounded-[48px] bg-[#0a0a0a] p-[9px] shadow-[0_0_0_2px_#1f1f1f,0_28px_56px_-18px_rgba(0,0,0,0.55)]"
+            className="relative h-[min(82svh,780px)] min-h-[520px] w-[min(100vw-32px,340px)] rounded-[48px] bg-[#0a0a0a] p-[9px] shadow-[0_0_0_2px_#1f1f1f,0_28px_56px_-18px_rgba(0,0,0,0.55)]"
             role="region"
             aria-label="Join The Mirror on WhatsApp"
           >
@@ -1477,7 +1405,6 @@ export function JoinConversation({
         </motion.div>
         </div>
       </motion.div>
-      </div>
 
       <JoinHowItWorks />
     </div>
