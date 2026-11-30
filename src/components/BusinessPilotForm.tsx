@@ -76,8 +76,9 @@ function togglePhrase(current: string, phrase: string) {
 }
 
 /**
- * B2B pilot enquiry — mailto handoff until a CRM/calendar is wired.
- * Captures UTMs from the URL into the email body.
+ * B2B pilot enquiry - server POST /api/business-pilot (Resend).
+ * `business_pilot_submit` fires only after HTTP 200.
+ * Off-site UTMs from the URL are included in the email body (not in GA).
  */
 export function BusinessPilotForm({
   defaultTrustPack = false,
@@ -164,7 +165,7 @@ export function BusinessPilotForm({
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step < STEPS.length - 1) {
       goNext();
@@ -183,44 +184,69 @@ export function BusinessPilotForm({
     setSubmitting(true);
 
     const d = result.data;
-    const subject = d.trustPack
-      ? `Pilot + trust pack · ${d.company}`
-      : `Pilot call · ${d.company}`;
-    const body = [
-      "GenMyo for Business enquiry",
-      "",
-      `Name: ${d.name}`,
-      `Work email: ${d.email}`,
-      `Company: ${d.company}`,
-      `Headcount: ${d.headcount}`,
-      `Country: ${d.country}`,
-      d.hope ? `Hoping to solve: ${d.hope}` : null,
-      `Trust pack: ${d.trustPack ? "yes" : "no"}`,
-      utmBlob(),
-    ]
-      .filter(Boolean)
-      .join("\n");
 
+    // Intent signal (always) - conversion only after server 200
     trackGAEvent("business_form_submit", {
       page_path: "/for-business",
       trust_pack: d.trustPack,
       headcount_band: d.headcount,
     });
-    if (d.trustPack) {
-      trackGAEvent("business_trust_pack_request", {
-        page_path: "/for-business",
+
+    try {
+      const res = await fetch("/api/business-pilot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: d.name,
+          email: d.email,
+          company: d.company,
+          headcount: d.headcount,
+          country: d.country,
+          hope: d.hope || "",
+          trustPack: d.trustPack,
+          utm: utmBlob(),
+        }),
       });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload?.error || "Could not submit");
+      }
+
+      trackGAEvent("business_pilot_submit", {
+        page_path: "/for-business",
+        trust_pack: d.trustPack,
+        headcount_band: d.headcount,
+      });
+      if (d.trustPack) {
+        trackGAEvent("business_trust_pack_request", {
+          page_path: "/for-business",
+        });
+      }
+
+      const bookingUrl =
+        typeof payload?.booking_url === "string" && payload.booking_url
+          ? payload.booking_url
+          : "";
+
+      toast({
+        title: "Request received",
+        description: bookingUrl
+          ? "Opening a booking link so you can pick a pilot call slot."
+          : `We'll reply at ${d.email} with a pilot call slot.`,
+      });
+
+      if (bookingUrl) {
+        window.open(bookingUrl, "_blank", "noopener,noreferrer");
+      }
+    } catch (err) {
+      console.error(err);
+      toast({
+        title: "Something went wrong",
+        description: `Please email ${ADMIN_EMAIL} directly and we'll help.`,
+      });
+    } finally {
+      setSubmitting(false);
     }
-
-    window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-
-    toast({
-      title: "Opening your email app",
-      description: `Send to ${ADMIN_EMAIL} and we'll reply with a pilot call slot.`,
-    });
-    setSubmitting(false);
   };
 
   const field =

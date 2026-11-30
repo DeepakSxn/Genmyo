@@ -148,16 +148,16 @@ const RESULTS: Record<string, WeatherResult> = {
 const quizSchema = {
   "@context": "https://schema.org",
   "@type": "Quiz",
-  "@id": "https://genmyo.ai/quiz#quiz",
-  "name": "What's your inner weather? — GenMyo Self-Reflection Quiz",
+  "@id": "https://www.genmyo.ai/quiz#quiz",
+  "name": "What's your inner weather? - GenMyo Self-Reflection Quiz",
   "description": "Six gentle questions to help you understand what emotional state or load you're carrying right now.",
   "educationalUse": "Self Reflection & Inner Wellness",
   "about": {
     "@type": "Thing",
     "name": "Inner Wellness & Self-Awareness",
   },
-  "provider": { "@id": "https://genmyo.ai/#organization" },
-  "isPartOf": { "@id": "https://genmyo.ai/#website" },
+  "provider": { "@id": "https://www.genmyo.ai/#organization" },
+  "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
 };
 
 const Quiz = () => {
@@ -248,7 +248,7 @@ const Quiz = () => {
   return (
     <Layout>
       <SEO
-        title="What's Your Inner Weather? — 2-Min Reflection Quiz | GenMyo"
+        title="What's Your Inner Weather? - 2-Min Reflection Quiz | GenMyo"
         description="Six quiet questions. No diagnosis, no scores. Discover your current inner weather pattern and find where to begin your reflection."
         jsonSchema={quizSchema}
       />
@@ -412,8 +412,8 @@ const Quiz = () => {
 
                 <p className="text-sm text-[#4A443C] max-w-md mx-auto mb-6 leading-relaxed">
                   {generation
-                    ? `Save your details once—your ${currentResult.name} profile and your life stage (${generation}) travel with you so the first WhatsApp question isn't generic.`
-                    : `Save your details once—your ${currentResult.name} profile travels with you so the first WhatsApp question isn't generic.`}
+                    ? `Save your details once-your ${currentResult.name} profile and your life stage (${generation}) travel with you so the first WhatsApp question isn't generic.`
+                    : `Save your details once-your ${currentResult.name} profile travels with you so the first WhatsApp question isn't generic.`}
                 </p>
 
                 <Link
@@ -426,7 +426,7 @@ const Quiz = () => {
                 </Link>
 
                 <p className="text-xs text-[#8B8378] mt-4">
-                  Non-clinical. Private. About two minutes—no app download.
+                  Non-clinical. Private. About two minutes-no app download.
                 </p>
 
                 <button

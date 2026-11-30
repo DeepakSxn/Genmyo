@@ -11,30 +11,30 @@ const HowItWorks = () => {
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "@id": "https://genmyo.ai/how-it-works#howto",
+    "@id": "https://www.genmyo.ai/how-it-works#howto",
     "name": "How to Reflect with The Mirror Project by GenMyo",
     "description": "A 3-step, 2-minute guided reflection entirely on WhatsApp to help you build clarity and resilience.",
-    "provider": { "@id": "https://genmyo.ai/#organization" },
-    "isPartOf": { "@id": "https://genmyo.ai/#website" },
+    "provider": { "@id": "https://www.genmyo.ai/#organization" },
+    "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
     "totalTime": "PT2M",
     "step": [
       {
         "@type": "HowToStep",
         "name": "Send one message",
         "text": "Open WhatsApp using our link and send the prefilled message to start your reflection session.",
-        "url": "https://genmyo.ai/join"
+        "url": "https://www.genmyo.ai/join"
       },
       {
         "@type": "HowToStep",
         "name": "Answer a few honest questions",
         "text": "Reflect on one prompt at a time. The session is guided slowly, taking about 2 minutes.",
-        "url": "https://genmyo.ai/join"
+        "url": "https://www.genmyo.ai/join"
       },
       {
         "@type": "HowToStep",
         "name": "Leave with one clear thing",
         "text": "Conclude the session with one thing seen more clearly, rather than a complex list of todo items.",
-        "url": "https://genmyo.ai/join"
+        "url": "https://www.genmyo.ai/join"
       }
     ]
   };
@@ -42,12 +42,12 @@ const HowItWorks = () => {
   return (
     <Layout>
       <SEO
-        title="How The Mirror Project Works — 3 Steps, 2 Minutes, in WhatsApp"
+        title="How The Mirror Project Works - 3 Steps, 2 Minutes, in WhatsApp"
         description="Send one message. Answer a few honest questions. Leave with one clear next step. Here's exactly what happens in a GenMyo reflection, message by message."
         jsonSchema={howToSchema}
       />
 
-      {/* Hero — Dark series.so style with gold radial glow */}
+      {/* Hero - Dark series.so style with gold radial glow */}
       <section className="relative overflow-hidden -mt-20 text-primary-foreground bg-hero-dark min-h-screen flex items-center justify-center pt-24 pb-16">
         {/* Ambient glow */}
         <div
@@ -60,7 +60,7 @@ const HowItWorks = () => {
             Meet The <span className="text-gold italic">Mirror</span>.
           </h1>
           <p className="font-light text-base md:text-lg text-primary-foreground/90 max-w-2xl mx-auto animate-fade-up delay-150 leading-relaxed">
-            It learns you through reflection, then creates for you — personalised content, prompts, and practices shaped around your patterns and story. All inside WhatsApp, no app to download.
+            It learns you through reflection, then creates for you - personalised content, prompts, and practices shaped around your patterns and story. All inside WhatsApp, no app to download.
           </p>
         </div>
       </section>
@@ -113,7 +113,7 @@ const HowItWorks = () => {
               <div>
                 <h4 className="font-serif text-xl font-medium text-foreground mb-2">You control the pace</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  There are no reminders, ticks, or alerts to force your return. Reply in 2 minutes or 2 days—the session continues exactly when you are ready.
+                  There are no reminders, ticks, or alerts to force your return. Reply in 2 minutes or 2 days-the session continues exactly when you are ready.
                 </p>
               </div>
             </div>
@@ -139,7 +139,7 @@ const HowItWorks = () => {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="heading-section mb-4">Inside a Reflection Session</h2>
             <p className="text-muted-foreground">
-              A real, anonymised exchange from The Mirror Project by GenMyo, illustrating how the conversation unfolds.
+              Representative example of how a Mirror conversation can unfold. Not a verbatim transcript of a specific user.
             </p>
           </div>
 
@@ -168,7 +168,7 @@ const HowItWorks = () => {
                   <div className="flex flex-col items-start">
                     <span className="text-[10px] font-semibold text-accent mb-1 tracking-wider uppercase">GenMyo</span>
                     <div className="bg-[#F4F0E7] text-[#1C1A16] rounded-2xl rounded-tl-none px-4 py-2.5 text-sm leading-relaxed max-w-[85%]">
-                      Busy is easy to measure. Let's try a harder one — what's one thing you did this week that you'd do again even if no one noticed?
+                      Busy is easy to measure. Let's try a harder one - what's one thing you did this week that you'd do again even if no one noticed?
                     </div>
                   </div>
                 </div>
@@ -266,18 +266,28 @@ const HowItWorks = () => {
           <h2 className="font-serif text-3xl md:text-4xl font-medium mb-8 leading-tight">
             Ready to try your first reflection?
           </h2>
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center gap-3">
             <Link
               to="/join"
+              data-cta-location="how_it_works"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-gold text-gold-foreground rounded-full hover:opacity-90 transition-opacity"
             >
               <MessageCircle size={18} />
               Start your reflection on WhatsApp →
             </Link>
-            <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+            <Link
+              to="/quiz"
+              data-cta-location="how_it_works"
+              className="text-sm text-primary-foreground/80 underline underline-offset-4 hover:text-gold"
+            >
+              Prefer a softer start? Take the quiz first
+            </Link>
+            <p className="text-xs text-primary-foreground/60 mt-2 leading-relaxed">
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors">What we store →</Link>
+              {" · "}
+              <Link to="/founders-story" className="underline hover:text-gold transition-colors">Founders&apos; story →</Link>
             </p>
           </div>
         </div>

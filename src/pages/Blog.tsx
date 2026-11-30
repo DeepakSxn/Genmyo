@@ -25,7 +25,7 @@ export const BLOG_POSTS: BlogPostData[] = [
   {
     slug: "the-conversation-after-the-workshop",
     kicker: "Founder's note · July 2026",
-    title: "The Conversation After the Workshop — Where Real Reflection Starts",
+    title: "The Conversation After the Workshop - Where Real Reflection Starts",
     description: "The most important thing anyone says at a wellness workshop is usually said afterwards, in the hallway. This is the moment GenMyo was built for.",
     author: "Rajit Punshi",
     role: "Founder & CEO, GenMyō",
@@ -58,7 +58,7 @@ export const BLOG_POSTS: BlogPostData[] = [
           Why we built it on WhatsApp
         </h4>
         <p>
-          GenMyō began with a simple conviction: the work of understanding yourself should start upstream, long before anything needs a diagnosis, in a place with no waiting room. For most of the world, that place is WhatsApp. No app to download, no account to perform, no threshold to cross. Just a calm, AI-guided space that asks you one honest question a day and remembers your answers.
+          GenMyō began with a simple conviction: the work of understanding yourself should start upstream, long before anything needs a diagnosis, in a place with no waiting room. For most of the world, that place is WhatsApp. No wellness app to download - a short sign-up, then you message when you are ready. Just a calm, AI-guided space that asks one honest question at a time and remembers your answers.
         </p>
         <p>
           We call it The Mirror Project because that is what it does. It does not advise. It does not diagnose. It reflects, and over time the reflection gets truer, because it learns the chapter you are in and the patterns you inherited. Two minutes a day. That is the whole ask.
@@ -127,6 +127,96 @@ export const BLOG_POSTS: BlogPostData[] = [
         </p>
       </>
     )
+  },
+  {
+    slug: "89-percent-wanted-a-better-question",
+    kicker: "Research finding · November 2026",
+    title: "89% Wanted a Better Question, Not More Advice",
+    description: "Across 108 anonymized guided reflections, nearly nine in ten people found one well-formed question more useful than direct advice. Here is what that means for wellness products.",
+    author: "Sid",
+    role: "Founding Team: Product and Growth, GenMyo",
+    avatar: sidImage,
+    readTime: "3 min read",
+    datePublished: "2026-11-03",
+    authorJobTitle: "Founding Team: Product and Growth",
+    lead: "The wellness industry is built to give answers. Our data says people were looking for something quieter.",
+    content: (
+      <>
+        <p>
+          Between January and June 2026 we analysed 108 anonymized guided reflections - professionals, creatives, and builders who felt stuck, busy, or slightly off without a clinical crisis. One statistic keeps showing up in conversations with partners and founders:
+        </p>
+        <blockquote className="border-l-[3px] border-[#C2A053] pl-6 my-6 font-serif italic text-xl md:text-2xl text-[#1C1A16]">
+          89% found a better question more useful than more advice.
+        </blockquote>
+        <p>
+          That is the opposite of what a content library is designed to deliver. More meditations, more masterclasses, more expert takes introduce another external standard - another “I should.” A slow, non-judgmental question returned the standard to the person.
+        </p>
+        <p>
+          Method note: identifiers were scrubbed before aggregate coding. This is a directional research finding from The Mirror Project’s early cohorts, not a clinical trial. Full write-up:{" "}
+          <Link to="/100-conversations" className="underline text-[#B0703E]">The 100 Conversations Report</Link>.
+        </p>
+        <p>
+          If you want to try the practice the data points to - one honest question at a time, inside WhatsApp - start with our{" "}
+          <Link to="/quiz" className="underline text-[#B0703E]">2-minute inner weather quiz</Link>.
+        </p>
+      </>
+    )
+  },
+  {
+    slug: "74-percent-felt-less-tension-after-one-question",
+    kicker: "Research finding · November 2026",
+    title: "74% Reported Less Physical Tension After Naming One Dilemma",
+    description: "In 108 guided reflections, 74% of participants said they felt less tension after externalising their primary dilemma - before any advice was given.",
+    author: "Sid",
+    role: "Founding Team: Product and Growth, GenMyo",
+    avatar: sidImage,
+    readTime: "3 min read",
+    datePublished: "2026-11-03",
+    authorJobTitle: "Founding Team: Product and Growth",
+    lead: "Relief often arrived before the “solution” - at the moment someone could name what was sitting with them.",
+    content: (
+      <>
+        <p>
+          In our early research cohort (n = 108), 74% of participants said they felt less tension after externalising their primary dilemma. Self-reported - not a clinical measure. Not after a 40-minute session. After being asked one clear question and answering it in their own words.
+        </p>
+        <p>
+          That finding shaped The Mirror Project’s design constraint: stay short, stay private, stay inside WhatsApp, and never rush to advice. Depth came from consistency and relevance - not from session length.
+        </p>
+        <p>
+          Read the full methodology and theme breakdown in{" "}
+          <Link to="/100-conversations" className="underline text-[#B0703E]">The 100 Conversations Report</Link>, or{" "}
+          <Link to="/quiz" className="underline text-[#B0703E]">try the quiz</Link> before joining.
+        </p>
+      </>
+    )
+  },
+  {
+    slug: "career-alignment-was-the-top-dilemma",
+    kicker: "Research finding · November 2026",
+    title: "42% of Reflections Centred on Career Alignment Anxiety",
+    description: "Career stagnation and alignment anxiety was the most common theme across 108 guided reflections - ahead of overwhelm, approval-seeking, and relationship blocks.",
+    author: "Rajit Punshi",
+    role: "Founder & CEO, GenMyo",
+    avatar: rajitImage,
+    readTime: "3 min read",
+    datePublished: "2026-11-03",
+    authorJobTitle: "Founder & CEO",
+    lead: "The most common story was not burnout theatre. It was misalignment - busy on the outside, unclear on the inside.",
+    content: (
+      <>
+        <p>
+          Theme coding across 108 reflections put career stagnation and alignment anxiety at 42% - the largest cluster. Overwhelm and active procrastination followed at 28%. External approval versus internal satisfaction sat at 18%.
+        </p>
+        <p>
+          That distribution is why so much of our SEO and product language starts with “feeling stuck” rather than “optimise your morning.” People were not asking for another system. They were asking for a quiet place to hear themselves think.
+        </p>
+        <p>
+          Explore the full report:{" "}
+          <Link to="/100-conversations" className="underline text-[#B0703E]">100 Conversations</Link>. Or begin gently with the{" "}
+          <Link to="/quiz" className="underline text-[#B0703E]">inner weather quiz</Link>.
+        </p>
+      </>
+    )
   }
 ];
 
@@ -134,29 +224,29 @@ const Blog = () => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "@id": "https://genmyo.ai/blog#blog",
+    "@id": "https://www.genmyo.ai/blog#blog",
     "name": "GenMyō Blog",
     "description": "Notes on inner wellness from the GenMyō team.",
-    "url": "https://genmyo.ai/blog",
-    "publisher": { "@id": "https://genmyo.ai/#organization" },
-    "isPartOf": { "@id": "https://genmyo.ai/#website" },
+    "url": "https://www.genmyo.ai/blog",
+    "publisher": { "@id": "https://www.genmyo.ai/#organization" },
+    "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
     "blogPost": BLOG_POSTS.map(post => ({
       "@type": "BlogPosting",
-      "@id": `https://genmyo.ai/blog/${post.slug}#blogposting`,
+      "@id": `https://www.genmyo.ai/blog/${post.slug}#blogposting`,
       "headline": post.title,
       "description": post.description,
-      "url": `https://genmyo.ai/blog/${post.slug}`,
+      "url": `https://www.genmyo.ai/blog/${post.slug}`,
       "datePublished": post.datePublished,
       "author": { "@type": "Person", "name": post.author, "jobTitle": post.authorJobTitle },
-      "publisher": { "@id": "https://genmyo.ai/#organization" },
-      "isPartOf": { "@id": "https://genmyo.ai/blog#blog" }
+      "publisher": { "@id": "https://www.genmyo.ai/#organization" },
+      "isPartOf": { "@id": "https://www.genmyo.ai/blog#blog" }
     }))
   };
 
   return (
     <Layout>
       <SEO
-        title="The GenMyo Journal — Notes on Reflection, Clarity & Quiet Growth"
+        title="The GenMyo Journal - Notes on Reflection, Clarity & Quiet Growth"
         description="Essays on self-awareness, honest conversation, and growing at your own pace. Written by the people building The Mirror Project."
       />
       <Helmet>

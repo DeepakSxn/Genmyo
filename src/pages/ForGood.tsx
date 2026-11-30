@@ -56,7 +56,7 @@ const ForGood = () => (
         <p className="text-sm font-medium uppercase tracking-widest text-[#C2A053]">
           GenMyō for Good
         </p>
-        <h1 className="mt-4 font-serif font-light text-4xl md:text-7xl leading-[1.05] tracking-tight max-w-4xl">
+        <h1 className="mt-4 font-serif font-light text-4xl md:text-6xl 2xl:text-7xl leading-[1.05] tracking-tight max-w-4xl">
           Growth that opens the door
           <span className="block text-[#C2A053]">for someone else.</span>
         </h1>

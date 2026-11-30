@@ -4,6 +4,7 @@ import { SEO } from "@/components/SEO";
 import { MessageCircle, HelpCircle, CheckSquare, ArrowLeft } from "lucide-react";
 import { trackCTAClickWhatsApp } from "@/lib/analytics";
 import { reflectionQuestionsLibrary } from "@/data/reflectionQuestions";
+import { joinWithContext } from "@/lib/joinContext";
 import { getWhatsAppUrl } from "@/config/whatsapp";
 
 interface ReflectionQuestionsProps {
@@ -43,19 +44,19 @@ const ReflectionQuestions = ({ situation: propSituation }: ReflectionQuestionsPr
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://genmyo.ai"
+        "item": "https://www.genmyo.ai"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": data.pillarName,
-        "item": `https://genmyo.ai/${data.pillarSlug}`
+        "item": `https://www.genmyo.ai/${data.pillarSlug}`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": data.situation,
-        "item": `https://genmyo.ai/reflection-questions/${data.slug}`
+        "item": `https://www.genmyo.ai/reflection-questions/${data.slug}`
       }
     ]
   };
@@ -65,7 +66,7 @@ const ReflectionQuestions = ({ situation: propSituation }: ReflectionQuestionsPr
   return (
     <Layout>
       <SEO
-        title={`${data.situation} — Guided Reflection Questions | GenMyo`}
+        title={`${data.situation} - Guided Reflection Questions | GenMyo`}
         description={data.introduction.slice(0, 160)}
         jsonSchema={combinedSchema}
       />
@@ -73,13 +74,19 @@ const ReflectionQuestions = ({ situation: propSituation }: ReflectionQuestionsPr
       {/* Hero */}
       <section className="bg-gradient-hero section-padding">
         <div className="container-narrow">
-          <div className="mb-6">
+          <div className="mb-6 flex flex-wrap gap-x-6 gap-y-2">
             <Link
-              to={`/${data.pillarSlug}`}
+              to="/self-reflection-questions"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent hover:underline"
             >
               <ArrowLeft size={14} />
-              Back to {data.pillarName} Pillar
+              All self-reflection questions
+            </Link>
+            <Link
+              to={`/${data.pillarSlug}`}
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:underline"
+            >
+              Guide: {data.pillarName}
             </Link>
           </div>
           
@@ -142,7 +149,8 @@ const ReflectionQuestions = ({ situation: propSituation }: ReflectionQuestionsPr
             {/* Mid-Scroll CTA Card */}
             <div className="my-12 p-6 bg-cream rounded-2xl border border-border/80 text-center max-w-lg mx-auto">
               <Link
-                to={`/join?context=I want to reflect on ${encodeURIComponent(data.situation.toLowerCase())}`}
+                to={joinWithContext(data.slug)}
+                data-cta-location="content"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 w-full text-base font-medium bg-[#B0703E] text-white rounded-full hover:opacity-90 transition-opacity shadow-sm"
               >
                 <MessageCircle size={18} />
@@ -172,14 +180,15 @@ const ReflectionQuestions = ({ situation: propSituation }: ReflectionQuestionsPr
           </h2>
           <div className="flex flex-col items-center">
             <Link
-              to={`/join?context=I want to reflect on ${encodeURIComponent(data.situation.toLowerCase())}`}
+              to={joinWithContext(data.slug)}
+              data-cta-location="content"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-gold text-gold-foreground rounded-full hover:opacity-90 transition-opacity"
             >
               <MessageCircle size={18} />
               Start your reflection →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">What we store →</Link>
             </p>

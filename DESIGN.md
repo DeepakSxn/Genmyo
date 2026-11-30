@@ -1,6 +1,6 @@
 ---
 name: GenMyō
-description: Quiet WhatsApp reflection — warm paper, terracotta accent, gold CTAs on dark hero
+description: Quiet WhatsApp reflection - warm paper, terracotta accent, gold CTAs on dark hero
 colors:
   soft-white: "#fbfaf8"
   cream: "#f5f1ea"
@@ -101,9 +101,9 @@ components:
 
 **Creative North Star: "The Quiet Mirror"**
 
-GenMyō’s interface behaves like a still room with one clear reflection — private, unhurried, and free of wellness noise. The system pairs warm paper surfaces (cream, sand) with deep ink and a restrained terracotta accent for trust and emphasis. Hero moments shift into a dark charcoal field lit by candle-gold CTAs, then return to paper for reading and forms.
+GenMyō’s interface behaves like a still room with one clear reflection - private, unhurried, and free of wellness noise. The system pairs warm paper surfaces (cream, sand) with deep ink and a restrained terracotta accent for trust and emphasis. Hero moments shift into a dark charcoal field lit by candle-gold CTAs, then return to paper for reading and forms.
 
-Personality is calm and honest: Cormorant Garamond carries serif display with light–medium weight; Inter handles body and UI. Density stays airy (generous section padding, narrow content columns). Motion is soft fade/slide entrance only — never gamified bounce.
+Personality is calm and honest: Cormorant Garamond carries serif display with light–medium weight; Inter handles body and UI. Density stays airy (generous section padding, narrow content columns). Motion is soft fade/slide entrance only - never gamified bounce.
 
 **Confirmed rejections (from PRODUCT + incumbent code):** No purple-gradient AI clichés; no loud streak/gamification chrome; no clinical cold white dashboard aesthetic; do not replace the warm earth + gold grading already live on genmyo.ai.
 
@@ -116,7 +116,7 @@ Personality is calm and honest: Cormorant Garamond carries serif display with li
 
 ## Colors
 
-A warm earthy palette with one hero gold — paper for calm, terracotta for meaning, gold for action.
+A warm earthy palette with one hero gold - paper for calm, terracotta for meaning, gold for action.
 
 ### Primary
 - **Warm Soil** (`#78543a` / `hsl(25 35% 35%)` → `{colors.primary}`): Brand brown for links-on-paper, primary UI chrome, and serif emphasis. Used as `--primary` / `--warm-brown`.
@@ -125,7 +125,7 @@ A warm earthy palette with one hero gold — paper for calm, terracotta for mean
 - **Clay Ember** (`#b0703e` UI / `#c07b59` token accent): Trust, eyebrows, italic emphasis, secondary CTAs. Prefer `{colors.terracotta-ui}` in marketing copy accents; token `{colors.accent}` is the CSS variable cousin.
 
 ### Tertiary
-- **Candle Gold** (`#c2a051` / `{colors.gold}`): Hero and join primary CTAs (`bg-gold`). Paired with `{colors.gold-foreground}` ink. Reserved for decisive actions — scarcity is the point.
+- **Candle Gold** (`#c2a051` / `{colors.gold}`): Hero and join primary CTAs (`bg-gold`). Paired with `{colors.gold-foreground}` ink. Reserved for decisive actions - scarcity is the point.
 
 ### Neutral
 - **Rice Paper** (`#faf8f5` / `{colors.background}`): Default page ground.
@@ -138,7 +138,7 @@ A warm earthy palette with one hero gold — paper for calm, terracotta for mean
 - **Hero Ember / Embers** (`#342c23` → `#181411`): Dark hero radial only (`bg-hero-dark`).
 
 ### Named Rules
-**The Two-Atmosphere Rule.** Dark charcoal + gold belongs to hero (and matching dark heroes). Content after the hero returns to paper — do not muddy cream sections with black panels without cause.
+**The Two-Atmosphere Rule.** Dark charcoal + gold belongs to hero (and matching dark heroes). Content after the hero returns to paper - do not muddy cream sections with black panels without cause.
 
 **The One Voice Rule.** Gold and terracotta are action/trust accents. Keep accent area small on any screen; body stays ink-on-paper.
 
@@ -181,7 +181,7 @@ Hybrid: section backgrounds stay flat paper or soft warm gradients; interactive 
 
 Base radius `--radius: 0.5rem` (8px). Tailwind `rounded-md` / `lg` / `2xl` for panels (~8–22px). Primary CTAs and key actions use **full pill** (`rounded-full`). Inputs stay medium radius (~8px), height 40px for rhythm with comboboxes. Hairline borders in clay/border tokens; avoid heavy multi-layer chrome.
 
-**The Pill Is the Promise Rule.** The main WhatsApp CTA is a full-round gold (or terracotta) pill — not a sharp rectangle.
+**The Pill Is the Promise Rule.** The main WhatsApp CTA is a full-round gold (or terracotta) pill - not a sharp rectangle.
 
 ## Components
 

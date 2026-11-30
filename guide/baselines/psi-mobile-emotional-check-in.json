@@ -1,0 +1,13 @@
+{
+  "url": "https://www.genmyo.ai/emotional-check-in",
+  "strategy": "mobile",
+  "performance_score": 75,
+  "metrics": {
+    "LCP_ms": 3970,
+    "CLS": 0,
+    "INP_ms": null,
+    "TBT_ms": 69,
+    "FCP_ms": 3970,
+    "speed_index_ms": 5428
+  }
+}

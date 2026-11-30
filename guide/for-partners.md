@@ -59,16 +59,16 @@ Dark hero, then a dark giving section, then light sections. `Layout` is rendered
 
 | Order | Anchor | Heading | Background |
 |---|---|---|---|
-| 1 | — | Do work that matters. | Dark hero, gold rings |
+| 1 | - | Do work that matters. | Dark hero, gold rings |
 | 2 | `#giving` | Growth and good, compounding together. | Dark, gold glow |
 | 3 | `#why` | Meaningful work, on your terms. | Page background |
 | 4 | `#roles` | Find where you belong. | `#F4F0E7` |
 | 5 | `#personas` | People like these. | Page background |
-| 6 | — | Many of our Mentors began as users. | Sage band inside the background |
+| 6 | - | Many of our Mentors began as users. | Sage band inside the background |
 | 7 | `#look` | Qualities, not just credentials. | Page background |
 | 8 | `#apply` | Introduce yourself. We'd love to meet you. | Ink card |
-| 9 | — | More ways to partner with GenMyō are coming. | Dashed cream card |
-| 10 | — | A few common questions. | `#F4F0E7` |
+| 9 | - | More ways to partner with GenMyō are coming. | Dashed cream card |
+| 10 | - | A few common questions. | `#F4F0E7` |
 
 In-hero jump links: Why join (`#why`), The roles (`#roles`), What we look for (`#look`), How to apply (`#apply`), Pay it forward (`#giving`).
 
@@ -248,7 +248,7 @@ From `SEO` in `src/components/SEO.tsx` plus the props on this page:
 | Tag | Value the page passes | What the component emits |
 |---|---|---|
 | Title prop | `Partners & Collaborators \| GenMyo` | The component appends another ` \| GenMyo`, so the document title is `Partners & Collaborators \| GenMyo \| GenMyo`. |
-| Meta description | The coaches, practitioners, and organisations we build The Mirror Project alongside — and how to partner with us. | Used as-is. |
+| Meta description | The coaches, practitioners, and organisations we build The Mirror Project alongside - and how to partner with us. | Used as-is. |
 | Canonical | not passed | `https://genmyo.ai/partners` |
 | Open Graph image | not passed | `https://genmyo.ai/og-image.jpg` |
 | JSON-LD | none | No `FAQPage`, `WebPage`, or `Service` schema on this route. |

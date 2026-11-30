@@ -7,7 +7,6 @@ import { trackCTAView } from "@/lib/analytics";
 import {
   ArrowRight,
   MessageCircle,
-  Star,
 } from "lucide-react";
 
 import genmyoOrb from "@/assets/genmyo-orb-gold.png";
@@ -34,7 +33,7 @@ const PortraitCard = () => {
             <p className="text-[0.65rem] tracking-[0.14em] uppercase text-primary font-bold">
               Mirror Portrait
             </p>
-            <p className="text-xs text-muted-foreground mt-0.5">Day 7 · Snapshot</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Example view · Day 7 snapshot</p>
           </div>
           <span className="text-[0.65rem] font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary">
             ▲ Steady
@@ -142,6 +141,9 @@ const TeamViz = () => {
             <p className="font-serif text-2xl text-foreground leading-none mt-2">
               +18% <span className="text-base text-muted-foreground font-sans">wellbeing in 6 weeks</span>
             </p>
+            <p className="text-[0.65rem] text-muted-foreground mt-2 max-w-[14rem] leading-snug">
+              Illustrative preview. Not a measured result.
+            </p>
           </div>
         </div>
 
@@ -197,10 +199,10 @@ const Index = () => {
   }, []);
 
   const howItWorks = [
-    ["First", "Say hello on WhatsApp", "A short reflection to begin. No download, no form."],
-    ["Daily", "Receive your prompt", "Two minutes. A question, a small practice, tuned to you."],
+    ["First", "Sign up, then open WhatsApp", "A 30-second sign-up, then a short reflection to begin. No download."],
+    ["When you start", "You message first", "We only message you when you initiate a session. Two minutes, at your pace."],
     ["Over time", "Watch clarity build", "Your reflections form a picture only you can see."],
-    ["When ready", "Talk to a real guide", "A matched mentor, already briefed. Optional, always."],
+    ["When ready", "Talk to a real guide", "Optional mentor sessions - only if you opt in, with what you choose to share."],
   ];
 
   const homepageSchema = {
@@ -208,17 +210,27 @@ const Index = () => {
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://genmyo.ai/#organization",
+        "@id": "https://www.genmyo.ai/#organization",
         "name": "GenMyo",
-        "url": "https://genmyo.ai/",
+        "alternateName": ["GenMyō", "The Mirror Project by GenMyo"],
+        "url": "https://www.genmyo.ai/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://genmyo.ai/favicon.png"
+          "url": "https://www.genmyo.ai/favicon.png"
         },
-        "description": "GenMyo is an inner wellness platform delivered entirely through WhatsApp. The Mirror Project by GenMyo — a guided reflection to help you reconnect with yourself. GenMyo is not therapy, not a diagnostic tool, and not a crisis service.",
+        "description": "GenMyo is an inner wellness platform delivered through WhatsApp. Its core experience, The Mirror Project, is an AI-guided reflection. Not therapy, not a crisis service.",
         "email": "hello@genmyo.ai",
         "foundingDate": "2025",
-        "sameAs": [],
+        "founder": {
+          "@type": "Person",
+          "name": "Rajit Punshi",
+          "url": "https://www.genmyo.ai/founders-story"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/genmyo",
+          "https://www.instagram.com/genmyoai/",
+          "https://x.com/GenmyoAI"
+        ],
         "knowsAbout": [
           "inner wellness",
           "guided reflection",
@@ -230,19 +242,19 @@ const Index = () => {
       },
       {
         "@type": "WebSite",
-        "@id": "https://genmyo.ai/#website",
-        "url": "https://genmyo.ai/",
+        "@id": "https://www.genmyo.ai/#website",
+        "url": "https://www.genmyo.ai/",
         "name": "GenMyo",
-        "publisher": { "@id": "https://genmyo.ai/#organization" },
+        "publisher": { "@id": "https://www.genmyo.ai/#organization" },
         "inLanguage": "en"
       },
       {
         "@type": "Service",
-        "@id": "https://genmyo.ai/#mirror-project",
+        "@id": "https://www.genmyo.ai/#mirror-project",
         "name": "The Mirror Project",
         "alternateName": "The Mirror Project by GenMyo",
-        "provider": { "@id": "https://genmyo.ai/#organization" },
-        "serviceType": "Inner wellness — guided reflection",
+        "provider": { "@id": "https://www.genmyo.ai/#organization" },
+        "serviceType": "Inner wellness - guided reflection",
         "description": "A free guided reflection of about two minutes, delivered entirely through WhatsApp. The Mirror Project by GenMyo asks a short sequence of honest questions to support self-awareness, clarity, and reconnection with yourself. It is not therapy, not a meditation library, and not a crisis service.",
         "areaServed": "Worldwide",
         "offers": {
@@ -250,7 +262,7 @@ const Index = () => {
           "price": "0",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
-          "url": "https://genmyo.ai/join"
+          "url": "https://www.genmyo.ai/join"
         }
       }
     ]
@@ -259,11 +271,11 @@ const Index = () => {
   return (
     <Layout>
       <SEO
-        title="AI Guided Reflection on WhatsApp — The Mirror Project by GenMyo"
+        title="AI Guided Reflection on WhatsApp - The Mirror Project by GenMyo"
         description="Feeling stuck or overwhelmed? The Mirror Project is a free 2-minute guided reflection that runs entirely inside WhatsApp. No app, no feed, no advice. Just one honest question at a time."
         jsonSchema={homepageSchema}
       />
-      {/* Hero — series.so style, black / gold, with the Mirror animation */}
+      {/* Hero - series.so style, black / gold, with the Mirror animation */}
       <section className="relative overflow-hidden -mt-20 text-primary-foreground min-h-screen flex items-center bg-hero-dark">
         {/* Ambient glow */}
         <div
@@ -317,7 +329,7 @@ const Index = () => {
               </div>
 
               <div className="mt-4 text-xs text-primary-foreground/60 text-center animate-fade-up delay-350 flex items-center justify-center gap-1.5 flex-wrap">
-                <span>Free &middot; No app, no account</span>
+                <span>Free &middot; No app download &middot; 30-second sign-up</span>
                 <span>&middot;</span>
                 <span className="inline-flex items-center gap-0.5">Your reflections are private.{" "}
                   <Link to="/privacy" className="inline-flex items-center gap-0.5 hover:text-gold transition-colors">
@@ -329,18 +341,18 @@ const Index = () => {
               <div className="mt-8 text-xs text-primary-foreground/60 flex flex-wrap justify-center gap-x-4 gap-y-2 animate-fade-up delay-400">
                 <span>150+ guided reflections completed</span>
                 <span>•</span>
-                <span>Runs inside WhatsApp — nothing to install</span>
+                <span>Runs inside WhatsApp - nothing to install</span>
                 <span>•</span>
                 <Link to="/privacy" className="underline hover:text-gold transition-colors">Private by default</Link>
               </div>
             </div>
 
             {/* Mirror phone animation */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end animate-fade-up delay-200">
+            <div className="lg:col-span-5 flex items-center justify-center animate-fade-up delay-200">
               <iframe
                 src="/mirror-demo.html?v=4"
                 title="The Mirror conversation"
-                className="w-[360px] h-[720px] max-w-full border-0 bg-transparent"
+                className="hero-phone-frame w-[360px] h-[720px] max-w-full border-0 bg-transparent"
                 loading="lazy"
               />
             </div>
@@ -395,7 +407,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* For you — a guide that remembers who you are */}
+      {/* For you - a guide that remembers who you are */}
       <section id="for-you" className="section-padding bg-primary text-primary-foreground scroll-mt-20">
         <div className="container-wide px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -510,30 +522,26 @@ const Index = () => {
             {[
               {
                 quote: "I didn't expect a WhatsApp conversation to make me feel this seen. It's quiet, thoughtful, and doesn't push me.",
-                attribution: "— an early user, Singapore",
+                attribution: "- an early user, Singapore",
               },
               {
                 quote: "No streaks to keep up with, no badges, just a quiet space when I need it.",
-                attribution: "— an early user, Sydney",
+                attribution: "- an early user, Sydney",
               },
               {
                 quote: "A simple WhatsApp reflection card in the morning has done more for my clarity than years of writing in blank journals.",
-                attribution: "— an early user, London",
+                attribution: "- an early user, London",
               }
             ].map((t, i) => (
               <div key={i} className="bg-cream rounded-2xl p-7 border border-border flex flex-col justify-between h-full shadow-sm">
                 <div>
-                  <div className="flex gap-1 mb-4 text-accent">
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <Star key={idx} size={14} className="fill-current" />
-                    ))}
-                  </div>
                   <p className="font-serif italic text-lg md:text-xl text-foreground leading-relaxed mb-6 font-normal">
                     "{t.quote}"
                   </p>
                 </div>
                 <div className="pt-4 border-t border-border/60 mt-auto">
                   <p className="text-sm font-medium text-muted-foreground">{t.attribution}</p>
+                  <p className="text-xs text-muted-foreground/80 mt-1">Shared with permission</p>
                 </div>
               </div>
             ))}
@@ -558,7 +566,7 @@ const Index = () => {
             Start your reflection on WhatsApp →
           </Link>
           <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed flex items-center justify-center gap-1.5 flex-wrap">
-            <span>Free &middot; No app, no account</span>
+            <span>Free &middot; No app download &middot; 30-second sign-up</span>
             <span>&middot;</span>
             <span className="inline-flex items-center gap-0.5">Your reflections are private.{" "}
               <Link to="/privacy" className="inline-flex items-center gap-0.5 hover:text-gold transition-colors font-medium">

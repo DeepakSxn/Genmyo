@@ -2,6 +2,7 @@ import personaRajit from "@/assets/Rajit.png";
 import personaSid from "@/assets/sid.png";
 import personaGaurav from "@/assets/gaurav.jpg";
 import personaDeepak from "@/assets/deepak.png";
+import personaSaptajit from "@/assets/saptajit.jpg";
 import Layout from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -13,11 +14,11 @@ const foundersStorySchema = {
   "@graph": [
     {
       "@type": "AboutPage",
-      "@id": "https://genmyo.ai/founders-story#about",
-      "url": "https://genmyo.ai/founders-story",
-      "name": "The GenMyō Story — A Letter from Our Founder",
+      "@id": "https://www.genmyo.ai/founders-story#about",
+      "url": "https://www.genmyo.ai/founders-story",
+      "name": "The GenMyō Story - A Letter from Our Founder",
       "description": "What if the answers you have been searching for, in all the noise, were never out there to begin with? The story of GenMyō by Founder and CEO Rajit Punshi.",
-      "publisher": { "@type": "Organization", "name": "GenMyō", "url": "https://genmyo.ai" }
+      "publisher": { "@type": "Organization", "name": "GenMyō", "url": "https://www.genmyo.ai" }
     },
     {
       "@type": "Person",
@@ -35,7 +36,7 @@ const FoundersStory = () => {
   return (
     <Layout>
       <SEO
-        title="The GenMyō Story — A Letter from Founder Rajit Punshi"
+        title="The GenMyō Story - A Letter from Founder Rajit Punshi"
         description="What if the answers you have been searching for were never out there to begin with? Read the GenMyō story by Founder and CEO Rajit Punshi."
         jsonSchema={foundersStorySchema}
       />
@@ -234,7 +235,7 @@ const FoundersStory = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
             {/* Rajit */}
             <div className="bg-white p-6 rounded-2xl border border-border/80 text-center flex flex-col items-center shadow-xs">
               <img src={personaRajit} alt="Rajit Punshi" className="w-20 h-20 rounded-full object-cover mb-4 border" />
@@ -266,6 +267,15 @@ const FoundersStory = () => {
               <h3 className="font-serif font-semibold text-foreground text-lg">Deepak Saxena</h3>
               <p className="text-xs text-accent font-medium uppercase tracking-wider mb-2 leading-snug">
                 Founding Team: AI &amp; Product Engineering
+              </p>
+            </div>
+
+            {/* Saptajit */}
+            <div className="bg-white p-6 rounded-2xl border border-border/80 text-center flex flex-col items-center shadow-xs">
+              <img src={personaSaptajit} alt="Saptajit Banerjee" className="w-20 h-20 rounded-full object-cover object-center mb-4 border" />
+              <h3 className="font-serif font-semibold text-foreground text-lg">Saptajit Banerjee</h3>
+              <p className="text-xs text-accent font-medium uppercase tracking-wider mb-2 leading-snug">
+                Social Media &amp; Growth Lead
               </p>
             </div>
           </div>

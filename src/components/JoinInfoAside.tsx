@@ -8,13 +8,13 @@ const POINTS = [
 ] as const;
 
 /**
- * Cold-user trust bullets beside the join form — title-only links to FAQ.
+ * Cold-user trust bullets below the join phone - title-only links to FAQ.
  */
 export function JoinInfoAside() {
   return (
     <aside
       aria-label="About GenMyō and privacy"
-      className="h-fit lg:sticky lg:top-28 text-left"
+      className="h-fit text-left"
     >
       <ul className="space-y-0">
         {POINTS.map((point, i) => (

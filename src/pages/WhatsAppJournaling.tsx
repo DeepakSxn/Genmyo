@@ -18,7 +18,7 @@ const WhatsAppJournaling = () => {
       "name": "GenMyo",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://genmyo.ai/favicon.png"
+        "url": "https://www.genmyo.ai/favicon.png"
       }
     }
   };
@@ -26,7 +26,7 @@ const WhatsAppJournaling = () => {
   return (
     <Layout>
       <SEO
-        title="WhatsApp Journaling — Reflect and Journal Without Downloading an App"
+        title="WhatsApp Journaling - Reflect and Journal Without Downloading an App"
         description="Ditch the noise. The Mirror Project by GenMyo lets you journal and reflect natively inside WhatsApp. Free, secure, private, and ready in 2 minutes."
         jsonSchema={journalingSchema}
       />
@@ -78,7 +78,7 @@ const WhatsAppJournaling = () => {
             <div className="bg-cream rounded-2xl p-8 border border-border">
               <h3 className="font-serif text-xl font-medium text-foreground mb-3">Reflect at Your Own Pace</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                There are no daily streaks or optimization scores to keep up. Reply immediately or three hours later—your reflection session stays open and wait-free.
+                There are no daily streaks or optimization scores to keep up. Reply immediately or three hours later-your reflection session stays open and wait-free.
               </p>
             </div>
           </div>
@@ -219,7 +219,7 @@ const WhatsAppJournaling = () => {
               Start your reflection →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · About 2 minutes · No app, no account, no card
+              Free · About 2 minutes · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors">What we store →</Link>
             </p>

@@ -1,4 +1,4 @@
-# GenMyo — AI Citation Readiness: Implementation Plan
+# GenMyo - AI Citation Readiness: Implementation Plan
 
 > **Source of truth:** `guide/ai_citation.md` + audit findings from conversation.
 > **Rule:** Every task references the exact file and what to change. Nothing vague.
@@ -17,11 +17,11 @@ Phase 4 ── Validation, Off-Site & Maintenance
 
 ---
 
-## Phase 1 — Foundation Fixes & Root Schema
+## Phase 1 - Foundation Fixes & Root Schema
 > **Why first:** Site-wide foundation errors contaminate every signal, and the `@id` root schema anchors all other schemas across the site.
 
 - [x] **Footer Tagline (`src/components/Footer.tsx`)**
-  Locate current tagline (*"An AI-led platform designed to support lasting human development..."*) and replace with the verbatim entity definition: *"GenMyo is an inner wellness platform delivered through WhatsApp. The Mirror Project by GenMyo — a guided reflection to help you reconnect with yourself."* Verify it appears sitewide and confirm no other file hardcodes the old tagline string. Acceptance: `curl https://genmyo.ai | grep "inner wellness platform"` matches.
+  Locate current tagline (*"An AI-led platform designed to support lasting human development..."*) and replace with the verbatim entity definition: *"GenMyo is an inner wellness platform delivered through WhatsApp. The Mirror Project by GenMyo - a guided reflection to help you reconnect with yourself."* Verify it appears sitewide and confirm no other file hardcodes the old tagline string. Acceptance: `curl https://genmyo.ai | grep "inner wellness platform"` matches.
 
 - [x] **FAQ DOM Visibility (`src/components/FAQSection.tsx`, `src/pages/FAQ.tsx`)**
   Ensure FAQ answers render directly in raw static HTML during SSR/hydration. Verify answer text for Question #1 (*"GenMyo is an inner wellness platform..."*) and Question #3 (*"Yes. The Mirror Project is completely free..."*) exist in raw HTML output. Check `/faq` and `/100-conversations`. Acceptance: `curl https://genmyo.ai/faq | grep "The Mirror Project is completely free"` matches.
@@ -41,13 +41,13 @@ Phase 4 ── Validation, Off-Site & Maintenance
 
 ---
 
-## Phase 2 — Page-Level Schema Upgrades
+## Phase 2 - Page-Level Schema Upgrades
 > **Why:** Connect every subpage schema back to the homepage `@graph` root so retrieval systems understand page hierarchy and entity offerings.
 
 - [x] **`/faq` Schema & Category Denial (`src/components/FAQSection.tsx`, `src/pages/FAQ.tsx`)**
   Add category denial entry to FAQ arrays in both `FAQSection.tsx` and `FAQ.tsx`:
   - **Q:** *"Is GenMyo a journaling app or a meditation app?"*
-  - **A:** *"No. GenMyo is not a journaling app, a diary, or a meditation library. There is no blank page to fill and no content to browse. The Mirror Project by GenMyo guides you through a short reflection by asking questions — you simply answer, at your own pace."*
+  - **A:** *"No. GenMyo is not a journaling app, a diary, or a meditation library. There is no blank page to fill and no content to browse. The Mirror Project by GenMyo guides you through a short reflection by asking questions - you simply answer, at your own pace."*
   Add `@id: "https://genmyo.ai/faq#faqpage"` and `isPartOf: { "@id": "https://genmyo.ai/#website" }` to `FAQPage` schema in `FAQ.tsx`. Ensure schema matches rendered DOM text.
 
 - [x] **`/100-conversations` Article + Dataset Schema (`src/pages/ConversationsReport.tsx`)**
@@ -70,14 +70,14 @@ Phase 4 ── Validation, Off-Site & Maintenance
 
 ---
 
-## Phase 3 — Content & Copy Optimization
+## Phase 3 - Content & Copy Optimization
 > **Why:** Align human-readable text with machine retrieval hooks by introducing single-sentence extraction blocks, question-shaped headers, and visible dates.
 
 - [x] **"In One Sentence" Extraction Blocks (`src/pages/ConversationsReport.tsx`, `src/pages/Philosophy.tsx`, `src/pages/HowItWorks.tsx`)**
   Add visually distinct paragraph ledes (`<p className="font-medium text-lg ...">`):
   - `/100-conversations` (below H1): *"In one sentence: across 108 guided reflections, GenMyo found that 89% of people got more value from one well-formed question than from direct advice."*
   - `/philosophy` (first intro paragraph): *"In one sentence: GenMyo is an inner wellness platform that asks questions instead of giving advice, delivered through WhatsApp with no app, no streaks, and no optimisation scores."*
-  - `/how-it-works` (below H1): *"In one sentence: The Mirror Project by GenMyo is a free, two-minute guided reflection delivered entirely through WhatsApp — three steps, one honest question at a time, with nothing to download."*
+  - `/how-it-works` (below H1): *"In one sentence: The Mirror Project by GenMyo is a free, two-minute guided reflection delivered entirely through WhatsApp - three steps, one honest question at a time, with nothing to download."*
 
 - [x] **Question-Shaped H2 Headers (`src/pages/Philosophy.tsx`, `src/pages/ClusterArticle.tsx`, `src/pages/FeelingDisconnected.tsx`, `src/pages/EmotionalCheckIn.tsx`)**
   Convert statement headings into query-oriented headers matching user search intent:
@@ -89,7 +89,7 @@ Phase 4 ── Validation, Off-Site & Maintenance
 
 ---
 
-## Phase 4 — Validation, Off-Site & Maintenance
+## Phase 4 - Validation, Off-Site & Maintenance
 > **Why:** Ensure zero schema errors, uncap citation ceiling with corroborated third-party profiles, and maintain signal hygiene.
 
 - [x] **Schema & DOM Validation Pass**

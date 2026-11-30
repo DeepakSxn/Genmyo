@@ -1,116 +1,124 @@
 import { Link } from "react-router-dom";
 import { Linkedin, Instagram, Twitter } from "lucide-react";
 
+type FooterLink = { href: string; label: string };
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/how-it-works", label: "How it works" },
+      { href: "/quiz", label: "Inner weather quiz" },
+      { href: "/join", label: "Join" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/philosophy", label: "Our philosophy" },
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      { href: "/guides", label: "All guides" },
+      { href: "/self-reflection-questions", label: "Self-reflection questions" },
+      { href: "/alternatives", label: "Comparisons" },
+      { href: "/overthinking", label: "Stop overthinking" },
+      { href: "/how-to-start-journaling", label: "Start journaling" },
+      { href: "/whatsapp-journaling", label: "WhatsApp journaling" },
+      { href: "/emotional-check-in", label: "Emotional check-in" },
+      { href: "/feeling-stuck", label: "Feeling stuck" },
+      { href: "/guided-reflection", label: "Guided reflection" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/founders-story", label: "Founder's story" },
+      { href: "/100-conversations", label: "100 Conversations" },
+      { href: "/blog", label: "Blog" },
+      { href: "/team", label: "Team" },
+      { href: "/for-business", label: "For business" },
+      { href: "/partners", label: "Partners" },
+      { href: "/for-good", label: "GenMyo for Good" },
+    ],
+  },
+];
+
+const social = [
+  { href: "https://www.instagram.com/genmyoai/", label: "Instagram", icon: Instagram },
+  { href: "https://x.com/GenmyoAI", label: "X", icon: Twitter },
+  { href: "https://www.linkedin.com/company/genmyo", label: "LinkedIn", icon: Linkedin },
+];
+
+function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
+  return (
+    <nav aria-label={title}>
+      <h4 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/50">
+        {title}
+      </h4>
+      <ul className="space-y-2.5">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              to={link.href}
+              className="text-sm leading-snug text-primary-foreground/70 transition-colors hover:text-primary-foreground"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="container-wide px-6 md:px-12 py-16 md:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
-          {/* Brand */}
-          <div className="md:col-span-2">
-            <h3 className="font-serif text-3xl font-medium mb-4">GenMyo</h3>
-            <p className="text-primary-foreground/70 max-w-md leading-relaxed">
-              GenMyo is an inner wellness platform delivered through WhatsApp. The Mirror by GenMyo — a guided reflection to help you reconnect with yourself.
+      <div className="container-wide px-6 py-16 md:px-12 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-4">
+            <h3 className="mb-4 font-serif text-3xl font-medium">GenMyo</h3>
+            <p className="max-w-sm leading-relaxed text-primary-foreground/70">
+              GenMyo is an inner wellness platform delivered through WhatsApp. The Mirror by GenMyo - a guided reflection to help you reconnect with yourself.
             </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h4 className="font-sans text-sm font-semibold uppercase tracking-wider mb-6 text-primary-foreground/50">
-              Navigate
-            </h4>
-            <ul className="space-y-3">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/how-it-works", label: "How It Works" },
-                { href: "#faq", label: "FAQ" },
-                { href: "/emotional-check-in", label: "Emotional Check-In" },
-                { href: "/100-conversations", label: "100 Conversations Report" },
-                { href: "/philosophy", label: "Our Philosophy" },
-                { href: "/founders-story", label: "Founder's Story" },
-                { href: "/for-business", label: "For business" },
-                { href: "/partners", label: "Partners" },
-                { href: "/for-good", label: "GenMyo for Good" },
-                { href: "/blog", label: "Blog" },
-                { href: "/team", label: "Team" },
-              ].map((link) => (
-                <li key={link.href}>
-                  {link.href.startsWith("#") ? (
-                    <a
-                      href={link.href}
-                      className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      to={link.href}
-                      className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-sans text-sm font-semibold uppercase tracking-wider mb-6 text-primary-foreground/50">
-              Connect
-            </h4>
-            <ul className="space-y-3">
-              <li>
+            <a
+              href="mailto:hello@genmyo.ai"
+              className="mt-6 inline-block text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground"
+            >
+              hello@genmyo.ai
+            </a>
+            <div className="mt-5 flex gap-4">
+              {social.map(({ href, label, icon: Icon }) => (
                 <a
-                  href="mailto:hello@genmyo.ai"
-                  className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-foreground/70 transition-colors hover:text-primary-foreground"
+                  aria-label={label}
                 >
-                  hello@genmyo.ai
+                  <Icon className="h-5 w-5" />
                 </a>
-              </li>
-            </ul>
-            <div className="flex gap-4 mt-6">
-              <a
-                href="https://www.instagram.com/genmyoai/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="https://x.com/GenmyoAI"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.linkedin.com/company/genmyo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
+              ))}
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-8">
+            {columns.map((column) => (
+              <FooterColumn key={column.title} title={column.title} links={column.links} />
+            ))}
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/20 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/20 pt-8 md:flex-row">
           <p className="text-sm text-primary-foreground/50">
             © {new Date().getFullYear()} GenMyo. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-primary-foreground/50">
-            <Link to="/privacy" className="hover:text-primary-foreground transition-colors">
+            <Link to="/privacy" className="transition-colors hover:text-primary-foreground">
               Privacy
             </Link>
-            <Link to="/terms" className="hover:text-primary-foreground transition-colors">
+            <Link to="/terms" className="transition-colors hover:text-primary-foreground">
               Terms
             </Link>
           </div>

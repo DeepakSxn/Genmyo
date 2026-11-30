@@ -3,24 +3,30 @@ import Layout from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import genmyoOrb from "@/assets/genmyo-orb-gold.png";
 import { MessageCircle, Linkedin, Instagram, Twitter, Mail, ArrowUpRight } from "lucide-react";
-
 const primaryAction = {
   title: "Start Reflection on WhatsApp",
-  subtitle: "Free 2-minute guided reflection — no app required",
-  url: "https://genmyo.ai/join",
+  subtitle: "Free 2-minute guided reflection - no app required",
+  // Internal path only - no UTMs on same-site links (T-13). Attribution via data-cta-location.
+  url: "/join",
   icon: MessageCircle,
+};
+
+const softEntry = {
+  title: "Not sure yet? Try the 2-min quiz",
+  subtitle: "Six quiet questions - then join if it fits",
+  url: "/quiz",
 };
 
 const socialHandles = [
   {
     title: "GenMyō Instagram",
-    subtitle: "@genmyoai — Daily prompts & quiet reflection notes",
+    subtitle: "@genmyoai - Daily prompts & quiet reflection notes",
     url: "https://www.instagram.com/genmyoai/",
     icon: Instagram,
   },
   {
     title: "GenMyō Twitter / X",
-    subtitle: "@GenmyoAI — Thoughts on inner development & AI",
+    subtitle: "@GenmyoAI - Thoughts on inner development & AI",
     url: "https://x.com/GenmyoAI",
     icon: Twitter,
   },
@@ -42,18 +48,19 @@ const Linktree = () => {
   const linktreeSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://genmyo.ai/linktree#webpage",
-    "url": "https://genmyo.ai/linktree",
+    "@id": "https://www.genmyo.ai/linktree#webpage",
+    "url": "https://www.genmyo.ai/linktree",
     "name": "GenMyō Official Social Handles & Channels",
     "description": "Connect with GenMyō across all official social handles, LinkedIn profiles, and WhatsApp channels.",
-    "publisher": { "@id": "https://genmyo.ai/#organization" }
+    "publisher": { "@id": "https://www.genmyo.ai/#organization" }
   };
 
   return (
     <Layout showFAQ={false}>
       <SEO
-        title="Official Handles & Links — GenMyō"
-        description="Access all official GenMyō social channels, LinkedIn handles, and WhatsApp reflection links in one high-contrast hub."
+        title="Official Handles & Links - GenMyo"
+        description="Access all official GenMyo social channels, LinkedIn handles, and WhatsApp reflection links in one high-contrast hub."
+        noindex
         jsonSchema={linktreeSchema}
       />
 
@@ -78,12 +85,11 @@ const Linktree = () => {
             </p>
           </div>
 
-          {/* Primary CTA Button */}
-          <div className="w-full mb-6">
-            <a
-              href={primaryAction.url}
-              target="_blank"
-              rel="noopener noreferrer"
+          {/* Primary CTA - always /join (never bare wa.me) */}
+          <div className="w-full mb-3 space-y-3">
+            <Link
+              to={primaryAction.url}
+              data-cta-location="linktree"
               className="group w-full p-4 rounded-2xl bg-[#C2A053] hover:bg-[#d4b05e] text-[#141210] border border-[#d4b05e] transition-all duration-300 flex items-center justify-between gap-4 shadow-xl shadow-gold/15 scale-[1.01]"
             >
               <div className="w-10 h-10 rounded-xl bg-black/10 text-[#141210] grid place-items-center shrink-0">
@@ -98,7 +104,17 @@ const Linktree = () => {
                 </p>
               </div>
               <ArrowUpRight size={18} className="shrink-0 text-[#141210]" />
-            </a>
+            </Link>
+            <Link
+              to={softEntry.url}
+              data-cta-location="linktree"
+              className="group block w-full p-3.5 rounded-2xl bg-[#221F1C]/90 border border-white/15 hover:border-[#C2A053]/60 text-left transition-all"
+            >
+              <h2 className="font-serif text-sm font-medium text-white group-hover:text-[#E6C675]">
+                {softEntry.title}
+              </h2>
+              <p className="text-xs text-stone-400 mt-0.5">{softEntry.subtitle}</p>
+            </Link>
           </div>
 
           {/* Divider label */}

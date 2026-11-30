@@ -23,7 +23,7 @@ const AIJournaling = () => {
   return (
     <Layout>
       <SEO
-        title="Best AI Journaling Apps of 2026 — Comparison & Guide"
+        title="Best AI Journaling Apps of 2026 - Comparison & Guide"
         description="An honest comparison of the best AI journaling apps in 2026. Explore Rosebud, Stoic, and The Mirror Project by GenMyo to choose the right tool for reflection."
         jsonSchema={aiJournalingSchema}
       />
@@ -154,7 +154,7 @@ const AIJournaling = () => {
               Start your reflection →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · About 2 minutes · No app, no account, no card
+              Free · About 2 minutes · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">What we store →</Link>
             </p>

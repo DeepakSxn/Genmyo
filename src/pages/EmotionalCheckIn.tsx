@@ -6,11 +6,11 @@ import { MessageCircle, Heart, Compass, Zap, Brain, ArrowRight, CheckCircle } fr
 const faqs = [
   {
     q: "What is an emotional check-in?",
-    a: "An emotional check-in is the act of pausing to honestly ask yourself what you're feeling right now — not what you think you should feel, or what you felt yesterday, but your actual present-moment inner state. It's a practice of naming your experience before reacting to it.",
+    a: "An emotional check-in is the act of pausing to honestly ask yourself what you're feeling right now - not what you think you should feel, or what you felt yesterday, but your actual present-moment inner state. It's a practice of naming your experience before reacting to it.",
   },
   {
     q: "How often should I do an emotional check-in?",
-    a: "There's no rule. Most people find a brief weekly check-in more sustainable and more honest than a daily one. The goal isn't frequency — it's genuine attention when you actually need it.",
+    a: "There's no rule. Most people find a brief weekly check-in more sustainable and more honest than a daily one. The goal isn't frequency - it's genuine attention when you actually need it.",
   },
   {
     q: "Can AI help with self-reflection and emotional check-ins?",
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "How is this different from journaling?",
-    a: "Journaling is self-directed writing — which is great, but often hard to start. GenMyo asks the questions for you, one at a time, inside a conversation. You respond like you would to a thoughtful friend. No blank page, no pressure.",
+    a: "Journaling is self-directed writing - which is great, but often hard to start. GenMyo asks the questions for you, one at a time, inside a conversation. You respond like you would to a thoughtful friend. No blank page, no pressure.",
   },
 ];
 
@@ -31,30 +31,30 @@ const emotionalCheckInSchema = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://genmyo.ai/emotional-check-in#webpage",
-      "url": "https://genmyo.ai/emotional-check-in",
-      "name": "How to Do an Emotional Check-In — Without the Pressure | GenMyo",
-      "about": { "@id": "https://genmyo.ai/#mirror-project" },
-      "isPartOf": { "@id": "https://genmyo.ai/#website" },
+      "@id": "https://www.genmyo.ai/emotional-check-in#webpage",
+      "url": "https://www.genmyo.ai/emotional-check-in",
+      "name": "How to Do an Emotional Check-In - Without the Pressure | GenMyo",
+      "about": { "@id": "https://www.genmyo.ai/#mirror-project" },
+      "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
       "dateModified": "2026-07-20"
     },
     {
       "@type": "HowTo",
-      "@id": "https://genmyo.ai/emotional-check-in#howto",
+      "@id": "https://www.genmyo.ai/emotional-check-in#howto",
       "name": "How to do an emotional check-in",
       "description": "A simple three-step emotional check-in you can do in about two minutes, guided by The Mirror Project by GenMyo on WhatsApp.",
       "totalTime": "PT2M",
-      "provider": { "@id": "https://genmyo.ai/#organization" },
+      "provider": { "@id": "https://www.genmyo.ai/#organization" },
       "step": [
         {
           "@type": "HowToStep",
           "name": "Pause and arrive",
-          "text": "Stop what you're doing for a moment. You don't need a quiet room or a routine — just a few minutes where you're not performing for anyone."
+          "text": "Stop what you're doing for a moment. You don't need a quiet room or a routine - just a few minutes where you're not performing for anyone."
         },
         {
           "@type": "HowToStep",
           "name": "Answer one honest question",
-          "text": "Instead of asking yourself 'how am I?', let one specific question do the work — for example: what's been quietly sitting with you this week?"
+          "text": "Instead of asking yourself 'how am I?', let one specific question do the work - for example: what's been quietly sitting with you this week?"
         },
         {
           "@type": "HowToStep",
@@ -65,8 +65,8 @@ const emotionalCheckInSchema = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://genmyo.ai/emotional-check-in#faqpage",
-      "isPartOf": { "@id": "https://genmyo.ai/#website" },
+      "@id": "https://www.genmyo.ai/emotional-check-in#faqpage",
+      "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
       "mainEntity": faqs.map((f) => ({
         "@type": "Question",
         "name": f.q,
@@ -80,8 +80,8 @@ const EmotionalCheckIn = () => {
   return (
     <Layout>
       <SEO
-        title="How to Do an Emotional Check-In — Without the Pressure | GenMyo"
-        description="A daily or weekly emotional check-in helps you name what you're feeling before you react. No blank page, no app — just one guided question at a time inside WhatsApp."
+        title="How to Do an Emotional Check-In - Without the Pressure | GenMyo"
+        description="A daily or weekly emotional check-in helps you name what you're feeling before you react. No blank page, no app - just one guided question at a time inside WhatsApp."
         jsonSchema={emotionalCheckInSchema}
       />
 
@@ -95,11 +95,11 @@ const EmotionalCheckIn = () => {
             How to Do an Emotional Check-In
           </h1>
           <p className="text-body-large max-w-2xl mx-auto mb-10 animate-fade-up delay-150 text-muted-foreground">
-            Not a mood tracker. Not a journaling habit. A simple, honest pause — one question at a time — so you know what's actually going on inside before the day gets away from you.
+            Not a mood tracker. Not a journaling habit. A simple, honest pause - one question at a time - so you know what's actually going on inside before the day gets away from you.
           </p>
           <div className="bg-cream rounded-2xl p-6 border border-border/80 text-left max-w-2xl mx-auto animate-fade-up delay-200">
             <p className="text-body-large text-foreground font-serif leading-relaxed">
-              An emotional check-in is the act of pausing to honestly ask yourself what you're feeling right now — not what you think you should feel, but your actual present-moment inner state. It is the simplest form of self-awareness, and it is the thing most people skip.
+              An emotional check-in is the act of pausing to honestly ask yourself what you're feeling right now - not what you think you should feel, but your actual present-moment inner state. It is the simplest form of self-awareness, and it is the thing most people skip.
             </p>
           </div>
         </div>
@@ -115,20 +115,27 @@ const EmotionalCheckIn = () => {
                 Why does checking in with yourself feel hard?
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                You know the feeling. Something's off — not broken, not in crisis, just slightly disconnected — and you can't quite name it. You're busy, so you push through. A week passes. The low hum doesn't leave; it just becomes familiar.
+                You know the feeling. Something's off - not broken, not in crisis, just slightly disconnected - and you can't quite name it. You're busy, so you push through. A week passes. The low hum doesn't leave; it just becomes familiar.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                The problem isn't that you lack self-awareness. It's that the standard tools — blank journals, mood apps, meditation streaks — all require you to already know what you're feeling before you start. A genuine check-in works differently: it asks the question <em>for</em> you, one at a time, slowly enough that an honest answer can surface.
+                The problem isn't that you lack self-awareness. It's that the standard tools - blank journals, mood apps, meditation streaks - all require you to already know what you're feeling before you start. A genuine check-in works differently: it asks the question <em>for</em> you, one at a time, slowly enough that an honest answer can surface.
               </p>
             </div>
 
-            {/* Proprietary callout */}
+            {/* Research callout - only claims published in /100-conversations */}
             <div className="bg-secondary/40 p-6 rounded-2xl border-l-4 border-accent">
               <h4 className="font-sans text-xs font-semibold uppercase tracking-wider text-accent mb-2">
                 What our research found
               </h4>
               <p className="text-foreground text-sm font-serif leading-relaxed italic">
-                "In our 100-conversations research, 68% of participants said they felt emotionally clearer after one structured check-in than after an entire week of attempting to keep a journal. The difference was the question being asked for them, not by them."
+                "In our early research (n = 108 guided reflections), people often said a single clear question helped them name what was going on - before any advice was given. The difference was the question being asked for them, not by them."
+              </p>
+              <p className="text-xs text-muted-foreground mt-3">
+                Read the methods:{" "}
+                <Link to="/100-conversations" className="underline hover:text-foreground">
+                  100 Conversations report
+                </Link>
+                .
               </p>
             </div>
 
@@ -137,10 +144,10 @@ const EmotionalCheckIn = () => {
                 How is an emotional check-in different from journaling?
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Journaling is a blank canvas — powerful when you know what you want to explore, paralysing when you don't. An emotional check-in is a guided conversation: someone (or something) asks you one specific, honest question, and you respond to it. No opening line to write. No pressure to fill a page.
+                Journaling is a blank canvas - powerful when you know what you want to explore, paralysing when you don't. An emotional check-in is a guided conversation: someone (or something) asks you one specific, honest question, and you respond to it. No opening line to write. No pressure to fill a page.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                That's what The Mirror Project by GenMyo is. It asks the questions. You answer them in WhatsApp — the app already on your phone. The whole thing takes a few minutes and leaves you knowing something about yourself you didn't know before you started.
+                That's what The Mirror Project by GenMyo is. It asks the questions. You answer them in WhatsApp - the app already on your phone. The whole thing takes a few minutes and leaves you knowing something about yourself you didn't know before you started.
               </p>
             </div>
 
@@ -153,10 +160,10 @@ const EmotionalCheckIn = () => {
         <div className="container-narrow text-center">
           <p className="font-serif text-xl text-foreground mb-2">Ready to try one right now?</p>
           <p className="text-sm text-muted-foreground mb-6">
-            A gentle check-in is waiting. No app. No account. No blank page.
+            A gentle check-in is waiting. No app download. A short sign-up, then WhatsApp. No blank page.
           </p>
           <Link
-            to="/join"
+            to="/quiz"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-[#B0703E] text-white rounded-full hover:opacity-90 transition-opacity shadow-sm"
           >
             <MessageCircle size={18} />
@@ -190,7 +197,7 @@ const EmotionalCheckIn = () => {
                 icon: Brain,
                 number: "02",
                 q: "What's been taking up the most space in my mind today?",
-                note: "Not the loudest thing — the heaviest. The one you keep circling back to.",
+                note: "Not the loudest thing - the heaviest. The one you keep circling back to.",
               },
               {
                 icon: Compass,
@@ -202,7 +209,7 @@ const EmotionalCheckIn = () => {
                 icon: Zap,
                 number: "04",
                 q: "What's one small thing that would make me feel more like myself today?",
-                note: "Small. Specific. Yours — not what someone else would say you should do.",
+                note: "Small. Specific. Yours - not what someone else would say you should do.",
               },
             ].map(({ icon: Icon, number, q, note }) => (
               <div
@@ -249,7 +256,7 @@ const EmotionalCheckIn = () => {
                   ["Format", "Long listicle", "One question at a time in WhatsApp"],
                   ["Starting effort", "Read 1,500 words first", "Reply to one message"],
                   ["Who asks the questions", "You have to", "We do"],
-                  ["App required", "Sometimes yes", "No — runs in WhatsApp"],
+                  ["App required", "Sometimes yes", "No - runs in WhatsApp"],
                   ["Cost", "Free (ad-supported)", "Free, no ads"],
                   ["Leaves you with", "More to-read bookmarks", "One honest answer about yourself"],
                 ].map(([label, col1, col2], i) => (
@@ -273,7 +280,7 @@ const EmotionalCheckIn = () => {
               More on the inner wellness space
             </h2>
             <p className="text-sm text-muted-foreground">
-              Explore connected topics — all journaling-free, all in the same quiet territory.
+              Explore connected topics - all journaling-free, all in the same quiet territory.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto text-center sm:text-left">
@@ -328,7 +335,7 @@ const EmotionalCheckIn = () => {
           </p>
           <div className="flex flex-col items-center">
             <Link
-              to="/join"
+              to="/quiz"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-gold text-gold-foreground rounded-full hover:opacity-90 transition-opacity"
             >
               <MessageCircle size={18} />
@@ -337,7 +344,7 @@ const EmotionalCheckIn = () => {
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
               GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
               <br />
-              Free · No app, no account, no card ·{" "}
+              Free · No app download · 30-second sign-up ·{" "}
               <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">
                 What we store →
               </Link>

@@ -128,7 +128,7 @@ const Stories = () => {
         .stories-page .cover h1 {
           font-family: "Fraunces", "Cambria", serif;
           font-weight: 600;
-          font-size: clamp(38px, 8vw, 64px);
+          font-size: clamp(2.375rem, min(6vw, 8.5vh), 4rem);
           line-height: 1.05;
           margin: 14px 0 10px;
           letter-spacing: -0.01em;
@@ -458,6 +458,9 @@ const Stories = () => {
           <h1>Four lives. Four generations.</h1>
           <h2>One quiet companion.</h2>
           <p className="sub">Meet Aisha, David, Priya and Chris, and the room they carry in their pocket.</p>
+          <p className="sub" style={{ marginTop: "0.75rem", opacity: 0.75, fontSize: "0.85rem" }}>
+            Composite, illustrative stories - not individual case studies.
+          </p>
           <div className="mt-6 mb-2">
           </div>
           <hr className="rule" />
@@ -564,7 +567,7 @@ const Stories = () => {
               <div className="ic"><Sparkles size={24} /></div>
               <div>
                 <h3>Reflections that learn you</h3>
-                <p>Gentle, intelligent prompts that adapt to your mood, your pace, and your life stage—never nagging, never judging, never counting streaks.</p>
+                <p>Gentle, intelligent prompts that adapt to your mood, your pace, and your life stage-never nagging, never judging, never counting streaks.</p>
               </div>
             </div>
 

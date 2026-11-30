@@ -6,23 +6,23 @@ import { MessageCircle, Wifi, Wind, Coffee, Moon, ArrowRight } from "lucide-reac
 const faqs = [
   {
     q: "Why do I feel disconnected from myself?",
-    a: "Disconnection is a protective mechanism. When the rate of external input — stress, decisions, notifications, expectations — exceeds your internal processing speed, your mind creates a buffer between you and your feelings. This prevents overload but leaves you feeling numb, on autopilot, or emotionally absent.",
+    a: "Disconnection is a protective mechanism. When the rate of external input - stress, decisions, notifications, expectations - exceeds your internal processing speed, your mind creates a buffer between you and your feelings. This prevents overload but leaves you feeling numb, on autopilot, or emotionally absent.",
   },
   {
     q: "Is feeling emotionally numb the same as feeling disconnected?",
-    a: "They often come together. Emotional numbness is one expression of disconnection — the blunting of feelings as a side effect of that protective buffer. You can feel disconnected without being fully numb: present physically, absent from your own experience.",
+    a: "They often come together. Emotional numbness is one expression of disconnection - the blunting of feelings as a side effect of that protective buffer. You can feel disconnected without being fully numb: present physically, absent from your own experience.",
   },
   {
     q: "I don't feel sad exactly. I just feel… nothing. Is that normal?",
-    a: "Yes, and it's more common than people admit. 'Nothing' is often a feeling in disguise — accumulated tiredness, low-grade grief, or unprocessed stress that hasn't been given a name yet. Naming it is the first step to shifting it.",
+    a: "Yes, and it's more common than people admit. 'Nothing' is often a feeling in disguise - accumulated tiredness, low-grade grief, or unprocessed stress that hasn't been given a name yet. Naming it is the first step to shifting it.",
   },
   {
     q: "How do I reconnect with myself when I feel like this?",
-    a: "Intense introspection usually makes it worse. The most effective approach is narrow focus: one honest question, one honest answer, in a familiar space with no pressure. That's what The Mirror Project by GenMyo is designed to offer — a quiet check-in, not a deep excavation.",
+    a: "Intense introspection usually makes it worse. The most effective approach is narrow focus: one honest question, one honest answer, in a familiar space with no pressure. That's what The Mirror Project by GenMyo is designed to offer - a quiet check-in, not a deep excavation.",
   },
   {
     q: "Is this something I should see a therapist about?",
-    a: "If disconnection is persistent, severe, or accompanied by distressing symptoms like depersonalization disorder, please consult a licensed professional. GenMyo is a self-awareness practice — not therapy, not a crisis service. For crisis support, contact a local mental health helpline.",
+    a: "If disconnection is persistent, severe, or accompanied by distressing symptoms like depersonalization disorder, please consult a licensed professional. GenMyo is a self-awareness practice - not therapy, not a crisis service. For crisis support, contact a local mental health helpline.",
   },
 ];
 
@@ -40,19 +40,19 @@ const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Feeling Disconnected from Yourself: Why It Happens & What Actually Helps",
-  "description": "Feeling emotionally numb, on autopilot, or disconnected from yourself? Understand the psychology and find a gentle first step back — inside WhatsApp.",
+  "description": "Feeling emotionally numb, on autopilot, or disconnected from yourself? Understand the psychology and find a gentle first step back - inside WhatsApp.",
   "publisher": {
     "@type": "Organization",
     "name": "GenMyo",
-    "logo": { "@type": "ImageObject", "url": "https://genmyo.ai/favicon.png" },
+    "logo": { "@type": "ImageObject", "url": "https://www.genmyo.ai/favicon.png" },
   },
   "datePublished": "2026-07-16",
 };
 
 const signs = [
   { icon: Wifi, label: "Going through the motions", desc: "Physically present, mentally somewhere else. You complete tasks but feel like you're watching yourself do them from a distance." },
-  { icon: Wind, label: "Can't name what you're feeling", desc: "Something is there — you can sense the weight of it — but when you try to put a word to it, you come up blank." },
-  { icon: Moon, label: "Emotionally flat", desc: "Things that used to spark something — music, a conversation, a good meal — land without much resonance." },
+  { icon: Wind, label: "Can't name what you're feeling", desc: "Something is there - you can sense the weight of it - but when you try to put a word to it, you come up blank." },
+  { icon: Moon, label: "Emotionally flat", desc: "Things that used to spark something - music, a conversation, a good meal - land without much resonance." },
   { icon: Coffee, label: "Constantly busy, zero clarity", desc: "Your schedule is full. Your mind is full. But there's no sense of moving toward anything. Just movement for its own sake." },
 ];
 
@@ -75,11 +75,11 @@ const FeelingDisconnected = () => {
             Feeling Disconnected from Yourself
           </h1>
           <p className="text-body-large max-w-2xl mx-auto mb-10 animate-fade-up delay-150 text-muted-foreground">
-            Not sad exactly. Not anxious exactly. Just… off. Present in the room but absent from your own experience. If that resonates, you're not alone — and there's a name for what you're going through.
+            Not sad exactly. Not anxious exactly. Just… off. Present in the room but absent from your own experience. If that resonates, you're not alone - and there's a name for what you're going through.
           </p>
           <div className="bg-cream rounded-2xl p-6 border border-border/80 text-left max-w-2xl mx-auto animate-fade-up delay-200">
             <p className="text-body-large text-foreground font-serif leading-relaxed">
-              Feeling disconnected from yourself is a real and common experience — a protective mechanism that kicks in when the world demands more than you can process. Understanding it is the first step. A single honest check-in is often the second.
+              Feeling disconnected from yourself is a real and common experience - a protective mechanism that kicks in when the world demands more than you can process. Understanding it is the first step. A single honest check-in is often the second.
             </p>
           </div>
         </div>
@@ -122,10 +122,10 @@ const FeelingDisconnected = () => {
                 Why do I feel disconnected from myself?
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Disconnection is your nervous system's way of protecting you. When the pace of external demands — decisions to make, things to perform, emotions to manage — outstrips your ability to process them, your mind creates distance between you and your inner experience. It blunts the signal.
+                Disconnection is your nervous system's way of protecting you. When the pace of external demands - decisions to make, things to perform, emotions to manage - outstrips your ability to process them, your mind creates distance between you and your inner experience. It blunts the signal.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                In the short term, this is adaptive. You keep functioning. You get through the meeting. But when the buffer stays up, you stop knowing how you feel. And when you stop knowing how you feel, you start making choices on autopilot — choices that move you further from what you actually need.
+                In the short term, this is adaptive. You keep functioning. You get through the meeting. But when the buffer stays up, you stop knowing how you feel. And when you stop knowing how you feel, you start making choices on autopilot - choices that move you further from what you actually need.
               </p>
             </div>
 
@@ -135,7 +135,7 @@ const FeelingDisconnected = () => {
                 Our research found
               </h4>
               <p className="text-foreground text-sm font-serif leading-relaxed italic">
-                "72% of participants in our 100-conversations report described their primary state as 'disconnected' — not depressed, not anxious, just off. Structured, single-focus questions helped them ground themselves better than open-ended writing."
+                "72% of participants in our 100-conversations report described their primary state as 'disconnected' - not depressed, not anxious, just off. Structured, single-focus questions helped them ground themselves better than open-ended writing."
               </p>
             </div>
 
@@ -144,7 +144,7 @@ const FeelingDisconnected = () => {
                 How do you reconnect with yourself when you feel numb?
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Counterintuitively, intense introspection — "why do I feel this way? what's wrong with me? what should I do?" — tends to deepen the disconnection. You're asking an overwhelmed system to do more analytical work.
+                Counterintuitively, intense introspection - "why do I feel this way? what's wrong with me? what should I do?" - tends to deepen the disconnection. You're asking an overwhelmed system to do more analytical work.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
                 What works better is narrowing the focus to one question, asked gently, in a low-pressure context. Not "what's wrong with your whole life?" but "what's taking up the most space in your mind right now?" One honest answer to one specific question often does more than a full evening of unstructured reflection.
@@ -165,13 +165,13 @@ const FeelingDisconnected = () => {
             No blank page. No app. Just a quiet check-in in WhatsApp, waiting when you're ready.
           </p>
           <Link
-            to="/join?context=I've been feeling disconnected from myself"
+            to="/quiz"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-[#B0703E] text-white rounded-full hover:opacity-90 transition-opacity shadow-sm"
           >
             <MessageCircle size={18} />
             Start your reflection →
           </Link>
-          <p className="text-xs text-muted-foreground mt-3">Free · No app, no account, no card</p>
+          <p className="text-xs text-muted-foreground mt-3">Free · No app download · 30-second sign-up</p>
         </div>
       </section>
 
@@ -214,7 +214,7 @@ const FeelingDisconnected = () => {
                   "Responding in a familiar, low-pressure space",
                   "Naming the feeling, even if imprecisely",
                   "Small action that doesn't require feeling 'ready'",
-                  "Not needing to fix it — just noticing it",
+                  "Not needing to fix it - just noticing it",
                 ].map((item) => (
                   <li key={item} className="flex gap-3 text-sm text-foreground leading-relaxed">
                     <span className="text-accent flex-shrink-0 mt-0.5">✓</span>
@@ -287,14 +287,14 @@ const FeelingDisconnected = () => {
           </p>
           <div className="flex flex-col items-center">
             <Link
-              to="/join?context=I've been feeling disconnected from myself"
+              to="/quiz"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-gold text-gold-foreground rounded-full hover:opacity-90 transition-opacity"
             >
               <MessageCircle size={18} />
               Start your reflection on WhatsApp →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private.{" "}
               <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">

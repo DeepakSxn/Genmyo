@@ -2,6 +2,7 @@ import personaRajit from "@/assets/Rajit.png";
 import personaSid from "@/assets/sid.png";
 import personaGaurav from "@/assets/gaurav.jpg";
 import personaDeepak from "@/assets/deepak.png";
+import personaSaptajit from "@/assets/saptajit.jpg";
 import Layout from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { Link } from "react-router-dom";
@@ -37,7 +38,7 @@ const teamSchema = {
       description:
         "Building agentic AI systems and intelligent workflows while driving product development, business operations, and growth strategy.",
       image: "https://www.genmyo.ai/gaurav.jpg",
-      sameAs: ["https://www.linkedin.com/in/gaurav-singh-5392a7272/"],
+      sameAs: ["https://www.linkedin.com/in/gaurav-singh345/"],
     },
     {
       "@type": "Person",
@@ -49,6 +50,16 @@ const teamSchema = {
       image: "https://www.genmyo.ai/deepak.png",
       sameAs: ["https://www.linkedin.com/in/deepaksxn"],
     },
+    {
+      "@type": "Person",
+      name: "Saptajit Banerjee",
+      jobTitle: "Social Media & Growth Lead",
+      worksFor: { "@type": "Organization", name: "GenMyo" },
+      description:
+        "Leads social media, content, and growth at GenMyo, across content, community, organic and paid campaigns, partner outreach, and B2B acquisition.",
+      image: "https://www.genmyo.ai/saptajit.jpg",
+      sameAs: ["https://www.linkedin.com/in/saptajitbanerjee/"],
+    },
   ],
 };
 
@@ -56,7 +67,7 @@ const Team = () => {
   return (
     <Layout>
       <SEO
-        title="The People Behind GenMyo — Team & Founders"
+        title="The People Behind GenMyo - Team & Founders"
         description="Meet the small team building The Mirror Project. Who we are, what we've built before, and why we chose to make something quiet."
       />
       <Helmet>
@@ -83,7 +94,7 @@ const Team = () => {
           <div className="max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start mb-10 md:mb-12">
               <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden flex-shrink-0 bg-secondary">
-                <img src={personaRajit} alt="Rajit Punshi, Founder of GenMyo — AI wellness platform" className="w-full h-full object-cover" width={1080} height={1080} loading="lazy" />
+                <img src={personaRajit} alt="Rajit Punshi, Founder of GenMyo - AI wellness platform" className="w-full h-full object-cover" width={1080} height={1080} loading="lazy" />
               </div>
               <div>
                 <p className="text-sm font-medium tracking-widest uppercase text-accent mb-4">
@@ -203,7 +214,7 @@ const Team = () => {
                 Gaurav brings a unique blend of technical AI capability and strategic business growth expertise. He specializes in designing intelligent agentic AI systems and automated workflows that directly connect engineering innovation with real-world business impact and user value.
               </p>
               <p>
-                He works across both technical engineering and non-technical growth—focusing on product development, AI-driven process automation and business operations. By combining modern AI capabilities with practical growth strategy, he helps build scalable infrastructure and execution models that expand market reach, optimize operations, and drive sustainable business growth.
+                He works across both technical engineering and non-technical growth-focusing on product development, AI-driven process automation and business operations. By combining modern AI capabilities with practical growth strategy, he helps build scalable infrastructure and execution models that expand market reach, optimize operations, and drive sustainable business growth.
               </p>
             </div>
           </div>
@@ -247,7 +258,51 @@ const Team = () => {
                 Deepak leads core software development and technical product engineering for GenMyo. Driven by structured thinking and creative problem-solving, he specializes in early-stage research, rapid experimentation, and transforming abstract ideas into robust, production-grade applications.
               </p>
               <p>
-                He focuses primarily on the technical development of the platform—building product features, engineering automated workflows, and deploying predictive data models. His hands-on technical architecture ensures that what is designed is executed with precision, high performance, and long-term scalability.
+                He focuses primarily on the technical development of the platform-building product features, engineering automated workflows, and deploying predictive data models. His hands-on technical architecture ensures that what is designed is executed with precision, high performance, and long-term scalability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* Saptajit */}
+      <section className="section-padding bg-background border-t border-border/40">
+        <div className="container-wide px-6 md:px-12">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start mb-10 md:mb-12">
+              <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden flex-shrink-0 bg-secondary">
+                <img
+                  src={personaSaptajit}
+                  alt="Saptajit Banerjee, Social Media and Growth Lead at GenMyo"
+                  className="w-full h-full object-cover object-center"
+                  width={270}
+                  height={270}
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p className="text-sm font-medium tracking-widest uppercase text-accent mb-4">
+                  Social Media & Growth Lead
+                </p>
+                <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-4">
+                  Saptajit Banerjee
+                </h2>
+                <a
+                  href="https://www.linkedin.com/in/saptajitbanerjee/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 ml-0.5 mt-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground hover:underline"
+                >
+                  <Linkedin size={16} />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+            <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
+              <p>
+                Saptajit leads social media, content and growth initiatives at GenMyo, working across social media strategy, content creation, community engagement, and organic and paid growth campaigns. His work also spans influencer and partner outreach, B2B client acquisition, and performance reporting, contributing to GenMyo's audience development and market presence.
+              </p>
+              <p>
+                With international exposure across business, marketing and finance, Saptajit brings a broader commercial perspective to his work, combining creative communication with an understanding of markets, audiences and business growth. At GenMyo, he focuses on building a distinctive digital presence while developing practical growth initiatives across consumer and B2B audiences.
               </p>
             </div>
           </div>

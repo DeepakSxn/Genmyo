@@ -12,7 +12,7 @@ export const FAQSection = () => {
     },
     {
       q: "Is GenMyo a journaling app or a meditation app?",
-      a: "No. GenMyo is not a journaling app, a diary, or a meditation library. There is no blank page to fill and no content to browse. The Mirror Project by GenMyo guides you through a short reflection by asking questions — you simply answer, at your own pace."
+      a: "No. GenMyo is not a journaling app, a diary, or a meditation library. There is no blank page to fill and no content to browse. The Mirror Project by GenMyo guides you through a short reflection by asking questions - you simply answer, at your own pace."
     },
     {
       q: "Is it free?",
@@ -20,7 +20,7 @@ export const FAQSection = () => {
     },
     {
       q: "Do I need to download an app?",
-      a: "No. GenMyo runs directly within WhatsApp. There are no accounts to create, passwords to remember, or new applications to install on your phone. You reflect using the interface you already interact with daily."
+      a: "No new app to install. You complete a short sign-up on genmyo.ai, then reflect inside WhatsApp - the messaging app you already use. No separate wellness app password to remember."
     },
     {
       q: "How long does a reflection take?",
@@ -56,26 +56,11 @@ export const FAQSection = () => {
     }
   ];
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.a.replace(/\n/g, " ")
-      }
-    }))
-  };
+  // FAQPage JSON-LD lives only on pages that own their FAQs (e.g. /faq, cluster articles).
+  // Emitting it here duplicated FAQPage on every Layout page that also passes its own schema.
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      
       <section id="faq" className="section-padding bg-background border-t border-border/20 scroll-mt-20">
         <div className="container-narrow">
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -84,7 +69,7 @@ export const FAQSection = () => {
           </div>
 
           {/*
-            Native <details> — not Radix Accordion.
+            Native <details> - not Radix Accordion.
             Production serves prerendered HTML; Radix leaves closed panels empty and
             needs client JS to open. <details> works in static HTML and after React mounts.
           */}

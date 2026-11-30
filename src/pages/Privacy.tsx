@@ -5,7 +5,7 @@ const Privacy = () => {
   return (
     <Layout>
       <SEO
-        title="Privacy & Your Data — What GenMyo Stores, and What It Doesn't"
+        title="Privacy & Your Data - What GenMyo Stores, and What It Doesn't"
         description="Plain English: what we store from your reflections, how long we keep it, who can read it, whether it trains AI models, and how to delete everything in one message."
       />
 

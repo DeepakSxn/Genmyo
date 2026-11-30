@@ -14,7 +14,7 @@ const Plan = () => {
       timeline: "Now",
       status: "active",
       image: phaseCrawl,
-      alt: "Phase 1 — The Mirror Project: guided WhatsApp reflection sessions helping users build daily self-awareness habits",
+      alt: "Phase 1 - The Mirror Project: guided WhatsApp reflection sessions helping users build daily self-awareness habits",
       description:
         "A free, lightweight experience designed to help you build small but meaningful habits of self-reflection.",
       outcome:
@@ -26,7 +26,7 @@ const Plan = () => {
       timeline: "Coming Soon",
       status: "upcoming",
       image: phaseWalk,
-      alt: "Phase 2 — Personalised Growth: AI that adapts to your reflection patterns and delivers tailored prompts over time",
+      alt: "Phase 2 - Personalised Growth: AI that adapts to your reflection patterns and delivers tailored prompts over time",
       description:
         "AI-enhanced experiences that adapt to you, making every interaction more relevant and more useful over time.",
       outcome:
@@ -38,7 +38,7 @@ const Plan = () => {
       timeline: "On the Horizon",
       status: "future",
       image: phaseRun,
-      alt: "Phase 3 — The Full GenMyo Platform: expert content, structured inner-development pathways and community spaces",
+      alt: "Phase 3 - The Full GenMyo Platform: expert content, structured inner-development pathways and community spaces",
       description:
         "A complete ecosystem for sustained inner development, combining AI-driven pathways, a curated repository of expert-led content and resources, and a supportive community.",
       outcome:
@@ -49,7 +49,7 @@ const Plan = () => {
   return (
     <Layout>
       <SEO
-        title="The Roadmap — From WhatsApp Reflection to Full AI Wellness Platform"
+        title="The Roadmap - From WhatsApp Reflection to Full AI Wellness Platform"
         description="See how GenMyo evolves from The Mirror Project (live on WhatsApp) to personalised AI growth pathways and a full inner wellness platform. Join us at the beginning."
         canonical="/plan"
       />

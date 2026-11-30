@@ -15,6 +15,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Image / file backups from compression (never commit)
+*.bak
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -26,6 +26,8 @@ import Quiz from "./pages/Quiz";
 import FoundersStory from "./pages/FoundersStory";
 import ForBusiness from "./pages/ForBusiness";
 import ForGood from "./pages/ForGood";
+import GuidePage from "./pages/GuidePage";
+import HubPage from "./pages/HubPage";
 
 export const AppRoutes = () => (
   <>
@@ -41,7 +43,21 @@ export const AppRoutes = () => (
       <Route path="/philosophy" element={<Philosophy />} />
       <Route path="/how-it-works" element={<HowItWorks />} />
       <Route path="/faq" element={<FAQ />} />
-      <Route path="/whatsapp-journaling" element={<Navigate to="/emotional-check-in" replace />} />
+      {/* Demand-led guide pages (plan P5) — content in src/data/guidePages.ts */}
+      {/* Hub pages (plan P4-1) — content in src/data/hubPages.ts */}
+      <Route path="/guides" element={<HubPage path="/guides" />} />
+      <Route path="/guide" element={<Navigate to="/guides" replace />} />
+      <Route path="/self-reflection-questions" element={<HubPage path="/self-reflection-questions" />} />
+      <Route path="/alternatives" element={<HubPage path="/alternatives" />} />
+      <Route path="/overthinking" element={<GuidePage path="/overthinking" />} />
+      <Route path="/understand-your-emotions" element={<GuidePage path="/understand-your-emotions" />} />
+      <Route path="/feeling-empty" element={<GuidePage path="/feeling-empty" />} />
+      <Route path="/emotional-check-in-questions" element={<GuidePage path="/emotional-check-in-questions" />} />
+      <Route path="/feeling-lost-in-life" element={<GuidePage path="/feeling-lost-in-life" />} />
+      <Route path="/self-discovery" element={<GuidePage path="/self-discovery" />} />
+      <Route path="/burnout" element={<GuidePage path="/burnout" />} />
+      <Route path="/how-to-start-journaling" element={<GuidePage path="/how-to-start-journaling" />} />
+      <Route path="/whatsapp-journaling" element={<GuidePage path="/whatsapp-journaling" />} />
       <Route path="/ai-journaling" element={<Navigate to="/emotional-check-in" replace />} />
       <Route path="/alternatives/rosebud" element={<RosebudAlternative />} />
       <Route path="/alternatives/stoic" element={<StoicAlternative />} />

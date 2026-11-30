@@ -4,6 +4,7 @@ import { SEO } from "@/components/SEO";
 import { MessageCircle, Check, X, Shield, ArrowRight } from "lucide-react";
 import { trackCTAClickWhatsApp } from "@/lib/analytics";
 import { clusterArticles } from "@/data/clusterContent";
+import { CATEGORY_HUB } from "@/data/hubPages";
 import { getWhatsAppUrl } from "@/config/whatsapp";
 
 interface ClusterArticleProps {
@@ -20,6 +21,7 @@ const ClusterArticle = ({ slug: propSlug }: ClusterArticleProps) => {
   }
 
   const waUrl = getWhatsAppUrl();
+  const hub = CATEGORY_HUB[article.category] ?? { href: "/guides", label: "Guides" };
 
   // Create dynamic BlogPosting and BreadcrumbList schemas
   const blogPostingSchema = {
@@ -34,7 +36,7 @@ const ClusterArticle = ({ slug: propSlug }: ClusterArticleProps) => {
       "name": "GenMyo",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://genmyo.ai/favicon.png"
+        "url": "https://www.genmyo.ai/favicon.png"
       }
     }
   };
@@ -47,19 +49,19 @@ const ClusterArticle = ({ slug: propSlug }: ClusterArticleProps) => {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://genmyo.ai"
+        "item": "https://www.genmyo.ai"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": article.category,
-        "item": `https://genmyo.ai/${article.category.toLowerCase().replace(/[^a-z0-9]/g, "-")}`
+        "name": hub.label,
+        "item": `https://www.genmyo.ai${hub.href}`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": article.title,
-        "item": `https://genmyo.ai/${article.slug}`
+        "item": `https://www.genmyo.ai/${article.slug}`
       }
     ]
   };
@@ -79,7 +81,9 @@ const ClusterArticle = ({ slug: propSlug }: ClusterArticleProps) => {
         <div className="container-narrow flex flex-col items-center justify-center">
           <div className="text-center w-full">
             <p className="text-sm font-medium tracking-widest uppercase text-accent mb-6 animate-fade-up">
-              {article.category}
+              <Link to={hub.href} className="hover:text-foreground transition-colors">
+                {hub.label}
+              </Link>
             </p>
             <h1 className="heading-display text-foreground mb-8 animate-fade-up delay-100">
               {article.title}
@@ -153,17 +157,24 @@ const ClusterArticle = ({ slug: propSlug }: ClusterArticleProps) => {
               </div>
             )}
 
-            {/* Mid-Scroll WhatsApp CTA Card */}
+            {/* Soft entry: quiz first for cold SEO traffic, then join */}
             <div className="my-10 p-6 bg-cream rounded-2xl border border-border/80 text-center max-w-lg mx-auto">
               <Link
-                to="/join"
+                to="/quiz"
+                data-cta-location="content"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 w-full text-base font-medium bg-[#B0703E] text-white rounded-full hover:opacity-90 transition-opacity shadow-sm"
               >
-                <MessageCircle size={18} />
-                Reflect on WhatsApp — Free
+                Take the 2-min inner weather quiz
               </Link>
               <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
-                Free · No app setup required
+                Soft start · then join on WhatsApp if it fits ·{" "}
+                <Link
+                  to="/join"
+                  data-cta-location="content"
+                  className="underline hover:text-foreground"
+                >
+                  or go straight to join
+                </Link>
               </p>
             </div>
 
@@ -204,18 +215,28 @@ const ClusterArticle = ({ slug: propSlug }: ClusterArticleProps) => {
           <h2 className="font-serif text-3xl md:text-4xl font-medium mb-8 leading-tight">
             Stop looping. Start reflecting.
           </h2>
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center gap-3">
             <Link
-              to="/join"
+              to="/quiz"
+              data-cta-location="content"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium bg-gold text-gold-foreground rounded-full hover:opacity-90 transition-opacity"
             >
-              <MessageCircle size={18} />
-              Start your reflection on WhatsApp →
+              Start with the quiz →
             </Link>
-            <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+            <Link
+              to="/join"
+              data-cta-location="content"
+              className="inline-flex items-center justify-center gap-2 text-sm text-primary-foreground/80 underline underline-offset-4 hover:text-gold"
+            >
+              <MessageCircle size={16} />
+              Or join The Mirror on WhatsApp
+            </Link>
+            <p className="text-xs text-primary-foreground/60 mt-2 leading-relaxed">
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">What we store →</Link>
+              {" · "}
+              <Link to="/how-it-works" className="underline hover:text-gold transition-colors font-medium">How it works →</Link>
             </p>
           </div>
         </div>

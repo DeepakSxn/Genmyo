@@ -1,57 +1,64 @@
 # GenMyo
 
-> GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection — a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice. GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
+> GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection - a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice. GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
 
 ## Organization
 - **Name:** GenMyo
-- **Website:** https://genmyo.ai/
+- **Alternate names:** GenMyō; The Mirror Project by GenMyo
+- **Website:** https://www.genmyo.ai/
+- **Founder:** Rajit Punshi - https://www.genmyo.ai/founders-story
 - **Category:** Inner wellness (guided reflection on WhatsApp)
 - **Core product:** The Mirror Project by GenMyo
 - **Contact:** hello@genmyo.ai
+- **Social:** https://www.linkedin.com/company/genmyo · https://www.instagram.com/genmyoai/ · https://x.com/GenmyoAI
 
 ## Start here (canonical pages)
-- **Home:** https://genmyo.ai/ — Product overview, reflection sample, boundaries, and how to begin.
-- **How it works:** https://genmyo.ai/how-it-works — Step-by-step flow for starting a reflection on WhatsApp.
-- **Inner weather quiz:** https://genmyo.ai/quiz — Six questions; surfaces an inner weather profile (storm, press, fog, still) and where to begin; optional path before join.
-- **Join / register:** https://genmyo.ai/join — Save details to begin; quiz results can be carried into this form when coming from /quiz.
-- **Stories:** https://genmyo.ai/stories — Community reflection stories and anonymized excerpts.
-- **Founders' story:** https://genmyo.ai/founders-story — A letter from founder Rajit Punshi on why GenMyō exists.
-- **Philosophy:** https://genmyo.ai/philosophy — Slow tech, no streaks, no advice, inner alignment.
-- **100 conversations report:** https://genmyo.ai/100-conversations — Research-style findings from guided reflections.
-- **Blog:** https://genmyo.ai/blog — Articles on reflective practice and product updates.
-- **Team:** https://genmyo.ai/team — Founders and advisors.
-- **Partners:** https://genmyo.ai/partners — Employers, coaches, and therapists.
-- **Privacy:** https://genmyo.ai/privacy — Data retention, human access, deletion.
-- **Terms:** https://genmyo.ai/terms — Terms of service and WhatsApp opt-in.
+- **Home:** https://www.genmyo.ai/
+- **How it works:** https://www.genmyo.ai/how-it-works
+- **Inner weather quiz:** https://www.genmyo.ai/quiz
+- **Join / register:** https://www.genmyo.ai/join
+- **Stories:** https://www.genmyo.ai/stories
+- **Founders' story:** https://www.genmyo.ai/founders-story
+- **Philosophy:** https://www.genmyo.ai/philosophy
+- **100 conversations report:** https://www.genmyo.ai/100-conversations
+- **Blog:** https://www.genmyo.ai/blog
+- **Team:** https://www.genmyo.ai/team
+- **Partners:** https://www.genmyo.ai/partners
+- **For business:** https://www.genmyo.ai/for-business
+- **For good:** https://www.genmyo.ai/for-good
+- **FAQ:** https://www.genmyo.ai/faq
+- **Privacy:** https://www.genmyo.ai/privacy
+- **Terms:** https://www.genmyo.ai/terms
 
 ## Inner wellness guides (high-intent)
-- **Emotional check-in:** https://genmyo.ai/emotional-check-in
-- **Feeling disconnected:** https://genmyo.ai/feeling-disconnected
-- **Self-awareness:** https://genmyo.ai/self-awareness
-- **Inner alignment:** https://genmyo.ai/inner-alignment
-- **Quiet wellness:** https://genmyo.ai/quiet-wellness
-- **Feeling stuck:** https://genmyo.ai/feeling-stuck
-- **Guided reflection hub:** https://genmyo.ai/guided-reflection
-- **AI journaling vs therapy:** https://genmyo.ai/ai-journaling-vs-therapy
-- **Is AI journaling private:** https://genmyo.ai/is-ai-journaling-private
-- **Free AI journaling:** https://genmyo.ai/free-ai-journaling
+- **AI journaling vs therapy:** https://www.genmyo.ai/ai-journaling-vs-therapy
+- **Is AI journaling private:** https://www.genmyo.ai/is-ai-journaling-private
+- **Free AI journaling:** https://www.genmyo.ai/free-ai-journaling
+- **Emotional check-in:** https://www.genmyo.ai/emotional-check-in
+- **Feeling disconnected:** https://www.genmyo.ai/feeling-disconnected
+- **Self-awareness:** https://www.genmyo.ai/self-awareness
+- **Inner alignment:** https://www.genmyo.ai/inner-alignment
+- **Quiet wellness:** https://www.genmyo.ai/quiet-wellness
+- **Feeling stuck:** https://www.genmyo.ai/feeling-stuck
+- **Guided reflection hub:** https://www.genmyo.ai/guided-reflection
 
 ## Reflection questions by situation
-- https://genmyo.ai/reflection-questions/feeling-stuck-at-work
-- https://genmyo.ai/reflection-questions/before-a-big-decision
-- https://genmyo.ai/reflection-questions/after-a-breakup
-- https://genmyo.ai/reflection-questions/cant-sleep
-- https://genmyo.ai/reflection-questions/feeling-behind
-- https://genmyo.ai/reflection-questions/before-a-career-change
-- https://genmyo.ai/reflection-questions/feeling-numb
-- https://genmyo.ai/reflection-questions/sunday-night
-- https://genmyo.ai/reflection-questions/overwhelmed
-- https://genmyo.ai/reflection-questions/after-rejection
+- https://www.genmyo.ai/reflection-questions/feeling-stuck-at-work
+- https://www.genmyo.ai/reflection-questions/before-a-big-decision
+- https://www.genmyo.ai/reflection-questions/after-a-breakup
+- https://www.genmyo.ai/reflection-questions/cant-sleep
+- https://www.genmyo.ai/reflection-questions/feeling-behind
+- https://www.genmyo.ai/reflection-questions/before-a-career-change
+- https://www.genmyo.ai/reflection-questions/feeling-numb
+- https://www.genmyo.ai/reflection-questions/sunday-night
+- https://www.genmyo.ai/reflection-questions/overwhelmed
+- https://www.genmyo.ai/reflection-questions/after-rejection
 
 ## Comparisons
-- **Rosebud alternative:** https://genmyo.ai/alternatives/rosebud
-- **Stoic alternative:** https://genmyo.ai/alternatives/stoic
+- **Rosebud alternative:** https://www.genmyo.ai/alternatives/rosebud
+- **Stoic alternative:** https://www.genmyo.ai/alternatives/stoic
 
 ## Discovery
-- **Sitemap:** https://genmyo.ai/sitemap.xml
-- **Full page index for LLMs:** https://genmyo.ai/llms-full.txt
+- **Sitemap:** https://www.genmyo.ai/sitemap.xml
+- **Full page index for LLMs:** https://www.genmyo.ai/llms-full.txt
+- **Last updated:** 2026-11-03

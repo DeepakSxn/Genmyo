@@ -1,6 +1,6 @@
 # Ticket: Instrument the website → WhatsApp handoff funnel (GA4)
 
-**Product:** GenMyo (genmyo.ai) — The Mirror Project  
+**Product:** GenMyo (genmyo.ai) - The Mirror Project  
 **Goal:** Measure conversion from website visit all the way to a WhatsApp reflection actually starting, so we can see and fix drop-off at the handoff.  
 **Owner:** _[assign]_ · **Reviewer:** _[assign]_ · **Priority:** High
 
@@ -13,9 +13,10 @@
 | 1 | `cta_whatsapp_click` | ✅ | Global click delegation on any `/join` link + `data-cta-location` |
 | 2 | `join_page_view` | ✅ | `/join` mount |
 | 3 | `join_form_start` | ✅ | First field focus |
-| 4 | `join_form_submit` | ✅ | After successful register / crisis-users save (not on 409/validation fail) |
+| 4 | `join_form_submit` | ✅ | Only when primary register / crisis save returns OK (not on 409/validation fail) |
+| 4b | `join_form_submit_fallback` | ✅ | Primary API failed but email / Google Form / secondary AWS backups still ran (not a key event) |
 | 5 | `whatsapp_redirect` | ✅ | Success-screen QR + Open WhatsApp button clicks |
-| 6 | `whatsapp_conversation_started` | 🔶 Mirror | Call `POST /api/ga4-mp` (below) |
+| 6 | `whatsapp_conversation_started` | ✅ Mirror (code) | `agents/ga4_mp.py` on first inbound; needs deploy + Vercel `GA4_MP_API_SECRET` |
 | 7 | `reflection_completed` | 🔶 Mirror | Same endpoint, `event_name: reflection_completed` |
 | 8 | `quiz_start` / `quiz_complete` | ✅ | `/quiz` |
 
@@ -27,7 +28,7 @@
 - Optional gate: Vercel `GA4_MP_SECRET` (Mirror sends header `x-genmyo-mp-secret`)
 - Build funnel exploration in GA4 DebugView / Explore
 
-**Page identity note:** `index.html` `<title>` is `GenMyo, Start Your Free Reflection on WhatsApp` — that is the **homepage** document title (not a separate route). Funnel CTAs from `/` are in scope.
+**Page identity note:** `index.html` `<title>` is `GenMyo, Start Your Free Reflection on WhatsApp` - that is the **homepage** document title (not a separate route). Funnel CTAs from `/` are in scope.
 
 **Product flow note:** After submit the site shows a success screen with QR + button (not an immediate `window.location` to wa.me). `whatsapp_redirect` fires on those clicks. HIGH crisis → helplines only; still fires `join_form_submit` with `crisis_hold: true`; no WhatsApp redirect.
 
@@ -35,7 +36,7 @@
 
 ## Why
 
-GA4 lives on the website; the conversion (user messages the bot) happens inside WhatsApp, which GA4 can't see. Today "Key events" shows *No data available* — we have zero visibility into whether visitors convert. This ticket instruments the full path and stitches the two halves together.
+GA4 lives on the website; the conversion (user messages the bot) happens inside WhatsApp, which GA4 can't see. Today "Key events" shows *No data available* - we have zero visibility into whether visitors convert. This ticket instruments the full path and stitches the two halves together.
 
 ## The real flow (as built today)
 
@@ -71,7 +72,7 @@ Bot receives inbound message  ──►  reflection begins
 | 8 | `quiz_start` / `quiz_complete` | client | Inner-Weather quiz interactions (intent signal) | – |
 
 **Mark exactly two as key events to start:** `join_form_submit` and `whatsapp_conversation_started`.  
-The ratio between them **is** your handoff conversion rate — the number you can't see today.
+The ratio between them **is** your handoff conversion rate - the number you can't see today.
 
 ---
 
@@ -150,24 +151,24 @@ Content-Type: `application/json`
 Validate first with `"debug": true` (hits Google's debug endpoint).
 
 Vercel env:
-- `GA4_MP_API_SECRET` — from GA4 Admin → Data Streams → Measurement Protocol API secrets
-- `GA4_MP_SECRET` — optional shared secret for Mirror → website
-- `GA4_MEASUREMENT_ID` — optional override (default `G-NJ54MSB84D`)
+- `GA4_MP_API_SECRET` - from GA4 Admin → Data Streams → Measurement Protocol API secrets
+- `GA4_MP_SECRET` - optional shared secret for Mirror → website
+- `GA4_MEASUREMENT_ID` - optional override (default `G-NJ54MSB84D`)
 
 ---
 
 ## Trigger conditions (precise)
 
-- **`cta_whatsapp_click`** — delegated listener on `/join` links; stashes `first_cta_location` in sessionStorage.
-- **`join_form_submit`** — after successful API save (register or crisis-users). Not on validation fail or 409.
-- **`whatsapp_redirect`** — on success-screen WhatsApp button / QR click.
-- **`whatsapp_conversation_started`** — Mirror, once per `lead_id`, first inbound only.
+- **`cta_whatsapp_click`** - delegated listener on `/join` links; stashes `first_cta_location` in sessionStorage.
+- **`join_form_submit`** - after successful API save (register or crisis-users). Not on validation fail or 409.
+- **`whatsapp_redirect`** - on success-screen WhatsApp button / QR click.
+- **`whatsapp_conversation_started`** - Mirror, once per `lead_id`, first inbound only.
 
 ---
 
 ## Consent
 
-Gate client tags behind a consent banner with GA4 Consent Mode (`analytics_storage`) when the banner ships. The `/join` T&Cs checkbox is separate (WhatsApp opt-in). No consent banner is live yet — GA currently loads from `index.html` as before.
+Gate client tags behind a consent banner with GA4 Consent Mode (`analytics_storage`) when the banner ships. The `/join` T&Cs checkbox is separate (WhatsApp opt-in). No consent banner is live yet - GA currently loads from `index.html` as before.
 
 ---
 
@@ -189,4 +190,4 @@ Gate client tags behind a consent banner with GA4 Consent Mode (`analytics_stora
 
 - **CTA click → /join view:** landing-page copy / CTA clarity.
 - **/join view → form submit:** the form is the friction (fields, length, trust). This is the biggest lever the *website* owns.
-- **form submit → conversation started:** the WhatsApp open itself is leaking (wrong number, "message this business?" hesitation, device friction). Different problem, different fix — which is exactly why we split events 4/5/6.
+- **form submit → conversation started:** the WhatsApp open itself is leaking (wrong number, "message this business?" hesitation, device friction). Different problem, different fix - which is exactly why we split events 4/5/6.

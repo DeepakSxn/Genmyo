@@ -1,5 +1,5 @@
 /**
- * GA4 Event Tracking — website → WhatsApp handoff funnel
+ * GA4 Event Tracking - website → WhatsApp handoff funnel
  * Measurement ID: G-NJ54MSB84D
  *
  * Never send PII or reflection content to GA4.
@@ -152,14 +152,30 @@ export function trackJoinBeat(opts: {
   });
 }
 
-/** 4. Successful join submit (on-site conversion — mark as key event in GA4) */
-export function trackJoinFormSubmit(opts: {
+type JoinSubmitFlags = {
   has_country: boolean;
   has_dob: boolean;
   wrote_reflection_note: boolean;
   crisis_hold?: boolean;
-}) {
+};
+
+/** 4. Confirmed join save (on-site conversion - mark as key event in GA4) */
+export function trackJoinFormSubmit(opts: JoinSubmitFlags) {
   trackGAEvent("join_form_submit", {
+    has_country: opts.has_country,
+    has_dob: opts.has_dob,
+    wrote_reflection_note: opts.wrote_reflection_note,
+    entry_source: getFirstCtaLocation(),
+    crisis_hold: Boolean(opts.crisis_hold),
+  });
+}
+
+/**
+ * Primary register API failed, but email / Google Form / secondary AWS backups still ran.
+ * Not a key event - keeps failed primary saves from inflating conversions.
+ */
+export function trackJoinFormSubmitFallback(opts: JoinSubmitFlags) {
+  trackGAEvent("join_form_submit_fallback", {
     has_country: opts.has_country,
     has_dob: opts.has_dob,
     wrote_reflection_note: opts.wrote_reflection_note,
@@ -190,7 +206,7 @@ export function trackQuizComplete(weatherKey: string) {
   });
 }
 
-// ─── GA identity (stitching — store in your DB, never as GA event params with PII) ─
+// ─── GA identity (stitching - store in your DB, never as GA event params with PII) ─
 
 export interface GaIds {
   clientId: string;
@@ -307,7 +323,7 @@ export function trackCTAView(ctaId: string, location: string) {
   });
 }
 
-/** @deprecated Prefer trackCtaWhatsappClick — still fires new event name */
+/** @deprecated Prefer trackCtaWhatsappClick - still fires new event name */
 export function trackCTAClickWhatsApp(ctaId: string, destination: string) {
   trackCtaWhatsappClick({
     button_location: ctaId.includes("hero")

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenMyo — Substack & Editorial Growth Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2EA; --paper:#FFFDF8; --ink:#1F2A2E; --muted:#5F6B6E;
+  --sage:#5E7D6E; --sage-l:#E3EBE5; --clay:#C0704D; --clay-l:#F4E3D9;
+  --line:#DDD5C7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2B3437;font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:52px 72px 60px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex}
+.slide::after{content:"GenMyo · Editorial Playbook v2.0";position:absolute;left:72px;bottom:22px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:64px;line-height:1.05}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:38px;line-height:1.15;margin-bottom:22px}
+h3{font-size:18px;font-weight:600;margin-bottom:8px}
+p,li,td,th{font-size:18px;line-height:1.45}
+.lead{font-size:21px;color:var(--muted);max-width:980px;margin-bottom:18px}
+ul,ol{padding-left:24px}
+li{margin-bottom:7px}
+li::marker{color:var(--sage)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:10px;overflow:hidden}
+th{background:var(--sage);color:#fff;text-align:left;font-weight:600;padding:10px 14px;font-size:15px}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.r,th.r{text-align:right}
+.dense td,.dense th{font-size:14.5px;padding:7px 12px}
+.dense li{font-size:16px;margin-bottom:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card.sage{background:var(--sage-l);border-color:transparent}
+.card.clay{background:var(--clay-l);border-color:transparent}
+.card p,.card li{font-size:16.5px}
+.quote{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.3;border-left:5px solid var(--clay);padding:6px 0 6px 26px;margin:10px 0 22px;max-width:1050px}
+.callout{margin-top:auto;background:var(--ink);color:#F6F2EA;border-radius:10px;padding:14px 20px;font-size:17px}
+.callout b{color:#E9C9B3}
+.tag{display:inline-block;background:var(--sage-l);color:var(--sage);font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;margin:0 6px 6px 0}
+.good{color:var(--sage);font-weight:600}.bad{color:var(--clay);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+.flow span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px;font-weight:500}
+.flow i{color:var(--clay);font-style:normal;font-weight:700}
+.big{font-size:22px}
+.small{font-size:14px;color:var(--muted)}
+/* title slide */
+.title-slide{background:var(--ink);color:#F6F2EA;justify-content:center}
+.title-slide .kicker{color:#9FBFAE}
+.title-slide h1{font-size:76px;max-width:1000px}
+.title-slide .lead{color:#C9D1CF;margin-top:18px}
+.title-slide::after{color:#7D8A8C}
+.section{background:var(--sage);color:#fff;justify-content:center}
+.section .kicker{color:#DCE8E0}
+.section h1{font-size:70px}
+.section::after{color:#DCE8E0}
+/* ui */
+#ui{position:fixed;bottom:14px;right:18px;display:flex;gap:10px;align-items:center;font-size:13px;color:#C9D1CF;z-index:5}
+#ui button{background:#3B4649;color:#F6F2EA;border:none;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:14px}
+#ui button:hover{background:var(--sage)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--clay);z-index:5;transition:width .25s}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:none}
+  #stage{position:static;transform:none!important;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}
+  #ui,#bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <div class="kicker">Master operating playbook · v2.0 · November 2026</div>
+  <h1>GenMyo: Substack &amp; Editorial Growth Playbook</h1>
+  <p class="lead">Building a trusted editorial home for self-understanding — strategy, voices, content, distribution, measurement and the first 90 days.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Agenda</div>
+  <h2>What this deck covers</h2>
+  <div class="grid2">
+    <ol>
+      <li>Strategic foundation</li>
+      <li>Positioning and point of view</li>
+      <li>Who we speak to</li>
+      <li>The three-identity model</li>
+      <li>Consumer psychology, applied ethically</li>
+      <li>The editorial engine</li>
+      <li>What the Substack feed taught us</li>
+    </ol>
+    <ol start="8">
+      <li>Formats, headlines and writing frameworks</li>
+      <li>Distribution and growth</li>
+      <li>Content-to-product journey</li>
+      <li>Operating rhythm and the first 90 days</li>
+      <li>Measurement and decision rules</li>
+      <li>Safety, ethics and launch assets</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">How to read this playbook</div>
+  <h2>When decisions conflict, follow this order</h2>
+  <ol>
+    <li><b>Product truth and user safety come first.</b> Never promise what the product can't substantiate.</li>
+    <li><b>The latest explicit GenMyo decisions</b> override older notes.</li>
+    <li><b>The 25/25/20/15/15 mix and the cadence are hypotheses,</b> not fixed rules.</li>
+    <li><b>The Substack feed analysis is directional</b> — one personalised snapshot, not market research.</li>
+    <li><b>Psychology research explains mechanisms;</b> it doesn't guarantee a tactic will work.</li>
+  </ol>
+  <div class="callout"><b>Before every post, ask:</b> Who is it for? What need does it serve? Which identity publishes it? What should the reader think, feel or do? How will we know it worked?</div>
+</section>
+
+<!-- 4 -->
+<section class="slide section">
+  <div class="kicker">Part I</div>
+  <h1>The strategic foundation</h1>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">The core decision</div>
+  <h2>One publication. Three voices. One philosophy.</h2>
+  <div class="grid3">
+    <div class="card sage"><h3>GenMyo</h3><p>The publication and primary reader relationship.</p><p style="margin-top:12px"><i>"What are you experiencing?"</i></p></div>
+    <div class="card"><h3>Rajit</h3><p>The founder's perspective on people, technology and wellbeing.</p><p style="margin-top:12px"><i>"What do I believe?"</i></p></div>
+    <div class="card"><h3>Gaurav</h3><p>The builder's perspective on AI, product and responsible tech.</p><p style="margin-top:12px"><i>"What am I learning from building this?"</i></p></div>
+  </div>
+  <ul style="margin-top:24px">
+    <li>Only GenMyo owns the central publication and subscriber list.</li>
+    <li>Rajit and Gaurav use personal profiles and contribute bylined pieces where appropriate.</li>
+    <li>These are <b>not</b> three competing newsletters.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Decisions at a glance</div>
+  <h2>Strategic decisions</h2>
+  <table class="dense">
+    <tr><th>Decision</th><th>Working choice</th><th>Why</th></tr>
+    <tr><td>Publication count</td><td>One</td><td>Avoids splitting subscribers, brand equity and effort</td></tr>
+    <tr><td>Publication name</td><td>GenMyo</td><td>A durable company-owned media asset</td></tr>
+    <tr><td>Founder identity</td><td>Rajit's personal profile</td><td>Humanises the philosophy</td></tr>
+    <tr><td>Builder identity</td><td>Gaurav's personal profile</td><td>Shows product thinking without becoming an AI tutorial feed</td></tr>
+    <tr><td>"The Modern Mind"</td><td>Possible series only</td><td>Validate before launching a second brand</td></tr>
+    <tr><td>Editorial model</td><td>Hybrid</td><td>Emotional recognition and practical value both matter</td></tr>
+    <tr><td>Pillar mix</td><td>25 / 25 / 20 / 15 / 15</td><td>A starting test, not a permanent ratio</td></tr>
+    <tr><td>Product position</td><td>Agency, not dependency</td><td>Aligns content with product philosophy</td></tr>
+    <tr><td>Primary outcome</td><td>Activated, retained users</td><td>Attention isn't product-market fit</td></tr>
+    <tr><td>Monetisation</td><td>Free during validation</td><td>The job now is trust and qualified acquisition</td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">The goal</div>
+  <h2>What we're actually building</h2>
+  <p class="lead">Not just subscribers, and not a viral wellness account. An audience that:</p>
+  <div class="grid2">
+    <ol>
+      <li>Recognises its own experiences in our content</li>
+      <li>Finds it thoughtful, useful and credible enough to return</li>
+      <li>Understands the philosophy behind GenMyo</li>
+    </ol>
+    <ol start="4">
+      <li>Explores the product when it's a useful next step</li>
+      <li>Gets real value and returns voluntarily</li>
+      <li>Becomes <b>more</b> capable of reflecting independently — not more dependent</li>
+    </ol>
+  </div>
+  <div class="flow" style="margin-top:20px"><span>Audience building → attention &amp; trust</span><i>→</i><span>Acquisition → reader enters product</span><i>→</i><span>Good product → voluntary continued use</span></div>
+  <div class="callout">Each stage needs <b>its own evidence.</b></div>
+</section>
+
+<!-- 8 -->
+<section class="slide section">
+  <div class="kicker">Part II</div>
+  <h1>Positioning &amp; point of view</h1>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">The central editorial question</div>
+  <div class="quote" style="font-size:40px;margin-top:40px">What does it actually mean to understand yourself in a world that constantly tells you to improve yourself?</div>
+  <ul>
+    <li>An organising question — not a slogan to repeat in every article.</li>
+    <li>Leaves room for psychology, emotions, journaling, relationships, attention, identity, work, adulthood, uncertainty, rest and intentional living.</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Positioning</div>
+  <h2>Lead with the reader, not the mechanism</h2>
+  <div class="grid2">
+    <div>
+      <p class="bad" style="margin-bottom:10px">Don't lead with "AI-powered wellness."</p>
+      <h3>Consumer-facing territory</h3>
+      <ul class="dense">
+        <li>Self-understanding and reflection</li>
+        <li>Journaling and making sense of experiences</li>
+        <li>Emotional awareness without diagnosis or judgement</li>
+        <li>Mindfulness and intentional living</li>
+        <li>Focus, attention and digital wellbeing</li>
+        <li>A healthier relationship with technology</li>
+        <li>Agency: the person stays the decision-maker</li>
+      </ul>
+    </div>
+    <div class="card sage">
+      <h3>Product philosophy</h3>
+      <p class="big" style="font-family:Fraunces,Georgia,serif;margin:12px 0">AI that increases your agency instead of hooking you — a tool designed to help you need it less over time, not more.</p>
+      <p>This has to be <b>shown</b> through product behaviour, content choices and measurement — not just repeated in copy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Editorial beliefs</div>
+  <h2>Ten beliefs that shape every piece</h2>
+  <div class="grid2 dense">
+    <ol>
+      <li>Understanding yourself matters more than constantly fixing yourself.</li>
+      <li>Reflection should create clarity, not pressure.</li>
+      <li>Self-improvement helps — until life becomes an optimisation project.</li>
+      <li>Not every feeling needs to be solved immediately.</li>
+      <li>People deserve space to notice and name experiences without judgement.</li>
+    </ol>
+    <ol start="6">
+      <li>Technology should support agency, not replace relationships or judgement.</li>
+      <li>A meaningful life isn't necessarily the most productive or trackable one.</li>
+      <li>Practical tools matter when they help people understand, decide or act.</li>
+      <li>Human stories deserve nuance, not motivational simplification.</li>
+      <li>Growth should leave room for rest, uncertainty, contradiction and change.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="kicker">Differentiation</div>
+  <h2>The tension GenMyo can own</h2>
+  <div class="grid2">
+    <div class="card clay"><h3>The category says</h3><p class="big">Do more. Track more. Fix more. Become more.</p></div>
+    <div class="card sage"><h3>GenMyo explores</h3><p class="big">The tension between wanting to grow and being exhausted by constant self-improvement.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <ul class="dense">
+      <li>When does self-awareness become self-criticism?</li>
+      <li>When does reflection become self-surveillance?</li>
+      <li>When does productivity become avoidance?</li>
+    </ul>
+    <ul class="dense">
+      <li>When does seeking certainty stop helping?</li>
+      <li>When does tracking a habit matter more than living it?</li>
+      <li>Can you grow without treating your current self as a problem?</li>
+    </ul>
+  </div>
+  <div class="callout">A promising position, not proof of no competition. <b>Consistent execution and a useful product</b> make it distinctive.</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker">Guardrails</div>
+  <h2>What GenMyo must not become</h2>
+  <div class="grid2">
+    <ul>
+      <li>A generic motivational quote account</li>
+      <li>A "five tips to be happier" publication</li>
+      <li>A clinical publication implying diagnosis or treatment</li>
+      <li>A neuroscience page using jargon without evidence</li>
+    </ul>
+    <ul>
+      <li>A product newsletter where every story is a pitch</li>
+      <li>A productivity brand that optimises every hour</li>
+      <li>A purely poetic publication with no practical value</li>
+      <li>An account that exploits emotional vulnerability for engagement</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide section">
+  <div class="kicker">Part III</div>
+  <h1>Who we speak to</h1>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="kicker">Reader segments · hypotheses to test</div>
+  <h2>Psychographics before demographics</h2>
+  <table class="dense">
+    <tr><th>Segment</th><th>Who they are</th><th>Strong themes</th></tr>
+    <tr><td><b>A. Self-improvement-weary</b></td><td>Wants growth, tired of being told to improve</td><td>Rest, self-acceptance, reflection vs. surveillance</td></tr>
+    <tr><td><b>B. Journaling-curious</b></td><td>Wants to journal, unsure how to make it useful</td><td>Getting started, low-pressure routines, contradictory feelings</td></tr>
+    <tr><td><b>C. Overthinker</b></td><td>Replays conversations and decisions</td><td>Rumination, reassurance, ambiguity, uncertainty</td></tr>
+    <tr><td><b>D. Attention-conscious</b></td><td>Notices distraction and compulsive phone use</td><td>Boundaries with tech, solitude, intentional routines</td></tr>
+    <tr><td><b>E. In transition</b></td><td>Rethinking career, relationships, purpose</td><td>Feeling behind, values, belonging, having one's own world</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px">Third-party age estimates (e.g. ~58% of Substack aged 25–54) are directional context only — not official platform data.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="kicker">Jobs to be done</div>
+  <h2>What readers come to us for</h2>
+  <table class="dense">
+    <tr><th>Reader job</th><th>What they need</th><th>Best format</th></tr>
+    <tr><td>"Help me recognise what I'm experiencing"</td><td>Language, specificity</td><td>Note, short essay, story</td></tr>
+    <tr><td>"Help me understand why this happens"</td><td>Credible explanation, reframe</td><td>Psychology explainer</td></tr>
+    <tr><td>"Help me do something useful"</td><td>A simple method or prompt</td><td>Practical guide, template</td></tr>
+    <tr><td>"Help me realise I'm not alone"</td><td>Shared experience, safe participation</td><td>Reader story, Q&amp;A</td></tr>
+    <tr><td>"Help me pause and think"</td><td>An open question, no pressure</td><td>Reflection Note, guided prompt</td></tr>
+  </table>
+  <div class="callout"><b>Build a living reader-language bank</b> from Substack comments, Reddit, product questions, onboarding drop-offs, user interviews and Note replies. Record exact wording, context, recurring tension and confidence level.</div>
+</section>
+
+<!-- 17 -->
+<section class="slide section">
+  <div class="kicker">Part IV</div>
+  <h1>The three-identity model</h1>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <div class="kicker">Why three voices</div>
+  <h2>Complementary trust functions</h2>
+  <div class="grid3">
+    <div class="card"><h3>Company account</h3><p>Carries a consistent editorial promise.</p></div>
+    <div class="card"><h3>Founder account</h3><p>Makes the company's beliefs feel human.</p></div>
+    <div class="card"><h3>Builder account</h3><p>Shows the competence behind the product.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Research context</h3>
+  <ul>
+    <li>A 2024 meta-analysis of 53 influencer studies: credibility, trustworthiness and expertise drive audience attitudes.</li>
+    <li>A 2026 review of 76 parasocial-relationship papers: purchase outcomes are far less studied than non-transactional ones.</li>
+  </ul>
+  <div class="callout">The point isn't to make the founder famous. <b>Make each source credible, consistent and relevant</b> — and don't assume attention becomes purchase.</div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <div class="kicker">Identity 1 · GenMyo</div>
+  <h2>The reader's editorial home</h2>
+  <div class="grid2">
+    <div>
+      <table class="dense">
+        <tr><th>Pillar</th><th class="r">Share</th><th>Function</th></tr>
+        <tr><td>Emotional recognition</td><td class="r">25%</td><td>Feel understood</td></tr>
+        <tr><td>Practical self-understanding</td><td class="r">25%</td><td>Usable value</td></tr>
+        <tr><td>Psychology</td><td class="r">20%</td><td>Curiosity, credibility</td></tr>
+        <tr><td>Human stories &amp; community</td><td class="r">15%</td><td>Belonging</td></tr>
+        <tr><td>Reflection &amp; intentional living</td><td class="r">15%</td><td>Pause, agency</td></tr>
+      </table>
+      <p style="margin-top:14px"><i>Desired response: "This publication gets things I experience and gives me something useful."</i></p>
+    </div>
+    <div>
+      <div class="card sage" style="margin-bottom:14px"><h3>Publishes</h3><p>Emotional reframes, journaling guides, psychology explainers, consented stories, reflection prompts, product explanations only when they help.</p></div>
+      <div class="card clay"><h3>Doesn't publish</h3><p>Technical tutorials, founder updates, engineering diaries, reposts of personal Notes, a plug on every piece.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <div class="kicker">Identity 2 · Rajit · Founder</div>
+  <h2>Making the conviction visible</h2>
+  <div class="grid2">
+    <div>
+      <table class="dense">
+        <tr><th>Content type</th><th class="r">Share</th></tr>
+        <tr><td>Founder philosophy</td><td class="r">35%</td></tr>
+        <tr><td>Founder observations</td><td class="r">30%</td></tr>
+        <tr><td>Building GenMyo behind the scenes</td><td class="r">25%</td></tr>
+        <tr><td>Genuine personal experiences</td><td class="r">10%</td></tr>
+      </table>
+      <h3 style="margin-top:18px">Rules</h3>
+      <ul class="dense">
+        <li>Real conviction and honest trade-offs</li>
+        <li>No manufactured vulnerability or constant pitching</li>
+        <li>Never use users' vulnerable stories without permission</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Example topics</h3>
+      <ul class="dense">
+        <li>"I Don't Want GenMyo to Become Something You Need Every Day"</li>
+        <li>"The Problem With Building an AI That Always Has an Answer"</li>
+        <li>"We Changed a Decision Because It Encouraged Too Much Self-Analysis"</li>
+        <li>"A Wellness Product Shouldn't Make People Feel Behind"</li>
+        <li>"Helping Someone Reflect vs. Telling Them What They Feel"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <div class="kicker">Identity 3 · Gaurav · Builder</div>
+  <h2>Making product judgement visible</h2>
+  <div class="grid2">
+    <div>
+      <table class="dense">
+        <tr><th>Content type</th><th class="r">Share</th></tr>
+        <tr><td>Building GenMyo / product lessons</td><td class="r">35%</td></tr>
+        <tr><td>AI, human agency, digital wellbeing</td><td class="r">30%</td></tr>
+        <tr><td>Technical lessons (context, memory, RAG, evaluation, privacy)</td><td class="r">25%</td></tr>
+        <tr><td>Personal builder journey</td><td class="r">10%</td></tr>
+      </table>
+      <h3 style="margin-top:18px">Rules</h3>
+      <ul class="dense">
+        <li>No generic tutorials — tie tech to a real product lesson</li>
+        <li>Complexity isn't value</li>
+        <li>Never expose user data or sensitive internals</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Example topics</h3>
+      <ul class="dense">
+        <li>"The Hardest Part of Building GenMyo Isn't the AI"</li>
+        <li>"What Building a Reflection Product Taught Me About Context"</li>
+        <li>"An AI Assistant vs. an AI Crutch"</li>
+        <li>"Should AI Remember Everything About You?"</li>
+        <li>"A RAG Pipeline Can Retrieve the Right Answer and Still Miss the Person"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <div class="kicker">Substack setup</div>
+  <h2>Structure and least-privilege permissions</h2>
+  <div class="grid2">
+    <div>
+      <ol class="dense">
+        <li>One GenMyo publication, company-controlled ownership and recovery</li>
+        <li>Rajit and Gaurav personal profiles, linked to GenMyo</li>
+        <li>Both added to the GenMyo team for bylines</li>
+        <li>No separate personal newsletters at launch</li>
+      </ol>
+      <div class="card sage" style="margin-top:14px"><p><b>GenMyo setup:</b> one-line promise, About page, welcome email, calm design (not "AI-tech" or clinical), simple navigation, free content.</p></div>
+    </div>
+    <table class="dense">
+      <tr><th>Person</th><th>Role</th></tr>
+      <tr><td>Company owner</td><td>Admin</td></tr>
+      <tr><td>Rajit</td><td>Admin only if needed; otherwise Contributor or Byline</td></tr>
+      <tr><td>Gaurav</td><td>Contributor if publishing; Byline if authorship only</td></tr>
+      <tr><td>Contractors</td><td>Minimum access, removed when work ends</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide section">
+  <div class="kicker">Part V</div>
+  <h1>Consumer psychology, applied ethically</h1>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <div class="kicker">Principle</div>
+  <h2>Understand readers — never exploit them</h2>
+  <p class="lead">Psychology helps us see why readers notice, relate, trust, share and try. It must never be used to exploit distress, create insecurity or manufacture dependency.</p>
+  <div class="grid3">
+    <div class="card"><h3>Emotional recognition</h3><p>Start from a real moment: "You replayed the conversation all evening, even though it lasted five minutes."</p></div>
+    <div class="card"><h3>Identity aspiration</h3><p>Agency, self-trust, meaningful interests — not status or scarcity.</p></div>
+    <div class="card"><h3>Curiosity gap</h3><p>An honest question the article actually answers.</p></div>
+    <div class="card"><h3>Reframing</h3><p>A credible alternative interpretation — a perspective, not a universal truth.</p></div>
+    <div class="card"><h3>Source credibility</h3><p>Show reasoning, cite sources, admit uncertainty.</p></div>
+    <div class="card"><h3>Reciprocity</h3><p>Give real value. Never imply the reader owes us.</p></div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <div class="kicker">Use with care</div>
+  <h2>Mechanisms and their guardrails</h2>
+  <table class="dense">
+    <tr><th>Mechanism</th><th>How we use it</th><th>Guardrail</th></tr>
+    <tr><td>Parasocial familiarity</td><td>Consistent real voices, thoughtful replies</td><td>No manufactured intimacy</td></tr>
+    <tr><td>Social proof</td><td>Genuine, consented reader responses</td><td>No fake testimonials or inflated counts</td></tr>
+    <tr><td>Mere exposure</td><td>Same philosophy, varied formats</td><td>Inverted-U: too much repetition backfires</td></tr>
+    <tr><td>Autonomy, competence, relatedness</td><td>Optional prompts, achievable exercises, safe community</td><td>Streaks ≠ wellbeing</td></tr>
+    <tr><td>Choice overload</td><td>Simple architecture: one publication, two people</td><td>Don't make readers choose between three newsletters</td></tr>
+    <tr><td>Framing</td><td>Reflection as clarity; tech as a tool you control</td><td>Don't hide trade-offs</td></tr>
+    <tr><td>Halo effect</td><td>Good design and writing signal care</td><td>Design isn't proof of outcomes</td></tr>
+  </table>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <div class="kicker">Ethical priority matrix</div>
+  <h2>How much to lean on each principle</h2>
+  <table class="dense">
+    <tr><th style="width:200px">Use level</th><th>Principles</th></tr>
+    <tr><td><b>High</b></td><td>Emotional recognition, curiosity gap, reframing, source credibility, identity aspiration, reciprocity, framing</td></tr>
+    <tr><td><b>Medium</b></td><td>Mere exposure, social proof, parasocial familiarity, free effect, halo effect</td></tr>
+    <tr><td><b>Low / very low</b></td><td>Loss aversion (only real, proportionate costs); FOMO and scarcity (only genuine limited events)</td></tr>
+    <tr><td><b>Later</b></td><td>Anchoring and charm pricing — only with transparent, real price tests</td></tr>
+    <tr><td><b>Avoid initially</b></td><td>Decoy effect</td></tr>
+    <tr><td><b>Experimental</b></td><td>"Confirmation gap": challenge reader assumptions with evidence</td></tr>
+  </table>
+  <div class="callout"><b>Never:</b> shame, fear-based urgency, fake scarcity, or "you're falling behind" messaging.</div>
+</section>
+
+<!-- 27 -->
+<section class="slide section">
+  <div class="kicker">Part VI</div>
+  <h1>The editorial engine</h1>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <div class="kicker">Five pillars</div>
+  <h2>The starting content mix</h2>
+  <table>
+    <tr><th>Pillar</th><th class="r">Share</th><th>Job</th><th>Reader reaction</th></tr>
+    <tr><td>Emotional recognition</td><td class="r">25%</td><td>Reach, shareability</td><td><i>"I've felt this."</i></td></tr>
+    <tr><td>Practical wellness</td><td class="r">25%</td><td>Utility, repeat reading</td><td><i>"I can use this."</i></td></tr>
+    <tr><td>Psychology</td><td class="r">20%</td><td>Understanding, credibility</td><td><i>"Now I get why."</i></td></tr>
+    <tr><td>Human stories &amp; community</td><td class="r">15%</td><td>Belonging</td><td><i>"Others feel this too."</i></td></tr>
+    <tr><td>Reflection &amp; intentional living</td><td class="r">15%</td><td>Pause, agency</td><td><i>"I want to sit with this."</i></td></tr>
+  </table>
+  <div class="callout">Evaluate the mix over a <b>rolling six weeks or twelve posts</b> — not week by week.</div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <div class="kicker">Writing method per pillar</div>
+  <h2>How each pillar is written</h2>
+  <div class="grid2 dense">
+    <div class="card"><h3>Emotional</h3><p>Specific moment → name the tension without diagnosing → acknowledge contradiction → compassionate reframe → closing thought.</p></div>
+    <div class="card"><h3>Practical</h3><p>One problem → why it happens → small ordered method → how to adapt → realistic expectations → easy first step.</p></div>
+    <div class="card"><h3>Psychology</h3><p>Everyday experience → the question → plain-language concept → research vs. interpretation → sources &amp; limits → practical implication.</p></div>
+    <div class="card"><h3>Human stories</h3><p>Informed consent, the writer's own voice, no undisclosed composites, never solicit trauma for engagement.</p></div>
+  </div>
+  <div class="card sage" style="margin-top:16px"><p><b>Reflection:</b> one question at a time, permission not to answer, journaling as an option — never a duty.</p></div>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <div class="kicker">Recurring series · working names</div>
+  <h2>Series inside one publication</h2>
+  <table>
+    <tr><th>Series</th><th>Pillar</th><th>Purpose</th></tr>
+    <tr><td><b>Things We Don't Say Out Loud</b></td><td>Emotional</td><td>Experiences people keep private</td></tr>
+    <tr><td><b>The Psychology Behind It</b></td><td>Psychology</td><td>Explaining everyday thoughts and behaviour</td></tr>
+    <tr><td><b>A Little More About Yourself</b></td><td>Practical</td><td>Exercises, guides, tools</td></tr>
+    <tr><td><b>The Human Side</b></td><td>Stories</td><td>Reader stories, interviews</td></tr>
+    <tr><td><b>A Question Worth Sitting With</b></td><td>Reflection</td><td>One prompt for intentional thought</td></tr>
+    <tr><td><b>The Modern Mind</b></td><td>Cross-pillar</td><td>Optional umbrella theme — not a new publication</td></tr>
+  </table>
+  <p class="small" style="margin-top:12px">Add a series only when there are enough ideas and evidence to sustain it.</p>
+</section>
+
+<!-- 31 -->
+<section class="slide section">
+  <div class="kicker">Part VII</div>
+  <h1>What the Substack feed taught us</h1>
+</section>
+
+<!-- 32 -->
+<section class="slide">
+  <div class="kicker">Feed snapshot · 2 Nov 2026</div>
+  <h2>Highest visible posts</h2>
+  <table class="dense">
+    <tr><th>#</th><th>Post</th><th class="r">Likes</th><th class="r">Comments</th><th class="r">Restacks</th></tr>
+    <tr><td>1</td><td>The Peace of Letting People Come and Go</td><td class="r">183.8k</td><td class="r">88</td><td class="r">46.7k</td></tr>
+    <tr><td>2</td><td>The Art of Being Unreachable</td><td class="r">128.2k</td><td class="r">2.3k</td><td class="r">30.2k</td></tr>
+    <tr><td>3</td><td>How to Trick Your Brain into Doing Difficult Things</td><td class="r">98.5k</td><td class="r">970</td><td class="r">15.2k</td></tr>
+    <tr><td>4</td><td>Becoming That Girl</td><td class="r">16.8k</td><td class="r">24</td><td class="r">1.9k</td></tr>
+    <tr><td>5</td><td>What a comeback really looks like</td><td class="r">15.8k</td><td class="r">72</td><td class="r">1.6k</td></tr>
+    <tr><td>6</td><td>Frankl, Jung and Watts: 5 Rules for Living</td><td class="r">15.6k</td><td class="r">403</td><td class="r">3k</td></tr>
+    <tr><td>7</td><td>When self-reflection becomes self-surveillance</td><td class="r">15.4k</td><td class="r">47</td><td class="r">1.7k</td></tr>
+    <tr><td>8</td><td>Your Moon Sign Is the Hunger Your Childhood Could Not Name</td><td class="r">10.7k</td><td class="r">556</td><td class="r">1.3k</td></tr>
+  </table>
+  <p class="small" style="margin-top:12px">Personalised For You feed, 30 pages. Directional only — no views, reach or conversion data.</p>
+</section>
+
+<!-- 33 -->
+<section class="slide">
+  <div class="kicker">Lessons</div>
+  <h2>What the top posts teach</h2>
+  <div class="grid2 dense">
+    <div class="card"><h3>Letting People Come and Go</h3><p>A familiar topic made safer through a fresh reframe — detachment isn't coldness. Personal example, objections handled, a portable metaphor.</p></div>
+    <div class="card"><h3>Being Unreachable</h3><p>Curiosity plus identity aspiration. The real lesson: having your own meaningful world, not manipulative unavailability.</p></div>
+    <div class="card"><h3>Trick Your Brain</h3><p>Practical, expert-led content goes viral too. Starts from daily frustration, explains without shaming, delivers methods.</p></div>
+    <div class="card sage"><h3>Reflection → surveillance</h3><p>Most strategically relevant for GenMyo: challenges the idea that more self-analysis always means more growth.</p></div>
+  </div>
+  <p style="margin-top:14px">Emotional essays drew ~24–25 restacks per 100 likes; the practical post ~15.</p>
+  <div class="callout"><b>Key lesson:</b> viral content often gives people a new way to understand something they already experience.</div>
+</section>
+
+<!-- 34 -->
+<section class="slide section">
+  <div class="kicker">Part VIII</div>
+  <h1>Formats, headlines &amp; frameworks</h1>
+</section>
+
+<!-- 35 -->
+<section class="slide">
+  <div class="kicker">Formats</div>
+  <h2>Each format has a job</h2>
+  <table class="dense">
+    <tr><th>Format</th><th>Job</th><th>Key rule</th></tr>
+    <tr><td><b>Notes</b></td><td>Discovery and testing</td><td>Must stand alone; not emailed to subscribers</td></tr>
+    <tr><td><b>Long-form</b></td><td>Trust and depth</td><td>One article, one central question</td></tr>
+    <tr><td><b>Community questions</b></td><td>Participation</td><td>Bounded and safe; never ask for trauma</td></tr>
+    <tr><td><b>Visual posts</b></td><td>Clarify ideas</td><td>No generic AI-generated people</td></tr>
+    <tr><td><b>Short video / micro-drama</b></td><td>Cross-channel discovery</td><td>Emotionally believable; no AI-as-human-substitute resolutions</td></tr>
+  </table>
+  <div class="flow" style="margin-top:18px"><span>Recognition</span><i>→</i><span>Tension</span><i>→</i><span>Lock-in</span><i>→</i><span>Reframe</span><i>→</i><span>Quiet payoff</span><i>→</i><span>Optional next step</span></div>
+  <p class="small">Substack (July 2024): 3+ thoughtful Notes in launch week correlated with 50% more subscribers — platform-reported, not guaranteed.</p>
+</section>
+
+<!-- 36 -->
+<section class="slide">
+  <div class="kicker">Headline system</div>
+  <h2>Six hooks — every one must pay off</h2>
+  <table class="dense">
+    <tr><th style="width:150px">Hook</th><th>Example</th></tr>
+    <tr><td><b>Recognition</b></td><td>"You can be grateful for your life and still feel disconnected from it."</td></tr>
+    <tr><td><b>Reframe</b></td><td>"When self-improvement becomes another way to criticise yourself."</td></tr>
+    <tr><td><b>Curiosity</b></td><td>"Why can self-awareness sometimes make you more self-critical?"</td></tr>
+    <tr><td><b>Utility</b></td><td>"How to start journaling when you genuinely don't know what to write."</td></tr>
+    <tr><td><b>Psychology</b></td><td>"Why uncertainty can feel harder than an unpleasant answer."</td></tr>
+    <tr><td><b>Identity</b></td><td>"You need a life that belongs to you outside other people's expectations."</td></tr>
+  </table>
+  <div class="callout"><b>Checklist:</b> Situation clear? Real tension? Claim proportionate? No pseudo-science or shame? Article pays off? Sounds like GenMyo without needing the name?</div>
+</section>
+
+<!-- 37 -->
+<section class="slide">
+  <div class="kicker">Content brief</div>
+  <h2>Fill this before drafting</h2>
+  <div class="grid2">
+    <table class="dense">
+      <tr><th>Field</th><th>Question</th></tr>
+      <tr><td>Identity</td><td>GenMyo, Rajit or Gaurav?</td></tr>
+      <tr><td>Segment</td><td>Which mindset or situation?</td></tr>
+      <tr><td>Reader job</td><td>Recognise, understand, act, connect, reflect?</td></tr>
+      <tr><td>Pillar</td><td>Which of the five?</td></tr>
+      <tr><td>Central idea</td><td>One sentence</td></tr>
+      <tr><td>Human tension</td><td>What makes it matter?</td></tr>
+    </table>
+    <table class="dense">
+      <tr><th>Field</th><th>Question</th></tr>
+      <tr><td>Hook</td><td>Recognition, curiosity, reframe, identity, utility?</td></tr>
+      <tr><td>Evidence</td><td>What needs a source?</td></tr>
+      <tr><td>Payoff</td><td>What will the reader understand or do?</td></tr>
+      <tr><td>Product bridge</td><td>Is GenMyo a genuinely useful next step?</td></tr>
+      <tr><td>Measurement</td><td>Reach, relationship, utility, subscribers, activation?</td></tr>
+    </table>
+  </div>
+  <div class="callout"><b>Score ideas 1–5</b> on relevance, specificity, freshness, evidence, philosophy fit, payoff and repurposability — an aid, not an algorithm.</div>
+</section>
+
+<!-- 38 -->
+<section class="slide">
+  <div class="kicker">The first 12 articles</div>
+  <h2>Starting concepts across all five pillars</h2>
+  <table class="dense">
+    <tr><th>#</th><th>Working title</th><th>Pillar</th></tr>
+    <tr><td>1</td><td>When Self-Improvement Becomes Another Way to Criticise Yourself</td><td>Emotional</td></tr>
+    <tr><td>2</td><td>Why You Keep Replaying Conversations Long After They've Ended</td><td>Psychology</td></tr>
+    <tr><td>3</td><td>How to Start Journaling When You Don't Know What to Write</td><td>Practical</td></tr>
+    <tr><td>4</td><td>When Self-Reflection Becomes Self-Surveillance</td><td>Psychology / reflection</td></tr>
+    <tr><td>5</td><td>Are You Enjoying the Life You're Trying So Hard to Improve?</td><td>Reflection</td></tr>
+    <tr><td>6</td><td>What a Quiet Comeback Actually Looks Like</td><td>Human / emotional</td></tr>
+    <tr><td>7</td><td>Understanding Yourself vs. Monitoring Yourself</td><td>Psychology</td></tr>
+    <tr><td>8</td><td>A 10-Minute Reflection for Days When Everything Feels Unclear</td><td>Practical</td></tr>
+    <tr><td>9</td><td>Sometimes Staying Busy Is Easier Than Being Honest With Yourself</td><td>Emotional / psychology</td></tr>
+    <tr><td>10</td><td>You Need a Little World That Belongs to You</td><td>Identity</td></tr>
+    <tr><td>11</td><td>What Do You Do When Your Feelings Contradict Each Other?</td><td>Practical / reflection</td></tr>
+    <tr><td>12</td><td>Readers Answer: What Makes You Feel Most Like Yourself?</td><td>Community</td></tr>
+  </table>
+  <p style="margin-top:10px;font-size:15px"><b>First month:</b> Week 1 → #1 · Week 2 → #3 · Week 3 → #2 · Week 4 → #4</p>
+</section>
+
+<!-- 39 -->
+<section class="slide section">
+  <div class="kicker">Part IX</div>
+  <h1>Distribution &amp; growth</h1>
+</section>
+
+<!-- 40 -->
+<section class="slide">
+  <div class="kicker">Substack surfaces</div>
+  <h2>Substack is four surfaces, not one</h2>
+  <div class="grid2">
+    <table>
+      <tr><th>Surface</th><th>Role</th></tr>
+      <tr><td><b>Publication &amp; email</b></td><td>Long-form home, subscriber relationship</td></tr>
+      <tr><td><b>Notes</b></td><td>Short-form discovery in the network</td></tr>
+      <tr><td><b>Recommendations</b></td><td>Discovery through relevant publications</td></tr>
+      <tr><td><b>Profiles</b></td><td>Readers meet the humans behind it</td></tr>
+    </table>
+    <div>
+      <h3>Three kinds of Notes</h3>
+      <div class="card" style="margin-bottom:10px"><p><b>Discovery</b> — original observations that stand alone</p></div>
+      <div class="card" style="margin-bottom:10px"><p><b>Depth</b> — insights rewritten from long-form articles</p></div>
+      <div class="card"><p><b>Conversation</b> — easy, bounded questions</p></div>
+    </div>
+  </div>
+  <div class="callout"><b>Following ≠ subscribing:</b> following surfaces Notes; subscribing creates the email relationship.</div>
+</section>
+
+<!-- 41 -->
+<section class="slide">
+  <div class="kicker">Recommendations</div>
+  <h2>A curated network, not a bulk swap list</h2>
+  <div class="grid2">
+    <div>
+      <ol class="dense">
+        <li>Identify relevant publications</li>
+        <li>Read recent posts; check quality, tone, fit</li>
+        <li>Engage genuinely through Notes and comments</li>
+        <li>Recommend only what truly helps GenMyo readers</li>
+        <li>Explain why you recommend it</li>
+        <li>Explore collaboration where it fits naturally</li>
+        <li>Track recommendation-driven subscriptions</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Target areas</h3>
+      <p><span class="tag">Psychology</span><span class="tag">Journaling</span><span class="tag">Mindfulness</span><span class="tag">Digital wellbeing</span><span class="tag">Personal essays</span><span class="tag">Modern adulthood</span><span class="tag">Responsible tech</span></p>
+      <div class="card sage" style="margin-top:16px"><p><b>Scope:</b> research a universe of 50–100 writers; focus first on <b>10–20 high-fit</b> relationships.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="slide">
+  <div class="kicker">Cross-channel flywheel</div>
+  <h2>Every channel has one primary job</h2>
+  <div class="flow"><span>Reddit &amp; communities</span><i>→</i><span>Reader insight</span><i>→</i><span>GenMyo Notes</span><i>→</i><span>Substack article</span><i>→</i><span>Short-form social</span><i>→</i><span>Optional GenMyo reflection</span><i>→</i><span>User feedback</span><i>↺</i></div>
+  <table class="dense">
+    <tr><th>Channel</th><th>Primary job</th></tr>
+    <tr><td>Reddit / community listening</td><td>Learn readers' language and unanswered questions</td></tr>
+    <tr><td>GenMyo Notes</td><td>Discovery and idea testing</td></tr>
+    <tr><td>GenMyo long-form</td><td>Trust, depth, subscribers</td></tr>
+    <tr><td>Rajit's profile / Gaurav's profile</td><td>Founder philosophy / builder credibility</td></tr>
+    <tr><td>Instagram / short video</td><td>Visual, story-led reach</td></tr>
+    <tr><td>GenMyo product</td><td>The actual reflective experience</td></tr>
+  </table>
+  <p class="small" style="margin-top:10px">Reddit is for listening, not link-dumping. Follow each community's rules; never pose as a user.</p>
+</section>
+
+<!-- 43 -->
+<section class="slide section">
+  <div class="kicker">Part X</div>
+  <h1>Content-to-product journey</h1>
+</section>
+
+<!-- 44 -->
+<section class="slide">
+  <div class="kicker">Product bridge</div>
+  <h2>Content delivers on its own; the product is optional</h2>
+  <div class="flow"><span>Discovery</span><i>→</i><span>Recognition</span><i>→</i><span>Trust</span><i>→</i><span>Subscription</span><i>→</i><span>Curiosity</span><i>→</i><span>Visit</span><i>→</i><span>Activation</span><i>→</i><span>Retention</span><i>→</i><span>Advocacy</span></div>
+  <div class="grid2">
+    <div class="card sage">
+      <h3 class="good">Good CTAs</h3>
+      <ul class="dense"><li>"You can take this question into your own journal — or explore it with GenMyo."</li><li>"If a little structure would help, GenMyo can guide you through the reflection."</li></ul>
+    </div>
+    <div class="card clay">
+      <h3 class="bad">Avoid</h3>
+      <ul class="dense"><li>"You need GenMyo to fix this."</li><li>"Use GenMyo every day or lose your progress."</li><li>Implying it replaces a friend, therapist or human judgement</li></ul>
+    </div>
+  </div>
+  <div class="callout"><b>CTA policy:</b> not every article needs one · only where activity matches a capability · distinct tracking link each time · skip on emotional and human stories · never use vulnerability to convert. <b>Activation</b> is defined with product &amp; analytics, not invented by marketing.</div>
+</section>
+
+<!-- 45 -->
+<section class="slide section">
+  <div class="kicker">Part XI</div>
+  <h1>Operating rhythm &amp; the first 90 days</h1>
+</section>
+
+<!-- 46 -->
+<section class="slide">
+  <div class="kicker">Cadence</div>
+  <h2>Starting publishing cadence</h2>
+  <table>
+    <tr><th style="width:140px">Identity</th><th>Starting cadence</th></tr>
+    <tr><td><b>GenMyo</b></td><td>1 long-form article/week · 3–5 Notes (target 4) · 1 community question · product bridge only when relevant</td></tr>
+    <tr><td><b>Rajit</b></td><td>1–3 Notes/week · long-form every 2–4 weeks · amplify one GenMyo piece when he has a distinct angle</td></tr>
+    <tr><td><b>Gaurav</b></td><td>2–4 Notes/week · long-form every 2–4 weeks · amplify only with a real builder angle</td></tr>
+  </table>
+  <div class="callout">These are <b>ceilings to test, not obligations.</b> Cut volume before cutting quality.</div>
+</section>
+
+<!-- 47 -->
+<section class="slide">
+  <div class="kicker">Weekly rhythm</div>
+  <h2>An example week</h2>
+  <table class="dense">
+    <tr><th>Day</th><th>GenMyo</th><th>Rajit</th><th>Gaurav</th></tr>
+    <tr><td>Mon</td><td>Emotional recognition Note</td><td>Founder observation (optional)</td><td>Product observation (optional)</td></tr>
+    <tr><td>Tue</td><td>Community question or mini-prompt</td><td>—</td><td>Tech/product Note if timely</td></tr>
+    <tr><td>Wed</td><td><b>Main long-form article</b></td><td>Share with founder reflection</td><td>Share with product reflection</td></tr>
+    <tr><td>Thu</td><td>New insight from the article</td><td>Reply to discussions</td><td>Reply to builder discussions</td></tr>
+    <tr><td>Fri</td><td>Practical or psychology Note</td><td>Founder Note if worthwhile</td><td>Builder Note if worthwhile</td></tr>
+    <tr><td>Weekend</td><td>Reader replies, learning, rest</td><td>No forced posting</td><td>No forced posting</td></tr>
+  </table>
+  <div class="callout"><b>Weekly meeting, five questions:</b> What did we learn? What did readers say? What's worth deepening? What's next week's plan? Any product or safety concerns?</div>
+</section>
+
+<!-- 48 -->
+<section class="slide">
+  <div class="kicker">Six-week experiment</div>
+  <h2>A learning sequence, not a content rule</h2>
+  <table>
+    <tr><th>Week</th><th>Learning focus</th><th>What we're testing</th></tr>
+    <tr><td>1</td><td>Emotional recognition</td><td>Which precise experiences create recognition?</td></tr>
+    <tr><td>2</td><td>Practical value</td><td>Which guides get saved and reused?</td></tr>
+    <tr><td>3</td><td>Psychology</td><td>Which explanations build trust?</td></tr>
+    <tr><td>4</td><td>Human stories</td><td>Does human voice deepen participation?</td></tr>
+    <tr><td>5</td><td>Reflection</td><td>Which prompts draw thoughtful replies?</td></tr>
+    <tr><td>6</td><td>Combine</td><td>Which hybrids win on reach and meaningful action?</td></tr>
+  </table>
+  <p class="small" style="margin-top:12px">All five pillars stay active throughout — the weekly theme is a learning emphasis.</p>
+</section>
+
+<!-- 49 -->
+<section class="slide">
+  <div class="kicker">First 90 days</div>
+  <h2>Five phases with exit gates</h2>
+  <table class="dense">
+    <tr><th>Phase</th><th>Timing</th><th>Objective</th><th>Exit gate</th></tr>
+    <tr><td><b>0 · Setup</b></td><td>Pre-launch</td><td>Clear architecture and promise</td><td>Voices distinct, first month ready, tracking works, no safety gaps</td></tr>
+    <tr><td><b>1 · Launch</b></td><td>Weeks 1–2</td><td>Teach readers what GenMyo is</td><td>A new visitor understands the publication</td></tr>
+    <tr><td><b>2 · Validate</b></td><td>Weeks 3–6</td><td>Find what brings the <i>right</i> readers</td><td>2+ approaches earn relevant response; 1+ creates product curiosity</td></tr>
+    <tr><td><b>3 · Strengthen</b></td><td>Weeks 7–9</td><td>Recognisable formats without repetition</td><td>Each identity's role explainable in one sentence</td></tr>
+    <tr><td><b>4 · Systemise</b></td><td>Weeks 10–12</td><td>Connect content to product outcomes</td><td>Know what brings the right reader, what activates them, evidence of value</td></tr>
+  </table>
+  <div class="callout"><b>Phase 4 decisions:</b> scale or cut pillars · adjust cadence · decide whether paid content is even relevant · write a 90-day learnings memo.</div>
+</section>
+
+<!-- 50 -->
+<section class="slide section">
+  <div class="kicker">Part XII</div>
+  <h1>Measurement &amp; decision rules</h1>
+</section>
+
+<!-- 51 -->
+<section class="slide">
+  <div class="kicker">North star</div>
+  <div class="quote" style="margin-top:20px">Activated and retained GenMyo users who report or demonstrate meaningful value — while keeping their agency.</div>
+  <p class="lead">Reach and subscribers are leading indicators, not the outcome.</p>
+  <div class="grid3">
+    <div class="card"><h3>Reach winners</h3><p>Views, likes, restacks, new follows</p></div>
+    <div class="card"><h3>Relationship winners</h3><p>Thoughtful comments, subscriptions, returning readers</p></div>
+    <div class="card sage"><h3>Conversion winners</h3><p>Tagged clicks, signups, activation, retention</p></div>
+  </div>
+  <p class="small" style="margin-top:14px">One post can win in one category and be average in another.</p>
+</section>
+
+<!-- 52 -->
+<section class="slide">
+  <div class="kicker">Metric tree</div>
+  <h2>From discovery to agency</h2>
+  <table class="dense">
+    <tr><th>Stage</th><th>Question</th><th>Measures</th></tr>
+    <tr><td>Discovery</td><td>Did new people find us?</td><td>Reach, Notes distribution, referrals</td></tr>
+    <tr><td>Attention</td><td>Did they engage?</td><td>Likes, restacks, comments, reads</td></tr>
+    <tr><td>Relationship</td><td>Did they want more?</td><td>Follows, subscriptions, replies</td></tr>
+    <tr><td>Intent</td><td>Did they explore the product?</td><td>Tagged clicks, landing sessions</td></tr>
+    <tr><td>Activation</td><td>Did they get first value?</td><td>Activation event, signup-to-activation rate</td></tr>
+    <tr><td>Retention</td><td>Did they return voluntarily?</td><td>7- and 30-day retention</td></tr>
+    <tr><td>Agency</td><td>Did it help without dependence?</td><td>Usefulness, perceived control, feedback</td></tr>
+  </table>
+  <div class="callout"><b>Never invent denominators.</b> Review at 24 h (distribution only) · 7 days · 30 days · monthly mix · six-week decision point.</div>
+</section>
+
+<!-- 53 -->
+<section class="slide">
+  <div class="kicker">Decision rules</div>
+  <h2>What to do when the signals diverge</h2>
+  <table class="dense">
+    <tr><th>Signal</th><th>What to do</th></tr>
+    <tr><td>High reach, low subscriptions</td><td>Check audience fit, profile promise, subscribe path</td></tr>
+    <tr><td>High likes, low restacks</td><td>Appreciated but not shareable — not necessarily bad</td></tr>
+    <tr><td>High comments, low clicks</td><td>A relationship piece, not an acquisition piece</td></tr>
+    <tr><td>High clicks, low signups</td><td>Fix landing-page message match and friction</td></tr>
+    <tr><td>High signups, low activation</td><td>Fix onboarding before adding content</td></tr>
+    <tr><td>High activation, weak retention</td><td>Was the experience useful? Not: do users need more reminders?</td></tr>
+    <tr><td>High engagement with vulnerable disclosures</td><td>Review moderation and harm, not just performance</td></tr>
+  </table>
+</section>
+
+<!-- 54 -->
+<section class="slide section">
+  <div class="kicker">Part XIII</div>
+  <h1>Safety, ethics &amp; launch</h1>
+</section>
+
+<!-- 55 -->
+<section class="slide">
+  <div class="kicker">Safety and trust</div>
+  <h2>Non-negotiables</h2>
+  <div class="grid2 dense">
+    <div class="card"><h3>Evidence</h3><p>Primary research and reviews; separate findings from opinion; no single study as a universal rule; keep a source list.</p></div>
+    <div class="card"><h3>Mental-wellbeing boundaries</h3><p>No diagnosis or treatment claims. Never encourage public disclosure of suicidal thoughts, trauma or abuse. Have an escalation process; point people to qualified support.</p></div>
+    <div class="card"><h3>Stories</h3><p>Informed consent; offer anonymity only if it can be protected; label composites; never turn a vulnerable story into an ad.</p></div>
+    <div class="card"><h3>Product trust</h3><p>No "heal," "treat," "diagnose" or "cure." Don't imply AI knows users better than they do. Verified privacy claims only. No streaks, guilt or daily check-in pressure.</p></div>
+  </div>
+</section>
+
+<!-- 56 -->
+<section class="slide">
+  <div class="kicker">Launch assets</div>
+  <h2>Bios and welcome email</h2>
+  <div class="grid2 dense">
+    <div>
+      <div class="card sage" style="margin-bottom:12px"><h3>GenMyo</h3><p>A publication about self-understanding, journaling, attention and intentional living. Thoughtful stories, evidence-aware psychology and practical reflection — without turning life into another optimisation project.</p></div>
+      <div class="card" style="margin-bottom:12px"><h3>Rajit</h3><p>Founder of GenMyo. Thinking about human agency, technology, wellbeing and the products we build around people's lives.</p></div>
+      <div class="card"><h3>Gaurav</h3><p>AI and product engineer building GenMyo. Writing about what AI, memory, context and product design teach us about human agency.</p></div>
+    </div>
+    <div class="card clay">
+      <h3>Welcome email essentials</h3>
+      <ul>
+        <li>Thank the reader</li>
+        <li>Explain the editorial range</li>
+        <li>Promise about one email a week — no pressure to keep up</li>
+        <li>No hard sell</li>
+        <li>Close with a question: <i>"What is something about yourself you've been trying to understand lately?"</i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 57 -->
+<section class="slide">
+  <div class="kicker">Week-one launch sequence</div>
+  <h2>Lead with the human question</h2>
+  <table class="dense">
+    <tr><th>Day</th><th>Identity</th><th>Asset</th></tr>
+    <tr><td>1</td><td>GenMyo</td><td>Flagship essay: <i>When Self-Improvement Becomes Another Way to Criticise Yourself</i> + intro Note</td></tr>
+    <tr><td>2</td><td>Rajit</td><td>Why technology should increase human agency</td></tr>
+    <tr><td>3</td><td>GenMyo</td><td>Emotional-recognition Note with a new example</td></tr>
+    <tr><td>4</td><td>Gaurav</td><td>What's harder about building reflective AI than it looks</td></tr>
+    <tr><td>5</td><td>GenMyo</td><td>Reader question: <i>What does self-improvement sometimes make harder for you?</i></td></tr>
+    <tr><td>6</td><td>GenMyo</td><td>Practical prompt: separating self-understanding from self-criticism</td></tr>
+    <tr><td>7</td><td>Team</td><td>Review replies, welcome subscribers, record learnings</td></tr>
+  </table>
+  <div class="callout">Never open with <b>"We're excited to announce our AI-powered wellness platform."</b></div>
+</section>
+
+<!-- 58 -->
+<section class="slide">
+  <div class="kicker">Avoid</div>
+  <h2>Common launch mistakes</h2>
+  <div class="grid2 dense">
+    <ol>
+      <li>Three publications before content-market fit</li>
+      <li>Announcing the company before there's useful content</li>
+      <li>Rajit and Gaurav repeating GenMyo content in other words</li>
+      <li>Five generic tips instead of one specific, useful article</li>
+      <li>A CTA on every piece before trust exists</li>
+    </ol>
+    <ol start="6">
+      <li>Treating likes as the only data</li>
+      <li>A paywall before the editorial has distinct paid value</li>
+      <li>FOMO, fear or shame in a wellbeing context</li>
+      <li>Treating a personalised feed as market research</li>
+      <li>Scaling volume before understanding activation and retention</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 59 -->
+<section class="slide">
+  <div class="kicker">Final operating rules</div>
+  <h2>Sixteen rules to run by</h2>
+  <div class="grid2 dense">
+    <ol>
+      <li>One GenMyo publication; three distinct voices.</li>
+      <li>GenMyo → experience; Rajit → belief; Gaurav → learning.</li>
+      <li>Emotional and practical content both belong.</li>
+      <li>Keep 25/25/20/15/15 as a test.</li>
+      <li>Start from the reader, not the feature.</li>
+      <li>Precise human moments beat wellness slogans.</li>
+      <li>Use reframes, identity and curiosity honestly.</li>
+      <li>Psychology must be evidence-aware.</li>
+    </ol>
+    <ol start="9">
+      <li>Stories need permission and privacy care.</li>
+      <li>Notes discover; long-form deepens; prompts invite; product is optional.</li>
+      <li>Same philosophy across voices, never the same content.</li>
+      <li>No shame, fear, fake scarcity, fake proof or dependency loops.</li>
+      <li>Measure reach, trust, clicks, activation, retention and agency separately.</li>
+      <li>Viral without qualified product behaviour isn't automatically a win.</li>
+      <li>A smaller post bringing the right users can be worth more.</li>
+      <li>Review at 6 weeks and 90 days; change based on evidence.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 60 -->
+<section class="slide title-slide">
+  <div class="kicker">Closing</div>
+  <h1>Diversity in content.<br>Consistency in philosophy.</h1>
+  <p class="lead">Help people understand themselves without turning life into another optimisation project.</p>
+  <ol style="color:#E6E1D6;margin-top:10px">
+    <li>Confirm the architecture and permissions</li>
+    <li>Finish the About page, bios and welcome email</li>
+    <li>Brief the first four articles and draft 10–15 Notes</li>
+    <li>Define the activation event and test tracking</li>
+    <li>Launch, listen and learn</li>
+  </ol>
+</section>
+
+</div>
+
+<div id="ui">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="fs" aria-label="Fullscreen">⛶</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage');
+  var i=0;
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  if(h>=1&&h<=slides.length) i=h-1;
+  function fit(){
+    var s=Math.min(window.innerWidth/1280,window.innerHeight/720);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,k){el.classList.toggle('active',k===i);});
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();show(i+1);}
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();show(i-1);}
+    else if(e.key==='Home'){show(0);}
+    else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'){toggleFs();}
+  });
+  stage.addEventListener('click',function(e){
+    if(e.clientX>window.innerWidth/2) show(i+1); else show(i-1);
+  });
+  function toggleFs(){
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+    else{document.exitFullscreen&&document.exitFullscreen();}
+  }
+  document.getElementById('prev').onclick=function(e){e.stopPropagation();show(i-1);};
+  document.getElementById('next').onclick=function(e){e.stopPropagation();show(i+1);};
+  document.getElementById('fs').onclick=function(e){e.stopPropagation();toggleFs();};
+  window.addEventListener('resize',fit);
+  fit();show(i);
+})();
+</script>
+</body>
+</html>

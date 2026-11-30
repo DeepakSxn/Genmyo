@@ -7,12 +7,12 @@ const Philosophy = () => {
   const philosophySchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "@id": "https://genmyo.ai/philosophy#aboutpage",
-    "url": "https://genmyo.ai/philosophy",
+    "@id": "https://www.genmyo.ai/philosophy#aboutpage",
+    "url": "https://www.genmyo.ai/philosophy",
     "name": "Why GenMyo Is Quiet on Purpose",
-    "about": { "@id": "https://genmyo.ai/#organization" },
-    "isPartOf": { "@id": "https://genmyo.ai/#website" },
-    "description": "GenMyo's philosophy: wellness culture got loud, and the answer to feeling stuck isn't more content to consume. GenMyo asks questions instead of giving advice — no streaks, no feed, no optimisation scores. Inner wellness at your own pace.",
+    "about": { "@id": "https://www.genmyo.ai/#organization" },
+    "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
+    "description": "GenMyo's philosophy: wellness culture got loud, and the answer to feeling stuck isn't more content to consume. GenMyo asks questions instead of giving advice - no streaks, no feed, no optimisation scores. Inner wellness at your own pace.",
     "inLanguage": "en",
     "dateModified": "2026-07-20"
   };
@@ -20,8 +20,8 @@ const Philosophy = () => {
   return (
     <Layout>
       <SEO
-        title="Our Philosophy — Why GenMyo Is Quiet on Purpose"
-        description="Wellness got loud. We went the other way. Why GenMyo asks questions instead of giving advice, why there's no streak, no feed, and no optimisation score — and what 'inner alignment' actually means to us."
+        title="Our Philosophy - Why GenMyo Is Quiet on Purpose"
+        description="Wellness got loud. We went the other way. Why GenMyo asks questions instead of giving advice, why there's no streak, no feed, and no optimisation score - and what 'inner alignment' actually means to us."
         jsonSchema={philosophySchema}
       />
       {/* Hero */}
@@ -34,7 +34,7 @@ const Philosophy = () => {
             Why GenMyo Exists
           </h1>
           <p className="text-body-large max-w-2xl mx-auto animate-fade-up delay-200 mb-6">
-            GenMyo is an inner wellness platform rooted in quiet development: wellness culture got loud, and the answer to feeling stuck isn't more content to consume. The Mirror Project by GenMyo guides you through a few honest questions, asked slowly, to help you reconnect with yourself — delivered through WhatsApp with no app, no streaks, no advice, and no optimization scores.
+            GenMyo is an inner wellness platform rooted in quiet development: wellness culture got loud, and the answer to feeling stuck isn't more content to consume. The Mirror Project by GenMyo guides you through a few honest questions, asked slowly, to help you reconnect with yourself - delivered through WhatsApp with no app, no streaks, no advice, and no optimization scores.
           </p>
           <p className="text-xs text-muted-foreground max-w-xl mx-auto animate-fade-up delay-300">
             GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
@@ -93,7 +93,7 @@ const Philosophy = () => {
         </div>
       </section>
 
-      {/* Principles — The GenMyo Philosophy */}
+      {/* Principles - The GenMyo Philosophy */}
       <section className="section-padding bg-cream">
         <div className="container-wide px-6 md:px-12">
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -190,7 +190,7 @@ const Philosophy = () => {
               Start your reflection on WhatsApp →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">What we store →</Link>
             </p>

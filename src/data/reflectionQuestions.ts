@@ -156,7 +156,7 @@ export const reflectionQuestionsLibrary: Record<string, QuestionLibraryData> = {
   "after-rejection": {
     slug: "after-rejection",
     situation: "After Rejection",
-    introduction: "Rejection—whether in careers, writing, or relationships—feels like a direct critique of our self-worth. It triggers fear of inadequacy and social isolation. This reflection guide is designed to help you separate the rejection of a specific proposal or proposal from a rejection of your identity, allowing you to process the disappointment and find next steps.",
+    introduction: "Rejection-whether in careers, writing, or relationships-feels like a direct critique of our self-worth. It triggers fear of inadequacy and social isolation. This reflection guide is designed to help you separate the rejection of a specific proposal or proposal from a rejection of your identity, allowing you to process the disappointment and find next steps.",
     excerpt: "Anonymized Excerpt: 'Losing that client felt like a verdict on my consulting skills. The reflection helped me see that their budget constraints had nothing to do with my worth.'",
     questions: [
       "What is the story you are telling yourself about this rejection? (e.g., 'I am not good enough').",

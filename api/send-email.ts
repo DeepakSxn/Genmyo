@@ -43,7 +43,7 @@ export default async function handler(
     });
   }
 
-  // Bare click-to-chat — no prefill text (Android + iPhone).
+  // Bare click-to-chat - no prefill text (Android + iPhone).
   const userWaUrl = "https://wa.me/message/Y4GOKBIGBWUUM1";
 
   // ─── 1. Admin notification ───────────────────────────────────────────────
@@ -80,7 +80,7 @@ export default async function handler(
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">What's on their mind</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${context || "—"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${context || "-"}</td>
         </tr>
       </table>
       <p style="font-size: 12px; color: #999; margin-top: 20px;">Sent automatically by the GenMyō registration serverless function.</p>
@@ -95,7 +95,7 @@ export default async function handler(
     <head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Start Your Reflection on WhatsApp — GenMyō</title>
+      <title>Start Your Reflection on WhatsApp - GenMyō</title>
     </head>
     <body style="margin: 0; padding: 0; background-color: #FBF9F4; font-family: 'Helvetica Neue', Arial, sans-serif; color: #1C1A16;">
 
@@ -210,7 +210,7 @@ export default async function handler(
         {
           from: "GenMyō <noreply@genmyo.ai>",
           to: [email],
-          subject: "Start your reflection on WhatsApp — GenMyō",
+          subject: "Start your reflection on WhatsApp - GenMyō",
           html: welcomeHtml,
         },
       ]),
@@ -260,14 +260,14 @@ async function sendCrisisEmails(
     <html>
     <body style="font-family: system-ui, sans-serif; color: #1C1A16; padding: 24px;">
       <div style="background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:20px;">
-        <strong>CRISIS HOLD — DO NOT ENGAGE MIRROR</strong>
+        <strong>CRISIS HOLD - DO NOT ENGAGE MIRROR</strong>
       </div>
       <p>Stored in Agent_Crisis_Holds. User was shown helplines only.</p>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
         <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;width:160px;background:#f9f7f3;">Name</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${displayName}</td></tr>
         <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">Email</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.email)}</td></tr>
         <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">WhatsApp</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.whatsapp || "N/A")}</td></tr>
-        <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">What's on their mind</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.context || "—")}</td></tr>
+        <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">What's on their mind</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.context || "-")}</td></tr>
       </table>
     </body>
     </html>
@@ -316,7 +316,7 @@ async function sendCrisisEmails(
         {
           from: "GenMyō <noreply@genmyo.ai>",
           to: [payload.email],
-          subject: "You are not alone — support is available right now",
+          subject: "You are not alone - support is available right now",
           html: userHtml,
         },
       ]),

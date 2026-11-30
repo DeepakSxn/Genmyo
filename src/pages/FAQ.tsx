@@ -8,7 +8,7 @@ const faqs = [
   {
     id: "what-is-genmyo",
     q: "What is GenMyo?",
-    a: "GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection — a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice.",
+    a: "GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection - a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice.",
   },
   {
     id: "mirror-project",
@@ -18,7 +18,7 @@ const faqs = [
   {
     id: "journaling",
     q: "Is GenMyo a journaling app or a meditation app?",
-    a: "No. GenMyo is not a journaling app, a diary, or a meditation library. There is no blank page to fill and no content to browse. The Mirror Project by GenMyo guides you through a short reflection by asking questions — you simply answer, at your own pace.",
+    a: "No. GenMyo is not a journaling app, a diary, or a meditation library. There is no blank page to fill and no content to browse. The Mirror Project by GenMyo guides you through a short reflection by asking questions - you simply answer, at your own pace.",
   },
   {
     id: "safe-secrets",
@@ -33,7 +33,7 @@ const faqs = [
   {
     id: "no-app",
     q: "Do I need to download an app?",
-    a: "No. GenMyo runs directly within WhatsApp. There are no accounts to create, passwords to remember, or new applications to install on your phone. You reflect using the interface you already interact with daily.",
+    a: "No new app to install. You complete a short sign-up on genmyo.ai, then reflect inside WhatsApp - the messaging app you already use. No separate wellness app password to remember.",
   },
   {
     id: "how-long",
@@ -99,8 +99,8 @@ const FAQ = () => {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://genmyo.ai/faq#faqpage",
-    "isPartOf": { "@id": "https://genmyo.ai/#website" },
+    "@id": "https://www.genmyo.ai/faq#faqpage",
+    "isPartOf": { "@id": "https://www.genmyo.ai/#website" },
     "mainEntity": faqs.map(faq => ({
       "@type": "Question",
       "name": faq.q,
@@ -114,7 +114,7 @@ const FAQ = () => {
   return (
     <Layout>
       <SEO
-        title="GenMyo FAQ — Is It Free? Is It Private? Is It Therapy?"
+        title="GenMyo FAQ - Is It Free? Is It Private? Is It Therapy?"
         description="Straight answers about The Mirror Project: cost, privacy, data, whether AI reads your reflections, whether this replaces therapy, and how to stop at any time."
         jsonSchema={faqSchema}
       />
@@ -129,7 +129,7 @@ const FAQ = () => {
             Frequently Asked Questions
           </h1>
           <p className="text-body-large max-w-2xl mx-auto animate-fade-up delay-200">
-            GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection — a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice.
+            GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection - a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice.
           </p>
         </div>
       </section>
@@ -191,7 +191,7 @@ const FAQ = () => {
               Start your reflection on WhatsApp →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors">What we store →</Link>
             </p>

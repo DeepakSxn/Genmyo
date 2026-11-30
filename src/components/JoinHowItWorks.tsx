@@ -53,7 +53,7 @@ const SAMPLE: Line[] = [
 ];
 
 /**
- * Interactive how-it-works strip for /join — steps + tap-through sample session.
+ * Interactive how-it-works strip for /join - steps + tap-through sample session.
  * Sits under the phone. The phone conversation itself is unchanged.
  */
 export function JoinHowItWorks() {

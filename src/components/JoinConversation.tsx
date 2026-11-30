@@ -1,10 +1,11 @@
-﻿import React, {
+import React, {
   useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import { Link } from "react-router-dom";
+import { Check, MessageCircle } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -61,10 +62,38 @@ const BEAT_ORDER: BeatId[] = [
   "context",
   "terms",
 ];
+const BEAT_LABELS: Record<BeatId, string> = {
+  name: "Name",
+  country: "Country",
+  whatsapp: "WhatsApp number",
+  email: "Email",
+  dob: "Birth date",
+  context: "Reflection",
+  terms: "Terms",
+};
+const BEAT_SHORT_LABELS: Record<BeatId, string> = {
+  name: "Name",
+  country: "Country",
+  whatsapp: "WhatsApp",
+  email: "Email",
+  dob: "Birth date",
+  context: "Reflect",
+  terms: "Terms",
+};
 const IDX = Object.fromEntries(BEAT_ORDER.map((b, i) => [b, i])) as Record<
   BeatId,
   number
 >;
+
+const BEAT_CRUMB: Record<BeatId, string> = {
+  name: "Name",
+  country: "Country",
+  whatsapp: "Number",
+  email: "Email",
+  dob: "Birthday",
+  context: "Today",
+  terms: "Agree",
+};
 
 type JoinConversationProps = {
   formData: JoinFormFields;
@@ -711,14 +740,12 @@ export function JoinConversation({
   /* ────────────── render ────────────── */
   return (
     <div className="flex w-full flex-col items-center">
-      <header className="mb-6 max-w-sm text-center">
+      <header className="mb-6 w-full max-w-sm text-center">
         <h1 className="font-serif text-3xl font-medium tracking-tight text-[#1C1A16] sm:text-[2.1rem]">
           {quizFromNav ? "Your quiz is ready" : "GenMyō"}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#5C564C]">
-          {quizFromNav
-            ? "Join The Mirror on WhatsApp. Quiet guided reflection, no new app."
-            : "Inner wellness on WhatsApp. Meet The Mirror: a quiet guided reflection, about two minutes."}
+          Answer the prompts below to get started.
         </p>
         <p className="mt-3 text-xs leading-relaxed text-[#847362]">
           Privacy by default.{" "}
@@ -737,7 +764,72 @@ export function JoinConversation({
           </Link>
           .
         </p>
+        <p className="mt-4 text-sm font-medium leading-relaxed text-[#1C1A16]">
+          Fill this out below to start. One short answer at a time, then we open WhatsApp.
+        </p>
       </header>
+
+      <div className="flex w-full items-center justify-center gap-3 sm:gap-6">
+        <nav
+          aria-label="Form progress"
+          className="flex h-[min(82svh,780px)] min-h-[520px] w-[4.5rem] shrink-0 flex-col py-10 sm:w-[5.5rem]"
+        >
+          <ol className="flex h-full flex-col">
+            {BEAT_ORDER.map((beat, i) => {
+              const done = finale || i < displayIndex;
+              const active = !finale && i === displayIndex;
+              const last = i === BEAT_ORDER.length - 1;
+              const label = BEAT_CRUMB[beat];
+              const row = (
+                <>
+                  <span className="flex h-full flex-col items-center">
+                    <span
+                      aria-current={active ? "step" : undefined}
+                      className={
+                        done || active
+                          ? "block h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C1A16]"
+                          : "block h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C1A16]/20"
+                      }
+                    />
+                    {!last && (
+                      <span
+                        aria-hidden
+                        className={`my-1 w-px flex-1 ${done ? "bg-[#1C1A16]/35" : "bg-[#1C1A16]/12"}`}
+                      />
+                    )}
+                  </span>
+                  <span
+                    className={`pt-0.5 text-[10px] leading-none tracking-wide ${
+                      active
+                        ? "text-[#1C1A16]"
+                        : done
+                          ? "text-[#1C1A16]/45"
+                          : "text-[#1C1A16]/25"
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </>
+              );
+              return (
+                <li key={beat} className={`flex min-h-0 ${last ? "" : "flex-1"}`}>
+                  {done && !finale ? (
+                    <button
+                      type="button"
+                      onClick={() => startEdit(beat)}
+                      aria-label={`Edit ${label}`}
+                      className="flex h-full gap-2.5 text-left"
+                    >
+                      {row}
+                    </button>
+                  ) : (
+                    <div className="flex h-full gap-2.5">{row}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
       {/* entrance + idle float */}
       <motion.div
@@ -745,6 +837,69 @@ export function JoinConversation({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.1 }}
       >
+        <div className="flex w-full items-center justify-center lg:gap-8">
+        <nav
+          aria-label="Join details timeline"
+          className="hidden w-60 shrink-0 rounded-[28px] border border-[#E9E1D4] bg-[#FFFDF9]/95 p-5 shadow-[0_20px_55px_-38px_rgba(50,38,20,0.38)] lg:block"
+        >
+          <div className="mb-5 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A87548]">
+                Getting started
+              </p>
+              <h2 className="mt-1 font-serif text-xl text-[#1C1A16]">Your details</h2>
+              <p className="mt-1 text-xs text-[#847362]">A few quick steps</p>
+            </div>
+            <span className="rounded-full bg-[#F3EBDD] px-2.5 py-1 text-[11px] font-medium tabular-nums text-[#8F5A32]">
+              {displayIndex + 1} / {BEAT_ORDER.length}
+            </span>
+          </div>
+          <ol className="relative space-y-1 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-px before:bg-[#E5DCCC]">
+            {BEAT_ORDER.map((beat, index) => {
+              const isCurrent = index === displayIndex;
+              const isComplete = index < furthest;
+              return (
+                <li
+                  key={beat}
+                  aria-current={isCurrent ? "step" : undefined}
+                  className={`relative flex min-h-10 items-center gap-3 rounded-xl px-2 py-1.5 text-sm transition-colors ${
+                    isCurrent ? "bg-[#F5EEDF]" : ""
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`relative z-[1] flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px] font-medium ring-4 ring-[#FFFDF9] ${
+                      isCurrent
+                        ? "border-[#B0703E] bg-[#B0703E] text-white"
+                        : isComplete
+                          ? "border-[#8C7650] bg-[#8C7650] text-white"
+                          : "border-[#DDD3C2] bg-[#FFFDF9] text-[#847362]"
+                    }`}
+                  >
+                    {isComplete ? <Check size={13} strokeWidth={2.5} /> : index + 1}
+                  </span>
+                  <span className={isCurrent ? "font-semibold text-[#8F5A32]" : isComplete ? "text-[#4A463E]" : "text-[#847362]"}>
+                    {BEAT_LABELS[beat]}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#E9DFCC] bg-[#F8F3E9] p-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#8F5A32] shadow-sm">
+              <MessageCircle size={16} aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A87548]">
+                Then
+              </span>
+              <span className="block text-xs font-medium leading-snug text-[#4A463E]">
+                Continue in WhatsApp
+              </span>
+            </span>
+            <span aria-hidden="true" className="ml-auto text-[#A87548]">→</span>
+          </div>
+        </nav>
         <motion.div
           animate={reduce ? undefined : { y: [0, -5, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -756,7 +911,7 @@ export function JoinConversation({
                 ? undefined
                 : { rotateX: rotX, rotateY: rotY, transformPerspective: 1000 }
             }
-            className="relative h-[min(82vh,780px)] min-h-[640px] w-[min(100vw-32px,340px)] rounded-[48px] bg-[#0a0a0a] p-[9px] shadow-[0_0_0_2px_#1f1f1f,0_28px_56px_-18px_rgba(0,0,0,0.55)]"
+            className="relative h-[min(82svh,780px)] min-h-[520px] w-[min(calc(100vw-6.5rem),340px)] rounded-[48px] bg-[#0a0a0a] p-[9px] shadow-[0_0_0_2px_#1f1f1f,0_28px_56px_-18px_rgba(0,0,0,0.55)]"
             role="region"
             aria-label="Join The Mirror on WhatsApp"
           >
@@ -843,6 +998,40 @@ export function JoinConversation({
                     transition={{ type: "spring", stiffness: 90, damping: 18 }}
                   />
                 </div>
+              </div>
+
+              <ol
+                aria-label="Details we’ll ask for"
+                className="grid shrink-0 grid-cols-4 gap-x-1 gap-y-1 bg-[#0B0B0D] px-3 py-2 lg:hidden"
+              >
+                {BEAT_ORDER.map((beat, index) => {
+                  const isCurrent = index === displayIndex;
+                  const isComplete = index < furthest;
+                  return (
+                    <li
+                      key={beat}
+                      aria-current={isCurrent ? "step" : undefined}
+                      className={`min-w-0 truncate rounded px-1.5 py-0.5 text-[10px] leading-4 ${
+                        isCurrent
+                          ? "bg-[#C2A053]/15 font-semibold text-[#E2C77D]"
+                          : isComplete
+                            ? "text-white/75"
+                            : "text-white/45"
+                      }`}
+                    >
+                      <span className="mr-1 tabular-nums opacity-70">
+                        {isComplete ? "✓" : index + 1}
+                      </span>
+                      {BEAT_SHORT_LABELS[beat]}
+                    </li>
+                  );
+                })}
+              </ol>
+              <div className="flex shrink-0 items-center justify-between border-b border-white/5 bg-[#0B0B0D] px-4 pb-2 text-[10px] leading-4 text-white/50 lg:hidden">
+                <span>After these details</span>
+                <span className="text-[#D9C48C]">
+                  Start on WhatsApp <span aria-hidden="true">→</span>
+                </span>
               </div>
 
               {/* chat */}
@@ -1066,16 +1255,21 @@ export function JoinConversation({
                           />
                         )}
                         {activeBeat === "country" && (
-                          <div
-                            className="rounded-[22px] bg-[#1C1C1F] px-1 py-1"
-                            onFocusCapture={() => onFieldFocus("country")}
-                          >
-                            <CountryNameCombobox
-                              countries={countries}
-                              value={formData.country}
-                              onChange={handleCountryChange}
-                              placeholder="Search where you're based…"
-                            />
+                          <div>
+                            <div
+                              className="rounded-[22px] bg-[#1C1C1F] px-1 py-1"
+                              onFocusCapture={() => onFieldFocus("country")}
+                            >
+                              <CountryNameCombobox
+                                countries={countries}
+                                value={formData.country}
+                                onChange={handleCountryChange}
+                                placeholder="Search where you're based…"
+                              />
+                            </div>
+                            <p className="mt-1.5 px-1 text-[10px] text-[#9C9285]">
+                              Why we ask: sets your dialling code and local helpline context - not for ads.
+                            </p>
                           </div>
                         )}
                         {activeBeat === "whatsapp" && (
@@ -1125,7 +1319,7 @@ export function JoinConversation({
                               id="join-dob"
                             />
                             <p className="mt-1.5 px-1 text-[10px] text-[#9C9285]">
-                              Continues automatically when complete
+                              Why we ask: to tailor generation-aware reflections - never for ads. Continues when complete.
                             </p>
                           </div>
                         )}
@@ -1281,7 +1475,9 @@ export function JoinConversation({
             </div>
           </motion.div>
         </motion.div>
+        </div>
       </motion.div>
+      </div>
 
       <JoinHowItWorks />
     </div>

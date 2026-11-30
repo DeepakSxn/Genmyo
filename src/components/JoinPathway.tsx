@@ -12,7 +12,7 @@ interface JoinPathwayProps {
 }
 
 /**
- * Top pathway for /join — wireframe step rail.
+ * Top pathway for /join - wireframe step rail.
  */
 export function JoinPathway({ currentStep = 1, className = "" }: JoinPathwayProps) {
   return (

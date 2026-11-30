@@ -7,6 +7,7 @@ import {
   trackJoinPageView,
   trackJoinFormStart,
   trackJoinFormSubmit,
+  trackJoinFormSubmitFallback,
   trackFormFieldFocus,
   trackWhatsappRedirect,
   getGaIds,
@@ -18,8 +19,10 @@ import {
 } from "@/lib/quizRegistration";
 import { getWhatsAppUrl } from "@/config/whatsapp";
 import { checkCrisisContent } from "@/lib/crisisDetection";
+import { resolveJoinContext } from "@/lib/joinContext";
 import { CrisisSupportScreen } from "@/components/CrisisSupportMessage";
 import { JoinConversation } from "@/components/JoinConversation";
+import { JoinInfoAside } from "@/components/JoinInfoAside";
 
 const JOIN_DRAFT_KEY = "genmyo_join_draft";
 
@@ -62,7 +65,7 @@ function clearJoinDraft() {
 
 function getInitialJoinContext(searchParams: URLSearchParams) {
   const urlContext = searchParams.get("context");
-  if (urlContext) return urlContext;
+  if (urlContext) return resolveJoinContext(urlContext);
   const quiz = readQuizCompletion();
   if (quiz) return buildJoinContextFromQuiz(quiz);
   return "";
@@ -286,13 +289,13 @@ type FormData = z.infer<typeof formSchema>;
 const joinSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "@id": "https://genmyo.ai/join#howto",
+  "@id": "https://www.genmyo.ai/join#howto",
   name: "How to join GenMyo on WhatsApp",
   description:
     "Share a few details to connect directly with The Mirror on WhatsApp.",
   totalTime: "PT3M",
-  provider: { "@id": "https://genmyo.ai/#organization" },
-  isPartOf: { "@id": "https://genmyo.ai/#website" },
+  provider: { "@id": "https://www.genmyo.ai/#organization" },
+  isPartOf: { "@id": "https://www.genmyo.ai/#website" },
   step: [
     {
       "@type": "HowToStep",
@@ -619,18 +622,25 @@ const Join = () => {
         return;
       }
 
-      trackJoinFormSubmit({
+      const submitFlags = {
         has_country: hasCountry,
         has_dob: hasDob,
         wrote_reflection_note: wroteNote,
-        crisis_hold: false,
-      });
+        crisis_hold: false as const,
+      };
+
+      // Key event only when primary register succeeds. Backups still run either way.
+      if (response.ok) {
+        trackJoinFormSubmit(submitFlags);
+      } else {
+        trackJoinFormSubmitFallback(submitFlags);
+      }
       triggerSecondaryAws();
       triggerEmailNotification();
       postToGoogleForm(fields);
       finishWaitlistSuccess();
     } catch {
-      trackJoinFormSubmit({
+      trackJoinFormSubmitFallback({
         has_country: hasCountry,
         has_dob: hasDob,
         wrote_reflection_note: wroteNote,
@@ -654,7 +664,7 @@ const Join = () => {
     return (
       <Layout showFAQ={false}>
         <SEO
-          title="Support resources — GenMyō"
+          title="Support resources - GenMyō"
           description="Free and confidential crisis support resources."
         />
         <CrisisSupportScreen />
@@ -666,7 +676,7 @@ const Join = () => {
     return (
       <Layout showFAQ={false}>
         <SEO
-          title="Start on WhatsApp — GenMyo"
+          title="Start on WhatsApp - GenMyo"
           description="Connecting you to The Mirror on WhatsApp."
         />
         <section className="bg-background min-h-[70vh] flex items-center justify-center py-16">
@@ -696,7 +706,7 @@ const Join = () => {
     return (
       <Layout showFAQ={false}>
         <SEO
-          title="Start on WhatsApp — GenMyo"
+          title="Start on WhatsApp - GenMyo"
           description="Connecting you to The Mirror on WhatsApp."
           jsonSchema={joinSchema}
         />
@@ -713,6 +723,12 @@ const Join = () => {
             <p className="mt-3 text-[#4A463E] text-sm leading-relaxed max-w-sm mx-auto">
               Say hi on WhatsApp to begin your first reflection.
             </p>
+            <p className="mt-2 text-xs text-muted-foreground max-w-sm mx-auto md:hidden">
+              On your phone: tap the button below to open WhatsApp directly.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground max-w-sm mx-auto hidden md:block">
+              On desktop: scan the QR with your phone, or click the button if WhatsApp Desktop is installed.
+            </p>
 
             <div className="mt-8 space-y-5">
               <a
@@ -727,7 +743,7 @@ const Join = () => {
 
               <div className="hidden md:flex flex-col items-center pt-2">
                 <p className="text-xs text-muted-foreground mb-3">
-                  Or scan with your phone
+                  Preferred on desktop - scan with your phone
                 </p>
                 <a
                   href={waUrl}
@@ -762,7 +778,7 @@ const Join = () => {
   return (
     <Layout showFAQ={false}>
       <SEO
-        title="Start on WhatsApp — GenMyo"
+        title="Start on WhatsApp - GenMyo"
         description="Share a few details to connect directly with The Mirror on WhatsApp."
         jsonSchema={joinSchema}
       />
@@ -775,7 +791,7 @@ const Join = () => {
               "radial-gradient(ellipse 80% 50% at 10% 0%, hsl(35 30% 90% / 0.7), transparent 55%), radial-gradient(ellipse 60% 40% at 90% 20%, hsl(42 40% 88% / 0.45), transparent 50%)",
           }}
         />
-        <div className="relative w-full max-w-md mx-auto px-4 sm:px-6 pb-8">
+        <div className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 pb-8 flex flex-col items-center">
           <JoinConversation
             formData={{
               firstName: formData.firstName,
@@ -797,6 +813,30 @@ const Join = () => {
             onFieldFocus={handleFieldFocus}
             onSubmit={handleSubmit}
           />
+
+          {/* Below the phone only - not beside it */}
+          <div className="mt-10 w-full max-w-sm space-y-8 text-left">
+            <div>
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#B0703E] mb-3">
+                What happens next
+              </p>
+              <ol className="text-sm text-[#4A463E] space-y-2.5 list-decimal list-inside leading-relaxed">
+                <li>Share a few details here</li>
+                <li>Open WhatsApp - button on phone, QR on desktop</li>
+                <li>Say hi. The Mirror begins your first reflection</li>
+              </ol>
+            </div>
+            <JoinInfoAside />
+            <p className="text-xs text-[#5C564C] leading-relaxed">
+              <Link to="/privacy" className="underline underline-offset-2 hover:text-[#B0703E]">
+                What we store
+              </Link>
+              {" · "}
+              <Link to="/founders-story" className="underline underline-offset-2 hover:text-[#B0703E]">
+                Why GenMyo exists
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
     </Layout>

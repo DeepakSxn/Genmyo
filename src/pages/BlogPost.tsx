@@ -32,7 +32,7 @@ const BlogPost = () => {
     "articleSection": post.kicker.split(" · ")[0],
     "image": {
       "@type": "ImageObject",
-      "url": "https://genmyo.ai/og-image.jpg",
+      "url": "https://www.genmyo.ai/og-image.jpg",
       "width": 1200,
       "height": 630
     },
@@ -52,7 +52,7 @@ const BlogPost = () => {
       "url": "https://www.genmyo.ai",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://genmyo.ai/favicon.png",
+        "url": "https://www.genmyo.ai/favicon.png",
         "width": 60,
         "height": 60
       }

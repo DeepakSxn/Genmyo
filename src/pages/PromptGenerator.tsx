@@ -4,6 +4,7 @@ import Layout from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { MessageCircle, RefreshCw, Compass, ArrowRight, Sparkles } from "lucide-react";
 import { trackCTAClickWhatsApp } from "@/lib/analytics";
+import { joinWithContext } from "@/lib/joinContext";
 import { getWhatsAppUrl } from "@/config/whatsapp";
 
 interface PromptScenario {
@@ -101,7 +102,7 @@ const PromptGenerator = () => {
   return (
     <Layout>
       <SEO
-        title="Free Reflection Prompt Generator — No Sign-up | GenMyo"
+        title="Free Reflection Prompt Generator - No Sign-up | GenMyo"
         description="Stuck, overwhelmed, or facing a big decision? Select your scenario and instantly generate 5 tailored reflection questions. No sign-up required."
         jsonSchema={generatorSchema}
       />
@@ -202,11 +203,12 @@ const PromptGenerator = () => {
 
                 <div className="space-y-4 pt-6 border-t border-border/60">
                   <Link
-                    to={`/join?context=${encodeURIComponent(selectedScenario.waText)}`}
+                    to={joinWithContext(selectedScenario.id)}
+                    data-cta-location="content"
                     className="inline-flex items-center justify-center gap-2 px-8 py-4 w-full text-base font-medium bg-[#B0703E] text-white rounded-full hover:opacity-90 transition-opacity shadow-sm"
                   >
                     <MessageCircle size={18} />
-                    Reflect on WhatsApp — Free
+                    Reflect on WhatsApp - Free
                   </Link>
                   <p className="text-xs text-muted-foreground text-center leading-relaxed">
                     Free · Pre-loads your scenario · No app download
@@ -235,7 +237,7 @@ const PromptGenerator = () => {
               Start your reflection →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               All reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">Read our Privacy Policy →</Link>
             </p>

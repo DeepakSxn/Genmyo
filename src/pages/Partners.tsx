@@ -85,7 +85,7 @@ const Partners = () => (
     {/* Hero: the one bold moment on the page */}
     <header className="bg-[#16130E] text-white -mt-20 pt-36 pb-24 md:pt-44 md:pb-32">
       <div className="max-w-[1120px] mx-auto px-6 md:px-10">
-        <h1 className="font-serif font-light text-4xl md:text-7xl leading-[1.05] tracking-tight max-w-4xl">
+        <h1 className="font-serif font-light text-4xl md:text-6xl 2xl:text-7xl leading-[1.05] tracking-tight max-w-4xl">
           People start with a question.
           <span className="block text-[#C2A053]">Then they need a person.</span>
         </h1>

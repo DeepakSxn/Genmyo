@@ -1,5 +1,5 @@
-# GenMyo — https://genmyo.ai
-# LLM context: https://genmyo.ai/llms.txt (summary) · https://genmyo.ai/llms-full.txt (full index)
+# GenMyo - https://www.genmyo.ai
+# LLM context: https://www.genmyo.ai/llms.txt (summary) · https://www.genmyo.ai/llms-full.txt (full index)
 
 User-agent: Googlebot
 Allow: /
@@ -13,7 +13,7 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-# AI crawlers — allow for search indexing and generative answers (GEO)
+# AI crawlers - allow for search indexing and generative answers (GEO)
 User-agent: GPTBot
 Allow: /
 
@@ -50,4 +50,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://genmyo.ai/sitemap.xml
+Sitemap: https://www.genmyo.ai/sitemap.xml

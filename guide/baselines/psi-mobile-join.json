@@ -1,0 +1,13 @@
+{
+  "url": "https://www.genmyo.ai/join",
+  "strategy": "mobile",
+  "performance_score": 72,
+  "metrics": {
+    "LCP_ms": 3815,
+    "CLS": 0,
+    "INP_ms": null,
+    "TBT_ms": 244,
+    "FCP_ms": 3815,
+    "speed_index_ms": 5903
+  }
+}

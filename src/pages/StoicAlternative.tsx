@@ -11,16 +11,16 @@ const StoicAlternative = () => {
   const stoicSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "The Best App-Free Stoic App Alternative | GenMyo",
-    "description": "Looking for a calm, distraction-free alternative to the Stoic app? Compare Stoic with The Mirror Project by GenMyo.",
-    "lastReviewed": "2026-07-14"
+    "name": "Stoic App Alternative (2026) | GenMyo",
+    "description": "Compare Stoic journal with The Mirror Project by GenMyo - WhatsApp reflection without streaks.",
+    "lastReviewed": "2026-11-03"
   };
 
   return (
     <Layout>
       <SEO
-        title="Stoic App Alternative — Calm & Conversational Reflection"
-        description="Looking for an alternative to the Stoic app? Compare Stoic's visual tracking with the conversational, app-free experience of The Mirror Project by GenMyo."
+        title="Stoic App Alternative (2026) - GenMyo"
+        description="Looking for a Stoic journaling alternative without streaks? Compare Stoic Premium / AI pricing with The Mirror Project on WhatsApp."
         jsonSchema={stoicSchema}
       />
 
@@ -31,16 +31,23 @@ const StoicAlternative = () => {
             Alternative Comparison
           </p>
           <h1 className="heading-display text-foreground mb-8 animate-fade-up delay-100">
-            The App-Free Alternative to Stoic App
+            Stoic App Alternative (2026)
           </h1>
-          <div className="text-sm text-muted-foreground mb-8 flex justify-center gap-4 animate-fade-up delay-150">
-            <span>Last updated: July 14, 2026</span>
+          <div className="text-sm text-muted-foreground mb-4 flex justify-center gap-4 animate-fade-up delay-150">
+            <span>Last updated: 3 Nov 2026</span>
           </div>
+          <p className="text-xs text-muted-foreground mb-8 max-w-xl mx-auto animate-fade-up delay-150">
+            We make The Mirror Project. Here&apos;s when another tool is the better choice.
+          </p>
 
           {/* 2-Sentence Standalone Answer Up Top */}
           <div className="bg-cream rounded-2xl p-6 border border-border/80 text-left max-w-2xl mx-auto mb-10 animate-fade-up delay-200">
             <p className="text-body-large text-foreground font-serif leading-relaxed">
-              <strong>The best alternative to the Stoic app is The Mirror Project by GenMyo, which provides guided self-reflection sessions directly in WhatsApp.</strong> While the Stoic app is excellent for visual mood tracking, daily quotes, and gamified streak counters, GenMyo offers a quiet, un-gamified conversational interface focused solely on clarifying your thoughts without app setup or premium subscriptions.
+              <strong>If you want guided reflection without streaks or another app to open, The Mirror Project by GenMyo runs in WhatsApp.</strong> Stoic remains excellent for philosophy-grounded journaling, mood calendars, and optional paid AI - choose Stoic when streaks and a dedicated app motivate you. See our take on{" "}
+              <Link to="/philosophy-streaks" className="underline text-accent">
+                why we skip streaks
+              </Link>
+              .
             </p>
           </div>
         </div>
@@ -86,13 +93,31 @@ const StoicAlternative = () => {
                   <td className="p-4 md:p-6 text-muted-foreground">Static templates & buttons</td>
                 </tr>
                 <tr>
-                  <td className="p-4 md:p-6 font-medium text-foreground">Premium paywall</td>
-                  <td className="p-4 md:p-6 text-accent font-semibold">100% Free</td>
-                  <td className="p-4 md:p-6 text-muted-foreground">Free basic / $9.99 month</td>
+                  <td className="p-4 md:p-6 font-medium text-foreground">AI features</td>
+                  <td className="p-4 md:p-6 text-accent font-semibold">Guided Mirror reflection (WhatsApp)</td>
+                  <td className="p-4 md:p-6 text-muted-foreground">Optional Premium + AI tier (mentors, Dig Deeper)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 md:p-6 font-medium text-foreground">Pricing (as of 3 Nov 2026)</td>
+                  <td className="p-4 md:p-6 text-accent font-semibold">Free to start (Mirror)</td>
+                  <td className="p-4 md:p-6 text-muted-foreground">
+                    Free basic; Premium ~$6.99/mo or ~$39.99/yr; Premium + AI ~$12.99/mo or ~$99.99/yr (US App Store listings)
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+            Sources:{" "}
+            <a className="underline" href="https://apps.apple.com/us/app/stoic-journal-mental-health/id1312926037" target="_blank" rel="noopener noreferrer">
+              Stoic App Store listing
+            </a>
+            ;{" "}
+            <a className="underline" href="https://help.getstoic.com/premium-ai-features/xcBoxz1TZA2bdrEzFsGkhJ/premium-ai-subscription/6f9eBdDY7nj4ZYuAFi7UMj" target="_blank" rel="noopener noreferrer">
+              Stoic Premium AI help
+            </a>
+            . Prices vary by region/store; confirm in-app before purchase.
+          </p>
         </div>
       </section>
 
@@ -130,7 +155,7 @@ const StoicAlternative = () => {
               Start your reflection →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">What we store →</Link>
             </p>

@@ -36,7 +36,7 @@ function CohortPreview() {
         <p className="mt-2 font-serif text-2xl leading-none text-[#F6ECDD]">
           What you measure
           <span className="mt-1 block font-sans text-sm font-normal text-[#F6ECDD]/55">
-            Participation, reflection rhythm, resilience signals — never names
+            Participation, reflection rhythm, resilience signals - never names
           </span>
         </p>
         <div className="relative mt-6 h-28">
@@ -77,24 +77,13 @@ function CohortPreview() {
 const MIN_EMPLOYEES = 50;
 const MAX_EMPLOYEES = 50000;
 
+/* Single cited workforce figure - no derived ×0.9/×0.6 stacks (claim #12). */
 const EXPERIENCE_ROWS = [
   {
-    label: "Employees with a common mental health condition*",
+    label: "Employees reporting a common mental health condition (ASSOCHAM 2015, India)*",
     rate: 0.425,
     bar: "#B0703E",
     on: "#FBF7F1",
-  },
-  {
-    label: "Employees suffering in silence*",
-    rate: 0.3825,
-    bar: "#C2A053",
-    on: "#1C1A16",
-  },
-  {
-    label: "Employees not showing any signs of distress*",
-    rate: 0.255,
-    bar: "#5C7A62",
-    on: "#F6ECDD",
   },
 ] as const;
 
@@ -179,7 +168,7 @@ function EmployeeExperience() {
         </ul>
       </div>
       <p className="mt-8 text-[11px] text-[#847362]">
-        *Sources: ASSOCHAM 2015, Lancet Psychiatry 2019, Apollo 2012
+        *ASSOCHAM / Townhall 2015 industry report on workplace mental health in India (as cited publicly; treat as directional, not a GenMyo pilot result). General-population burden is also discussed in Lancet Psychiatry reviews (e.g. 2019) - not a workplace-specific rate.
       </p>
     </div>
   );
@@ -577,13 +566,13 @@ const ForBusiness = () => {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://genmyo.ai/for-business#webpage",
-        url: "https://genmyo.ai/for-business",
+        "@id": "https://www.genmyo.ai/for-business#webpage",
+        url: "https://www.genmyo.ai/for-business",
         name: "Employee Wellbeing on WhatsApp | GenMyo for Business",
         description:
           "Anonymous, aggregate wellbeing for your team, delivered on WhatsApp. No app to install. Not therapy, not surveillance.",
-        isPartOf: { "@id": "https://genmyo.ai/#website" },
-        about: { "@id": "https://genmyo.ai/#organization" },
+        isPartOf: { "@id": "https://www.genmyo.ai/#website" },
+        about: { "@id": "https://www.genmyo.ai/#organization" },
         dateModified: "2026-10-08",
       },
       {
@@ -593,30 +582,30 @@ const ForBusiness = () => {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://genmyo.ai/",
+            item: "https://www.genmyo.ai/",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "For business",
-            item: "https://genmyo.ai/for-business",
+            item: "https://www.genmyo.ai/for-business",
           },
         ],
       },
       {
         "@type": "Service",
-        "@id": "https://genmyo.ai/for-business#service",
+        "@id": "https://www.genmyo.ai/for-business#service",
         name: "GenMyo for Business",
-        provider: { "@id": "https://genmyo.ai/#organization" },
+        provider: { "@id": "https://www.genmyo.ai/#organization" },
         serviceType: "Employee wellbeing. WhatsApp guided reflection",
         description:
           "GenMyo for Business is an AI-guided reflection program delivered on WhatsApp. Employees reflect privately in about two minutes a day; employers see only anonymous, aggregate wellbeing trends.",
         areaServed: "Worldwide",
-        url: "https://genmyo.ai/for-business",
+        url: "https://www.genmyo.ai/for-business",
       },
       {
         "@type": "FAQPage",
-        "@id": "https://genmyo.ai/for-business#faq",
+        "@id": "https://www.genmyo.ai/for-business#faq",
         mainEntity: FAQS.map((f) => ({
           "@type": "Question",
           name: f.q,
@@ -729,11 +718,8 @@ const ForBusiness = () => {
             feeds and streaks.
           </p>
           <p className="mt-4 text-sm text-muted-foreground">
-            Engagement drop-off on traditional wellbeing apps is widely reported
-            across industry studies.{" "}
-            <span className="italic text-[#847362]">
-              [needs source. Replace with a cited stat before publishing claims]
-            </span>
+            Engagement drop-off on traditional wellbeing apps is a common industry
+            pattern - another app to download is a high bar for deskless and busy teams.
           </p>
           <div className="mt-12">
             <EmployeeExperience />

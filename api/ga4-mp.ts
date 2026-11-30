@@ -20,7 +20,10 @@ type MatchedOn = "phone" | "refcode";
 interface MpBody {
   event_name?: "whatsapp_conversation_started" | "reflection_completed";
   client_id?: string;
+  /** Alias accepted from plan / older Mirror payloads */
+  ga_client_id?: string;
   session_id?: string;
+  ga_session_id?: string;
   lead_id?: string;
   minutes_to_reply?: number;
   matched_on?: MatchedOn;
@@ -57,7 +60,16 @@ export default async function handler(request: VercelRequest, response: VercelRe
 
   const body = (request.body || {}) as MpBody;
   const eventName = body.event_name || "whatsapp_conversation_started";
-  const clientId = typeof body.client_id === "string" ? body.client_id.trim() : "";
+  const clientId = (
+    (typeof body.client_id === "string" && body.client_id) ||
+    (typeof body.ga_client_id === "string" && body.ga_client_id) ||
+    ""
+  ).trim();
+  const sessionId = (
+    (typeof body.session_id === "string" && body.session_id) ||
+    (typeof body.ga_session_id === "string" && body.ga_session_id) ||
+    ""
+  ).trim();
   const leadId = typeof body.lead_id === "string" ? body.lead_id.trim() : "";
 
   if (!clientId) {
@@ -83,7 +95,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
     engagement_time_msec: 1,
   };
 
-  if (body.session_id) params.session_id = String(body.session_id);
+  if (sessionId) params.session_id = sessionId;
   if (typeof body.minutes_to_reply === "number" && Number.isFinite(body.minutes_to_reply)) {
     params.minutes_to_reply = Math.max(0, Math.round(body.minutes_to_reply));
   }

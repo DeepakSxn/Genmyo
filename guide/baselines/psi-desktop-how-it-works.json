@@ -1,0 +1,13 @@
+{
+  "url": "https://www.genmyo.ai/how-it-works",
+  "strategy": "desktop",
+  "performance_score": 98,
+  "metrics": {
+    "LCP_ms": 451,
+    "CLS": 0.002440940763144802,
+    "INP_ms": null,
+    "TBT_ms": 120,
+    "FCP_ms": 451,
+    "speed_index_ms": 732
+  }
+}

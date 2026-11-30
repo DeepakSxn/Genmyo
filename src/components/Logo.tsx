@@ -15,6 +15,8 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
         <img
           src={logoImage}
           alt="GENMYŌ"
+          width={Math.round(size * 4.4)}
+          height={size}
           style={{ height: size, width: "auto" }}
           className={invert ? "invert" : "dark:invert"}
         />

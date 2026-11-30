@@ -1,4 +1,4 @@
-# GenMyo Blog Page — Deployment Note
+# GenMyo Blog Page - Deployment Note
 **For:** Gaurav  
 **File:** GenMyo_Blog_Page.html  
 **Date:** July 2026

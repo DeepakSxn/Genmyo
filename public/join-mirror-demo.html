@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GenMyō — Mirror peek (Join)</title>
+<title>GenMyō - Mirror peek (Join)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -396,7 +396,7 @@
   const CHOICES = [
     {
       label: "A bit stuck",
-      reply: "Stuck is honest. We can sit with that — no rush to fix it.",
+      reply: "Stuck is honest. We can sit with that - no rush to fix it.",
     },
     {
       label: "Just curious",
@@ -442,13 +442,13 @@
     replayBtn.classList.remove("show");
 
     const greet = name
-      ? "Hey " + name + " — I'm The Mirror. I live in WhatsApp."
-      : "Hey — I'm The Mirror. I live in WhatsApp.";
+      ? "Hey " + name + " - I'm The Mirror. I live in WhatsApp."
+      : "Hey - I'm The Mirror. I live in WhatsApp.";
 
     await wait(400);
     await mirrorSay(greet, 700);
     await wait(350);
-    await mirrorSay("Tap how you're arriving. Just a peek — the real chat starts after you join.", 900);
+    await mirrorSay("Tap how you're arriving. Just a peek - the real chat starts after you join.", 900);
 
     const hint = document.createElement("div");
     hint.className = "hint";
@@ -464,7 +464,7 @@
         await mirrorSay(choice.reply, 850);
         await wait(400);
         await mirrorSay(
-          "Finish joining — then say hi here. I'll be waiting.",
+          "Finish joining - then say hi here. I'll be waiting.",
           950
         );
         replayBtn.classList.add("show");

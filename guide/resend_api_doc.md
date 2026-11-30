@@ -13107,8 +13107,8 @@ Build conversational email experiences using the Vercel Chat SDK and Resend.
   2. **Always** store API keys in env vars, never hardcode
   3. **Always** call `thread.subscribe()` in `onNewMention` if you want to receive follow-ups
   4. **Always** include `fallbackText` when sending card emails
-  5. **Never** attempt `editMessage`, `deleteMessage`, `addReaction`, `removeReaction`, or `startTyping` — email does not support these
-  6. The webhook handler expects a Web `Request` object — convert Node.js `IncomingMessage` if needed
+  5. **Never** attempt `editMessage`, `deleteMessage`, `addReaction`, `removeReaction`, or `startTyping` - email does not support these
+  6. The webhook handler expects a Web `Request` object - convert Node.js `IncomingMessage` if needed
   7. The adapter name in Chat config must be `"resend"` for thread routing to work
 
   For the full Resend docs: [https://resend.com/docs/llms-full.txt](https://resend.com/docs/llms-full.txt)
@@ -13169,7 +13169,7 @@ const chat = new Chat({
 ```
 
 <Info>
-  Set `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET` as environment variables. You can also pass `apiKey` and `webhookSecret` directly in the config — explicit values take precedence over env vars.
+  Set `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET` as environment variables. You can also pass `apiKey` and `webhookSecret` directly in the config - explicit values take precedence over env vars.
 </Info>
 
 ### Configuration options
@@ -13293,7 +13293,7 @@ chat.onNewMention(async (thread, message) => {
 
   if (attachments.length === 0) {
     await thread.subscribe();
-    await thread.post('Got your email — no attachments found.');
+    await thread.post('Got your email - no attachments found.');
     return;
   }
 
@@ -18978,9 +18978,9 @@ When a contact unsubscribes, any remaining **Send Email** steps in the Automatio
 
     Each run shows:
 
-    * **Status** — Whether the run is `running`, `completed`, `failed`, `cancelled`, or `skipped`.
-    * **Started** — When the run began.
-    * **Duration** — When the run finished (if applicable).
+    * **Status** - Whether the run is `running`, `completed`, `failed`, `cancelled`, or `skipped`.
+    * **Started** - When the run began.
+    * **Duration** - When the run finished (if applicable).
   </Tab>
 
   <Tab title="Using the API">
@@ -33196,8 +33196,8 @@ This guide walks through embedding the editor in a React app, styling it to matc
   <Step title="Style the editor">
     The editor exposes two layers of styling:
 
-    1. **Editor chrome** (bubble menus, slash command palette, Inspector controls) — driven by CSS custom properties (`--re-*`) and `data-re-*` attribute selectors.
-    2. **Editor content** (what the user is typing) — uses TipTap's `.tiptap` root class. Note that styling here only affects the in-editor preview; the exported HTML is styled by the [theming system](https://react.email/docs/editor/features/theming).
+    1. **Editor chrome** (bubble menus, slash command palette, Inspector controls) - driven by CSS custom properties (`--re-*`) and `data-re-*` attribute selectors.
+    2. **Editor content** (what the user is typing) - uses TipTap's `.tiptap` root class. Note that styling here only affects the in-editor preview; the exported HTML is styled by the [theming system](https://react.email/docs/editor/features/theming).
 
     Override the CSS variables on a wrapper class to apply your brand:
 
@@ -33232,11 +33232,11 @@ This guide walks through embedding the editor in a React app, styling it to matc
     </div>
     ```
 
-    The default theme also responds to `prefers-color-scheme: dark` and to a `.dark` class on any ancestor — so it works with libraries like `next-themes` out of the box. See the [Styling reference](https://react.email/docs/editor/features/styling) for the complete list of variables, `data-re-*` selectors, and content classes.
+    The default theme also responds to `prefers-color-scheme: dark` and to a `.dark` class on any ancestor - so it works with libraries like `next-themes` out of the box. See the [Styling reference](https://react.email/docs/editor/features/styling) for the complete list of variables, `data-re-*` selectors, and content classes.
   </Step>
 
   <Step title="Add the Inspector Sidebar">
-    The Inspector is a contextual sidebar that swaps panels based on the user's current selection — document defaults when nothing is focused, node properties when a block is selected, text formatting when text is selected.
+    The Inspector is a contextual sidebar that swaps panels based on the user's current selection - document defaults when nothing is focused, node properties when a block is selected, text formatting when text is selected.
 
     Pass `Inspector.Root` as a child of `EmailEditor` so it shares the editor's context:
 
@@ -33328,7 +33328,7 @@ This guide walks through embedding the editor in a React app, styling it to matc
 
 <CardGroup>
   <Card title="React Email editor reference" icon="book" href="https://react.email/docs/editor/overview">
-    The complete API surface — extensions, UI components, theming, and image
+    The complete API surface - extensions, UI components, theming, and image
     upload.
   </Card>
 
@@ -35148,7 +35148,7 @@ Now this MX record priority has a lower value (higher priority) so it will be pr
 
 <Note>
   * This *will* route **all** emails destined to `<anything>@example.com` to Resend, insted of your previous provider(e.g. G Suite)
-  * If two MX records have the same priority value, this does **not** mean it will send to both servers — instead only one server will be chosen, randomly, per email delivery attempt.
+  * If two MX records have the same priority value, this does **not** mean it will send to both servers - instead only one server will be chosen, randomly, per email delivery attempt.
 </Note>
 
 ## Solving common conflicts
@@ -36398,7 +36398,7 @@ Learn how to install and use the official Resend node for n8n to send emails, ma
   <Step title="Send your first email">
     1. Click the **+** (Add node) connector on the canvas.
     2. Search for **Resend** in the nodes panel.
-    3. n8n displays a list of available actions — select **Send an Email**.
+    3. n8n displays a list of available actions - select **Send an Email**.
     4. The Resend node is added to your workflow with the **Send** operation pre-selected.
     5. Fill in the **From**, **To**, **Subject**, and **Email Body** fields.
     6. Execute the node.
@@ -36442,8 +36442,8 @@ The **Resend Trigger** node lets you start workflows automatically when email ev
    * In n8n, go to **Credentials** > **Add credential**, search for **Resend Webhook Signing Secret**, and paste the secret.
 
 <Info>
-  Give each webhook credential a unique name (e.g., "Resend Webhook — Bounces"
-  or "Resend Webhook — Delivery Events"). This makes it much easier to identify
+  Give each webhook credential a unique name (e.g., "Resend Webhook - Bounces"
+  or "Resend Webhook - Delivery Events"). This makes it much easier to identify
   the right credential when you have multiple triggers connected to different
   webhooks.
 </Info>
@@ -37035,7 +37035,7 @@ To ensure your emails are delivered through Apple’s Private Email Relay, you m
 <Info>
   **Apple Offers Multiple Hide My Email Services**
 
-  Starting with iOS 15, Apple provides two separate Hide My Email services—one through Sign in with Apple and another via iCloud+.
+  Starting with iOS 15, Apple provides two separate Hide My Email services-one through Sign in with Apple and another via iCloud+.
 
   This guide is specifically for apps and websites utilizing Sign in with Apple, which generates a unique email address for account creation and login purposes.
 </Info>
@@ -37868,7 +37868,7 @@ This guide walks through setting up a React Email project, writing a template, a
 
 <CardGroup>
   <Card title="React Email components" icon="cube" href="https://react.email/docs/components/html">
-    Browse every available component — Button, Container, Tailwind, and more.
+    Browse every available component - Button, Container, Tailwind, and more.
   </Card>
 
   <Card title="Resend CLI reference" icon="terminal" href="/cli">
@@ -40161,9 +40161,9 @@ Learn how to send your first email using Astro, Resend, and Node.js.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -40171,9 +40171,9 @@ Learn how to send your first email using Astro, Resend, and Node.js.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -40864,9 +40864,9 @@ Learn how to send your first email using Bun and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -40874,9 +40874,9 @@ Learn how to send your first email using Bun and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -41245,9 +41245,9 @@ Learn how to send your first email using Cloudflare Workers.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -41255,9 +41255,9 @@ Learn how to send your first email using Cloudflare Workers.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -42143,19 +42143,19 @@ Learn how to send your first email using Encore and the Resend Go SDK.
   ### **3.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key as an Encore secret** using `encore secret set`. Access it via `var secrets struct { ResendAPIKey string }`. Never use `os.Getenv()` or `.env` files.
-  2. **Import from `github.com/resend/resend-go/v3`** — the current version is v3.
+  2. **Import from `github.com/resend/resend-go/v3`** - the current version is v3.
   3. **Use `resend.NewClient(secrets.ResendAPIKey)`** to create the client.
-  4. **Use `//encore:api` annotations** to define HTTP endpoints — not `net/http`, Gin, Chi, or any other router.
+  4. **Use `//encore:api` annotations** to define HTTP endpoints - not `net/http`, Gin, Chi, or any other router.
   5. **Check the `error` return value** from `client.Emails.Send()`.
   6. **Use a verified domain** in the `From` address for production. `onboarding@resend.dev` is for testing only.
-  7. **Use exported field names** (`From`, `To`, `Html`, `ReplyTo`) — Go structs use PascalCase.
+  7. **Use exported field names** (`From`, `To`, `Html`, `ReplyTo`) - Go structs use PascalCase.
 
   ### **3.2 - NEVER DO THE FOLLOWING**
 
-  1. **Do not** use `os.Getenv("RESEND_API_KEY")` or `.env` files — Encore has its own secrets management.
+  1. **Do not** use `os.Getenv("RESEND_API_KEY")` or `.env` files - Encore has its own secrets management.
   2. **Do not** hardcode API keys in source code.
-  3. **Do not** import from `github.com/resend/resend-go` (v1) or `github.com/resend/resend-go/v2` — use v3.
-  4. **Do not** use `net/http`, Gin, Chi, Echo, or any other HTTP framework — Encore Go provides its own API routing via `//encore:api` annotations.
+  3. **Do not** import from `github.com/resend/resend-go` (v1) or `github.com/resend/resend-go/v2` - use v3.
+  4. **Do not** use `net/http`, Gin, Chi, Echo, or any other HTTP framework - Encore Go provides its own API routing via `//encore:api` annotations.
   5. **Do not** use `onboarding@resend.dev` as the `From` address in production code. It is a test-only address.
   6. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses:
      * `delivered@resend.dev`
@@ -42612,24 +42612,24 @@ Learn how to send your first email using Encore and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key as an Encore secret** using `encore secret set`. Access it via `secret("ResendAPIKey")` from `encore.dev/config`. Never use `process.env` or `.env` files.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Import `secret` from `encore.dev/config`** — not from any other module.
-  4. **Call the secret as a function** — `resendApiKey()` with parentheses, not `resendApiKey`.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Import `secret` from `encore.dev/config`** - not from any other module.
+  4. **Call the secret as a function** - `resendApiKey()` with parentheses, not `resendApiKey`.
   5. **Define an `encore.service.ts`** file in each service directory.
-  6. **Use `api()` from `encore.dev/api`** to define HTTP endpoints — not Express, Hono, or any other router.
-  7. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await`.
-  8. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  6. **Use `api()` from `encore.dev/api`** to define HTTP endpoints - not Express, Hono, or any other router.
+  7. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await`.
+  8. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   9. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   10. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
 
   ### **4.2 - NEVER DO THE FOLLOWING**
 
-  1. **Do not** use `process.env.RESEND_API_KEY` or `.env` files — Encore has its own secrets management.
+  1. **Do not** use `process.env.RESEND_API_KEY` or `.env` files - Encore has its own secrets management.
   2. **Do not** hardcode API keys in source code.
-  3. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  4. **Do not** use Express, Hono, Koa, or any other HTTP framework — Encore.ts provides its own API routing via `api()`.
-  5. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase.
-  6. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  3. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  4. **Do not** use Express, Hono, Koa, or any other HTTP framework - Encore.ts provides its own API routing via `api()`.
+  5. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase.
+  6. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   7. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   8. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   9. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses:
@@ -43087,9 +43087,9 @@ Learn how to send your first email using Express and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -43097,9 +43097,9 @@ Learn how to send your first email using Express and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -43759,9 +43759,9 @@ Learn how to send your first email using Hono and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -43769,9 +43769,9 @@ Learn how to send your first email using Hono and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -44728,9 +44728,9 @@ Learn how to send your first email using Next.js and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -44738,9 +44738,9 @@ Learn how to send your first email using Next.js and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -45165,9 +45165,9 @@ Learn how to send your first email using the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -45175,9 +45175,9 @@ Learn how to send your first email using the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -45625,9 +45625,9 @@ Learn how to send your first email using Nuxt and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -45635,9 +45635,9 @@ Learn how to send your first email using Nuxt and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -46615,9 +46615,9 @@ Learn how to send your first email using Redwood.js and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -46625,9 +46625,9 @@ Learn how to send your first email using Redwood.js and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -46985,9 +46985,9 @@ Learn how to send your first email using Remix and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -46995,9 +46995,9 @@ Learn how to send your first email using Remix and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -47930,9 +47930,9 @@ Learn how to send your first email using SvelteKit and the Resend Node.js SDK.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -47940,9 +47940,9 @@ Learn how to send your first email using SvelteKit and the Resend Node.js SDK.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:
@@ -48465,9 +48465,9 @@ Learn how to send your first email using Vercel Functions.
   ### **4.1 - ALWAYS DO THE FOLLOWING**
 
   1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
-  2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
-  3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
-  4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
+  2. **Import from `resend`** - the package name is `resend`, the class is `Resend`.
+  3. **Use `await`** - `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
+  4. **Handle both `data` and `error`** - the SDK returns `{ data, error }`. Always check for errors.
   5. **Use a verified domain** in the `from` address for production. `onboarding@resend.dev` is for testing only.
   6. **Check the project for an existing package manager** and use that to install the SDK.
   7. **Use camelCase** for SDK parameters (`replyTo`, `scheduledAt`), not snake\_case.
@@ -48475,9 +48475,9 @@ Learn how to send your first email using Vercel Functions.
   ### **4.2 - NEVER DO THE FOLLOWING**
 
   1. **Do not** hardcode API keys in source code. Always use environment variables.
-  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
-  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
-  4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
+  2. **Do not** use `try/catch` for error handling with `resend.emails.send()` - the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
+  3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) - the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
+  4. **Do not** send `html`, `text`, or `react` alongside `template` - these are mutually exclusive.
   5. **Do not** import from `@resend/node` or any other package name. The correct package is `resend`.
   6. **Do not** use `onboarding@resend.dev` as the `from` address in production code. It is a test-only address.
   7. **Do not** set up testing flows with fake email addresses. Resend provides the following test addresses to help you simulate different email events without damaging your domain reputation:

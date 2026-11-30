@@ -1,4 +1,4 @@
-# GenMyo Website — End-to-End Brief
+# GenMyo Website - End-to-End Brief
 
 > Context document for AI assistants. Describes what the site is, who it's for, how it's built, and what each page does.
 
@@ -6,7 +6,7 @@
 
 ## What Is GenMyo?
 
-**GenMyo** is an AI-led platform for inner wellness and human development. It offers a calmer alternative to noisy wellness culture — helping people pause, reflect, and grow at their own pace without pressure, hype, or judgement.
+**GenMyo** is an AI-led platform for inner wellness and human development. It offers a calmer alternative to noisy wellness culture - helping people pause, reflect, and grow at their own pace without pressure, hype, or judgement.
 
 The **live product** today is **The Mirror Project**: a guided WhatsApp experience where users receive short reflection prompts and gentle AI responses. Sessions take ~2 minutes. No app download required.
 
@@ -30,7 +30,7 @@ GenMyo is building toward a fuller platform in three phases:
 | Build | Vite 5 (dev on port 8080) |
 | Routing | react-router-dom v6 (client-side SPA) |
 | Styling | Tailwind CSS + custom design tokens (`src/index.css`) |
-| UI components | shadcn/ui (Radix primitives) — only Join page uses form components |
+| UI components | shadcn/ui (Radix primitives) - only Join page uses form components |
 | Validation | Zod (Join page only) |
 | Deployment | Vercel (SPA rewrites + API proxy) |
 
@@ -60,7 +60,7 @@ index.html
 
 **Layout** (`src/components/Layout.tsx`): Wraps every page except 404 with fixed nav + footer. Main content has `pt-20` to clear the fixed header.
 
-**Navigation links:** Home, Our Philosophy, The Plan, Team — plus a "Join Now" CTA button.
+**Navigation links:** Home, Our Philosophy, The Plan, Team - plus a "Join Now" CTA button.
 
 **Footer:** Brand blurb, nav links, `admin@genmyo.ai`, LinkedIn, Facebook, copyright, link to Terms.
 
@@ -68,26 +68,26 @@ index.html
 
 ## Routes & Pages
 
-### `/` — Homepage (`src/pages/Index.tsx`)
+### `/` - Homepage (`src/pages/Index.tsx`)
 
 Marketing landing page. Six sections:
 
-1. **Hero** — "Your AI-powered guide for clarity, resilience and better daily decisions." CTAs: Start your first session (`/join`), Learn about the Mirror Project (`/plan`).
-2. **About GenMyo** — Brand positioning; Mirror Project as the first step inward.
-3. **3-Phase Product Cards** — Live (Mirror), Coming Soon (Personalised Growth), On The Horizon (Full Platform).
-4. **Early Voices (Testimonials)** — Three hardcoded quotes from Sarah A. (Singapore), Marcus K. (London), Nadia R. (Dubai).
-5. **Why We Built This** — Stats grid: 2 min sessions, 89% return rate, 0 apps to download.
-6. **Final CTA** — "Ready to pause and reflect?" → Join on WhatsApp.
+1. **Hero** - "Your AI-powered guide for clarity, resilience and better daily decisions." CTAs: Start your first session (`/join`), Learn about the Mirror Project (`/plan`).
+2. **About GenMyo** - Brand positioning; Mirror Project as the first step inward.
+3. **3-Phase Product Cards** - Live (Mirror), Coming Soon (Personalised Growth), On The Horizon (Full Platform).
+4. **Early Voices (Testimonials)** - Three hardcoded quotes from Sarah A. (Singapore), Marcus K. (London), Nadia R. (Dubai).
+5. **Why We Built This** - Stats grid: 2 min sessions, 89% return rate, 0 apps to download.
+6. **Final CTA** - "Ready to pause and reflect?" → Join on WhatsApp.
 
 ---
 
-### `/philosophy` — Our Philosophy (`src/pages/Philosophy.tsx`)
+### `/philosophy` - Our Philosophy (`src/pages/Philosophy.tsx`)
 
 Brand story and values page.
 
-- **Origin story** — Born from personal experience; addresses a crisis existing tools fail to solve.
-- **User personas** — Aisha (22, Gen Z, career uncertainty) and David (43, Millennial, burnout & transition), with photos.
-- **Pain points** — Three problems GenMyo addresses.
+- **Origin story** - Born from personal experience; addresses a crisis existing tools fail to solve.
+- **User personas** - Aisha (22, Gen Z, career uncertainty) and David (43, Millennial, burnout & transition), with photos.
+- **Pain points** - Three problems GenMyo addresses.
 - **Four principles:**
   - Capacities, Not Content
   - AI Supports, Never Replaces
@@ -97,7 +97,7 @@ Brand story and values page.
 
 ---
 
-### `/plan` — The Plan (`src/pages/Plan.tsx`)
+### `/plan` - The Plan (`src/pages/Plan.tsx`)
 
 Detailed product roadmap with visual timeline.
 
@@ -108,26 +108,26 @@ Detailed product roadmap with visual timeline.
 
 ---
 
-### `/team` — Team (`src/pages/Team.tsx`)
+### `/team` - Team (`src/pages/Team.tsx`)
 
 Founding team and advisory network.
 
-- **Rajit Punshi** — Founder. 25+ years global leadership; governance, risk, systems design. Built GenMyo as AI-first, human-enabled architecture for inner capability.
-- **Sid Punshi** — Product & Growth. Background in product, growth, and community building.
-- **Advisory Network** — Brief section on expert advisors.
+- **Rajit Punshi** - Founder. 25+ years global leadership; governance, risk, systems design. Built GenMyo as AI-first, human-enabled architecture for inner capability.
+- **Sid Punshi** - Product & Growth. Background in product, growth, and community building.
+- **Advisory Network** - Brief section on expert advisors.
 - Photos: `Rajit.png`, `sid.png`.
 
 ---
 
-### `/join` — Registration (`src/pages/Join.tsx`)
+### `/join` - Registration (`src/pages/Join.tsx`)
 
 **The only page with live backend integration.** Registration form that onboards users to The Mirror Project via WhatsApp.
 
 **Form fields:**
 - First name, surname (required)
 - Email (required)
-- Date of birth — format `dd/mm/yy` (required)
-- WhatsApp number — country code dropdown + local number (required)
+- Date of birth - format `dd/mm/yy` (required)
+- WhatsApp number - country code dropdown + local number (required)
 - Country, city (required)
 - "What made you interested in GenMyo?" (optional, max 500 chars)
 
@@ -154,20 +154,20 @@ User submits form
 - Prod: `vercel.json` rewrites `/api/register` to AWS
 
 **Google Form field mapping (entry IDs):**
-- `entry.1907368519` — first name
-- `entry.1208177102` — surname
-- `entry.44984313` — email
-- `entry.1640555608` — DOB
-- `entry.1030588086` — WhatsApp (full number with country code)
-- `entry.1418652324` — country
-- `entry.142785906` — city
-- `entry.79544609` — context (optional)
+- `entry.1907368519` - first name
+- `entry.1208177102` - surname
+- `entry.44984313` - email
+- `entry.1640555608` - DOB
+- `entry.1030588086` - WhatsApp (full number with country code)
+- `entry.1418652324` - country
+- `entry.142785906` - city
+- `entry.79544609` - context (optional)
 
 ---
 
-### `/terms` — Terms & Conditions (`src/pages/Terms.tsx`)
+### `/terms` - Terms & Conditions (`src/pages/Terms.tsx`)
 
-Full legal document — **Terms & Conditions v3.2 (February 2026)**.
+Full legal document - **Terms & Conditions v3.2 (February 2026)**.
 
 18 sections covering: acceptance, service description, eligibility, user conduct, IP, disclaimers, liability, termination, governing law, etc.
 
@@ -179,7 +179,7 @@ Contact emails referenced: `admin@genmyo.ai`, `privacy@genmyo.ai`, `legal@genmyo
 
 ---
 
-### `*` — 404 Not Found (`src/pages/NotFound.tsx`)
+### `*` - 404 Not Found (`src/pages/NotFound.tsx`)
 
 Minimal 404 page. No Layout (no nav/footer). Logs path to console. Link back to home.
 
@@ -187,7 +187,7 @@ Minimal 404 page. No Layout (no nav/footer). Logs path to console. Link back to 
 
 ## Design System
 
-**Fonts:** Cormorant Garamond (serif headings), Inter (sans body) — loaded from Google Fonts.
+**Fonts:** Cormorant Garamond (serif headings), Inter (sans body) - loaded from Google Fonts.
 
 **Palette (warm earthy):**
 - Primary: warm brown (`hsl(25 35% 35%)`)
@@ -196,13 +196,13 @@ Minimal 404 page. No Layout (no nav/footer). Logs path to console. Link back to 
 - Custom tokens: `--cream`, `--sand`, `--terracotta`, etc.
 
 **Reusable CSS classes** (in `src/index.css`):
-- `.heading-display`, `.heading-section` — serif headings
-- `.section-padding` — consistent vertical spacing
-- `.container-wide`, `.container-narrow` — max-width containers
-- `.bg-gradient-hero` — hero section gradient
-- `.text-gradient` — accent gradient text
-- `.animate-fade-up`, `.animate-fade-in` — entrance animations
-- `.card-elevated` — elevated card shadow
+- `.heading-display`, `.heading-section` - serif headings
+- `.section-padding` - consistent vertical spacing
+- `.container-wide`, `.container-narrow` - max-width containers
+- `.bg-gradient-hero` - hero section gradient
+- `.text-gradient` - accent gradient text
+- `.animate-fade-up`, `.animate-fade-in` - entrance animations
+- `.card-elevated` - elevated card shadow
 
 **CTA pattern:** Pill-shaped buttons (`rounded-full`), primary brown or terracotta accent.
 
@@ -216,9 +216,9 @@ Dark mode CSS variables exist but no theme toggle is wired up.
 |------|---------|
 | `src/assets/genmyo-logo.png` | Header logo (`Logo.tsx`) |
 | `src/assets/gemmo-white.png` | Footer logo (`FooterLogo.tsx`) |
-| `src/assets/phase-crawl.jpg` | Plan page — Phase 1 |
-| `src/assets/phase-walk.jpg` | Plan page — Phase 2 |
-| `src/assets/phase-run.jpg` | Plan page — Phase 3 |
+| `src/assets/phase-crawl.jpg` | Plan page - Phase 1 |
+| `src/assets/phase-walk.jpg` | Plan page - Phase 2 |
+| `src/assets/phase-run.jpg` | Plan page - Phase 3 |
 | `src/assets/persona-aisha.jpg` | Philosophy page |
 | `src/assets/persona-david.jpg` | Philosophy page |
 | `src/assets/Rajit.png` | Team page |

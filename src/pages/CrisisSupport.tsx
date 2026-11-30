@@ -37,7 +37,7 @@ const HELPLINES = [
         >
           9151 1767 on WhatsApp
         </a>{" "}
-        — Samaritans of Singapore, 24 hours
+        - Samaritans of Singapore, 24 hours
       </>
     ),
   },
@@ -49,7 +49,7 @@ const HELPLINES = [
         <a href="tel:988" className="text-[#B0703E] underline underline-offset-4">
           988
         </a>{" "}
-        — 988 Suicide &amp; Crisis Lifeline
+        - 988 Suicide &amp; Crisis Lifeline
       </>
     ),
   },
@@ -61,7 +61,7 @@ const HELPLINES = [
         <a href="tel:116123" className="text-[#B0703E] underline underline-offset-4">
           116 123
         </a>{" "}
-        — Samaritans
+        - Samaritans
       </>
     ),
   },
@@ -87,9 +87,10 @@ const CrisisSupport = () => {
   return (
     <Layout>
       <SEO
-        title="If you need support — Crisis helplines"
-        description="GenMyō is not a crisis service. Free, confidential helplines are available now — find support in your country, Singapore, US, UK, and India."
+        title="If you need support - Crisis helplines"
+        description="GenMyo is not a crisis service. Free, confidential helplines are available now - find support in your country, Singapore, US, UK, and India."
         canonical="/crisis"
+        noindex
       />
 
       <section className="relative section-padding bg-background min-h-[70vh]">
@@ -114,7 +115,7 @@ const CrisisSupport = () => {
               You are not alone
             </h1>
             <p className="mt-4 text-sm md:text-base text-[#4A463E] leading-relaxed max-w-md mx-auto">
-              GenMyō is a space for reflection — not a crisis service. If you need someone to talk
+              GenMyō is a space for reflection - not a crisis service. If you need someone to talk
               to right now, free and confidential support is available.
             </p>
           </div>

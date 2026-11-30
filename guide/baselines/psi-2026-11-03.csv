@@ -1,0 +1,11 @@
+url,strategy,performance_score,LCP_ms,CLS,INP_ms,TBT_ms,FCP_ms,speed_index_ms,error
+https://www.genmyo.ai/,mobile,66,5449,0,,0,5449,5579,
+https://www.genmyo.ai/,desktop,1,451,0.008910773140077414,,81,451,787,
+https://www.genmyo.ai/join,mobile,72,3815,0,,244,3815,5903,
+https://www.genmyo.ai/join,desktop,1,481,0.0008226901855587519,,46,481,753,
+https://www.genmyo.ai/for-business,mobile,77,5599,0.007166654982183229,,96,1681,3134,
+https://www.genmyo.ai/for-business,desktop,1,451,0.002527525657475132,,40,451,678,
+https://www.genmyo.ai/emotional-check-in,mobile,75,3970,0,,69,3970,5428,
+https://www.genmyo.ai/emotional-check-in,desktop,95,451,0.003737647298992444,,174,451,780,
+https://www.genmyo.ai/how-it-works,mobile,75,3972,0,,65,3972,5291,
+https://www.genmyo.ai/how-it-works,desktop,98,451,0.002440940763144802,,120,451,732,

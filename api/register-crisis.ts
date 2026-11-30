@@ -116,7 +116,7 @@ async function sendCrisisEmails(payload: {
 }) {
   const apiKey = process.env.resend_api;
   if (!apiKey) {
-    console.error("Missing resend_api — crisis emails skipped.");
+    console.error("Missing resend_api - crisis emails skipped.");
     return;
   }
 
@@ -127,13 +127,13 @@ async function sendCrisisEmails(payload: {
   emails.push({
     from: "GenMyō <noreply@genmyo.ai>",
     to: [ADMIN_EMAIL],
-    subject: `CRISIS HOLD — Mirror blocked: ${payload.fullName || payload.firstName || payload.email}`,
+    subject: `CRISIS HOLD - Mirror blocked: ${payload.fullName || payload.firstName || payload.email}`,
     html: `
       <!DOCTYPE html>
       <html>
       <body style="font-family: system-ui, sans-serif; color: #1C1A16; padding: 24px;">
         <div style="background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:20px;">
-          <strong>CRISIS HOLD — DO NOT ENGAGE MIRROR</strong>
+          <strong>CRISIS HOLD - DO NOT ENGAGE MIRROR</strong>
         </div>
         <p>Stored in Agent_Crisis_Holds. User was shown helplines only. A support email was sent to them if they provided an address.</p>
         <table style="width:100%;border-collapse:collapse;font-size:14px;">
@@ -142,7 +142,7 @@ async function sendCrisisEmails(payload: {
           <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">WhatsApp</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.whatsapp || "N/A")}</td></tr>
           <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">Country / City</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.country || "N/A")} / ${escapeHtml(payload.city || "N/A")}</td></tr>
           <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">Detected at</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.crisisDetectedAt)}</td></tr>
-          <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">What's on their mind</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.context || "—")}</td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid #e0ddd7;font-weight:600;background:#f9f7f3;">What's on their mind</td><td style="padding:8px 12px;border:1px solid #e0ddd7;">${escapeHtml(payload.context || "-")}</td></tr>
         </table>
       </body>
       </html>
@@ -153,7 +153,7 @@ async function sendCrisisEmails(payload: {
     emails.push({
       from: "GenMyō <noreply@genmyo.ai>",
       to: [payload.email],
-      subject: "You are not alone — support is available right now",
+      subject: "You are not alone - support is available right now",
       html: `
         <!DOCTYPE html>
         <html lang="en">

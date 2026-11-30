@@ -1,0 +1,13 @@
+{
+  "url": "https://www.genmyo.ai/join",
+  "strategy": "desktop",
+  "performance_score": 1,
+  "metrics": {
+    "LCP_ms": 481,
+    "CLS": 0.0008226901855587519,
+    "INP_ms": null,
+    "TBT_ms": 46,
+    "FCP_ms": 481,
+    "speed_index_ms": 753
+  }
+}

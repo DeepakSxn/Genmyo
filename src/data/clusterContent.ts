@@ -424,7 +424,7 @@ export const clusterArticles: Record<string, ArticleData> = {
       },
       {
         title: "How do you align work with your personal values?",
-        content: "Identify what matters most to you right now—autonomy, creativity, compensation, or peace. Use daily check-ins to monitor if your workplace respects these values."
+        content: "Identify what matters most to you right now-autonomy, creativity, compensation, or peace. Use daily check-ins to monitor if your workplace respects these values."
       }
     ]
   },
@@ -560,7 +560,7 @@ export const clusterArticles: Record<string, ArticleData> = {
     h2s: [
       {
         title: "Why do I feel disconnected from myself?",
-        content: "We disconnect when the rate of external input (stress, notifications, expectations) exceeds our internal processing speed. Disconnection is a buffer—it blunts feelings to prevent overload. But left unaddressed, this buffer turns into emotional numbness."
+        content: "We disconnect when the rate of external input (stress, notifications, expectations) exceeds our internal processing speed. Disconnection is a buffer-it blunts feelings to prevent overload. But left unaddressed, this buffer turns into emotional numbness."
       },
       {
         title: "How do you reconnect with yourself when you feel numb?",
@@ -589,7 +589,7 @@ export const clusterArticles: Record<string, ArticleData> = {
     h2s: [
       {
         title: "What is the difference between introspection and self-awareness?",
-        content: "Introspection is the act of looking inward, but without structure, it easily spins into rumination—asking 'why' repeatedly in circles. True self-awareness focuses on 'what' is happening right now, allowing you to observe patterns and make aligned changes."
+        content: "Introspection is the act of looking inward, but without structure, it easily spins into rumination-asking 'why' repeatedly in circles. True self-awareness focuses on 'what' is happening right now, allowing you to observe patterns and make aligned changes."
       },
       {
         title: "How do you practice self-awareness without app fatigue?",
@@ -620,7 +620,7 @@ export const clusterArticles: Record<string, ArticleData> = {
   "quiet-wellness": {
     slug: "quiet-wellness",
     title: "Quiet Wellness: Personal Growth Without the Hustle",
-    description: "Tired of morning routines, streaks, and self-optimization metrics? Discover quiet wellness — a slow, pressure-free approach to inner growth.",
+    description: "Tired of morning routines, streaks, and self-optimization metrics? Discover quiet wellness - a slow, pressure-free approach to inner growth.",
     category: "Brand Moat",
     lastUpdated: "2026-07-16",
     author: "Tushar",

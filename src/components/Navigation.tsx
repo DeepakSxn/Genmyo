@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
+import { guidePaths } from "@/data/guidePages";
+import { hubPaths } from "@/data/hubPages";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,14 +18,16 @@ const Navigation = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
-  // Home, partners, how-it-works, for-business, & linktree heroes are dark; light nav chrome until html.is-scrolled (see index.css)
+  // Home, partners, how-it-works, for-business, linktree & guide heroes are dark; light nav chrome until html.is-scrolled (see index.css)
   const darkHero =
     location.pathname === "/" ||
     location.pathname === "/partners" ||
     location.pathname === "/how-it-works" ||
     location.pathname === "/for-business" ||
     location.pathname === "/for-good" ||
-    location.pathname === "/linktree";
+    location.pathname === "/linktree" ||
+    guidePaths.includes(location.pathname) ||
+    hubPaths.includes(location.pathname);
 
   const linkClass = (active: boolean) =>
     darkHero

@@ -1,4 +1,4 @@
-# Mirror — Codebase Reference & Code Review
+# Mirror - Codebase Reference & Code Review
 
 > Single source of truth for how this repository works. Written for an AI coding agent or a new engineer who needs full context before touching anything.
 >
@@ -11,7 +11,7 @@
 1. [What Mirror is](#1-what-mirror-is)
 2. [Repository layout & git scope](#2-repository-layout--git-scope)
 3. [System architecture](#3-system-architecture)
-4. [Python backend — `agents/`](#4-python-backend--agents)
+4. [Python backend - `agents/`](#4-python-backend--agents)
    - 4.1 [File inventory](#41-file-inventory)
    - 4.2 [`lambda_handler` route table](#42-lambda_handler-route-table)
    - 4.3 [The message pipeline, stage by stage](#43-the-message-pipeline-stage-by-stage)
@@ -21,10 +21,10 @@
    - 4.7 [Onboarding](#47-onboarding)
    - 4.8 [B2B / Domain 9](#48-b2b--domain-9)
    - 4.9 [Analytics](#49-analytics)
-5. [Data model — DynamoDB](#5-data-model--dynamodb)
+5. [Data model - DynamoDB](#5-data-model--dynamodb)
 6. [Configuration & environment variables](#6-configuration--environment-variables)
 7. [Error handling, timeouts, and fail-open/fail-closed policy](#7-error-handling-timeouts-and-fail-openfail-closed-policy)
-8. [Web app — `genmyo-web/`](#8-web-app--genmyo-web)
+8. [Web app - `genmyo-web/`](#8-web-app--genmyo-web)
    - 8.1 [Stack & tooling](#81-stack--tooling)
    - 8.2 [Directory map](#82-directory-map)
    - 8.3 [API routes (BFF)](#83-api-routes-bff)
@@ -34,9 +34,9 @@
    - 8.7 [The automation subsystem](#87-the-automation-subsystem)
 9. [Tests](#9-tests)
 10. [Deployment & infrastructure](#10-deployment--infrastructure)
-11. [Code review — findings](#11-code-review--findings)
+11. [Code review - findings](#11-code-review--findings)
 12. [Conventions for agents working in this repo](#12-conventions-for-agents-working-in-this-repo)
-13. [Common tasks — where to look](#13-common-tasks--where-to-look)
+13. [Common tasks - where to look](#13-common-tasks--where-to-look)
 
 ---
 
@@ -46,8 +46,8 @@ Mirror is a WhatsApp-delivered AI companion for emotional/psychological reflecti
 
 Two deliverables live in this repo:
 
-- **`agents/`** — Python 3 AWS Lambda backend. One fat orchestrator Lambda (`MirrorManager`) plus five sibling Lambdas, fronted by API Gateway HTTP API, backed by DynamoDB and optionally OpenSearch.
-- **`genmyo-web/`** — Next.js 15 App Router application serving a marketing page, three consumer portals (member / employee / employer), and an admin console. It is a **BFF**: the browser never talks to AWS directly; Next route handlers proxy to API Gateway.
+- **`agents/`** - Python 3 AWS Lambda backend. One fat orchestrator Lambda (`MirrorManager`) plus five sibling Lambdas, fronted by API Gateway HTTP API, backed by DynamoDB and optionally OpenSearch.
+- **`genmyo-web/`** - Next.js 15 App Router application serving a marketing page, three consumer portals (member / employee / employer), and an admin console. It is a **BFF**: the browser never talks to AWS directly; Next route handlers proxy to API Gateway.
 
 Two distinguishing characteristics shape almost every design decision:
 
@@ -66,7 +66,7 @@ d:\GenMyo Main\Mirror\
 ├── admin_app.py         Legacy FastAPI single-row config editor (TRACKED, superseded)
 ├── run_local_test.py    moto-based local smoke harness (TRACKED)
 ├── requirements.txt     Unpinned: boto3, moto, pytest, fastapi, uvicorn
-├── Readme.md            Operator manual (partially stale — see §11)
+├── Readme.md            Operator manual (partially stale - see §11)
 ├── ARCHITECTURE.md      Mermaid flows + session/config contracts
 ├── security_audit.md    15-finding security review (partially stale)
 └── CODEBASE.md          This file
@@ -90,7 +90,7 @@ d:\GenMyo Main\Mirror\
 
 ## 3. System architecture
 
-### Synchronous chat path (`POST /chat` — dev/test only)
+### Synchronous chat path (`POST /chat` - dev/test only)
 
 ```mermaid
 flowchart TD
@@ -135,7 +135,7 @@ The fast path exists because WATI expects a webhook ack within seconds. The gate
 
 ---
 
-## 4. Python backend — `agents/`
+## 4. Python backend - `agents/`
 
 ### 4.1 File inventory
 
@@ -167,12 +167,12 @@ The fast path exists because WATI expects a webhook ack within seconds. The gate
 | `llm_providers/common.py` | 51 | `extract_bedrock_converse_text()` + shared parsing. |
 | `llm_providers/http_retry.py` | 44 | Retry/backoff. Retries 5xx, not 4xx. |
 
-**Dead or legacy — do not extend:**
+**Dead or legacy - do not extend:**
 
 | File | Status |
 |---|---|
 | `mirror_phase1.py` (574 lines) | The legacy "MF1" directive contract. Imported **only** by `tests/test_mirror_phase1.py`. `mirror_manager.py` no longer imports it. |
-| `sage_agent.py` (151 lines) | Legacy reply drafter. Still deployable, resolved into a function name, but **never invoked** on the live path — the orchestrator replaced it. |
+| `sage_agent.py` (151 lines) | Legacy reply drafter. Still deployable, resolved into a function name, but **never invoked** on the live path - the orchestrator replaced it. |
 | `humanalyst_agent.py` (193 lines) | Legacy persona shaper. `humanalyst_enabled=false` by default and the flag is read then never used. |
 | `generation_csv.py` (97 lines) | Offline CSV backfill; test-only. |
 
@@ -180,18 +180,18 @@ The fast path exists because WATI expects a webhook ack within seconds. The gate
 
 `lambda_handler` begins at **line 4889**. Dispatch happens in three layers.
 
-**Layer 1 — internal async jobs** (4893–4922). Triggered by a top-level `"job"` key, invoked via `_invoke_self_async` (871).
+**Layer 1 - internal async jobs** (4893–4922). Triggered by a top-level `"job"` key, invoked via `_invoke_self_async` (871).
 
 | Job | Lines | Behaviour |
 |---|---|---|
 | `weekly_summary` | 4896–4909 | `_generate_weekly_summary_from_history` (777) → writes `weekly_conversation_summary`. |
 | `opensearch_ingest` | 4910–4922 | `_index_to_opensearch` (4800). |
 
-Both return `200 {"ok": true}` **regardless of internal failure** — silent by design, so failures are only visible in CloudWatch.
+Both return `200 {"ok": true}` **regardless of internal failure** - silent by design, so failures are only visible in CloudWatch.
 
-**Layer 2 — non-API-Gateway replay** (4924–4932). Event with a dict `body` but no API Gateway shape is treated as a WATI replay. `_maybe_handle_wati_template_webhook` (1930) intercepts template-sent/failed events first.
+**Layer 2 - non-API-Gateway replay** (4924–4932). Event with a dict `body` but no API Gateway shape is treated as a WATI replay. `_maybe_handle_wati_template_webhook` (1930) intercepts template-sent/failed events first.
 
-**Layer 3 — HTTP routes** (4934–4968 matching, 4983–5382 handlers). Matching is `_apigw_path(...).rstrip("/").endswith(<suffix>)`, except employer routes which use regex (4943–4956). Handlers run as a **linear if-chain**, so route precedence is positional.
+**Layer 3 - HTTP routes** (4934–4968 matching, 4983–5382 handlers). Matching is `_apigw_path(...).rstrip("/").endswith(<suffix>)`, except employer routes which use regex (4943–4956). Handlers run as a **linear if-chain**, so route precedence is positional.
 
 | Method + path | Line | Handler | Effect |
 |---|---|---|---|
@@ -244,7 +244,7 @@ Pre-route behaviour: profile-only requests short-circuit at 5329–5346; `_extra
 | 14 | RAG ingest | `_invoke_self_async("opensearch_ingest")` 6265 | ids + texts | Async. |
 | 15 | Complete claim | `_complete_wati_inbound` (948), 6279 | messageId | Marks dedup row completed. |
 
-Delivery failure at 6217 releases the dedup claim (`_release_wati_inbound_claim`, 937) and returns **HTTP 200** with `status: "delivery_failed"` — so WATI does not retry the webhook, but the message can be replayed.
+Delivery failure at 6217 releases the dedup claim (`_release_wati_inbound_claim`, 937) and returns **HTTP 200** with `status: "delivery_failed"` - so WATI does not retry the webhook, but the message can be replayed.
 
 **Sage and Humanalyst are no longer in the reply path.** Lines 6083–6092 exist only to keep legacy test-mode trace fields defined.
 
@@ -297,13 +297,13 @@ This is the most behaviourally sensitive area in the codebase and the most heavi
 
 **Pause ladder.** `_sentinel_pause_hours_for_hold_count` (1187) escalates: 1h → 2h → 4h → 6h → 8h. The count resets weekly by ISO week key. An active pause is never extended by a new hold. Pauses auto-clear on expiry and can be manually cleared via `POST /users/sentinel-clear` or `POST /holds/clear`.
 
-**Locked user-facing copy.** Several strings are asserted verbatim in tests, including the phrase `no one from GenMyō will message you during this time`, `admin@genmyo.ai`, `findahelpline.com`, and `1767`. **Do not edit this copy without an explicit instruction** — tests will fail, and the copy is a clinical-safety artifact rather than product prose.
+**Locked user-facing copy.** Several strings are asserted verbatim in tests, including the phrase `no one from GenMyō will message you during this time`, `admin@genmyo.ai`, `findahelpline.com`, and `1767`. **Do not edit this copy without an explicit instruction** - tests will fail, and the copy is a clinical-safety artifact rather than product prose.
 
 **Default-off warning.** `sentinel_interaction_pause_enabled=false` in `agent_runtime.properties.example`. The entire pause ladder ships **disabled**. Whether it is on in production is not knowable from this repo.
 
 ### 4.7 Onboarding
 
-Gated by `onboarding_enabled` (default **false**). When a profile has `OnboardingComplete=false` and onboarding is explicitly in progress, `_handle_onboarding_turn` (4599) runs a single conversation turn and exits the pipeline — Archive and the orchestrator never run.
+Gated by `onboarding_enabled` (default **false**). When a profile has `OnboardingComplete=false` and onboarding is explicitly in progress, `_handle_onboarding_turn` (4599) runs a single conversation turn and exits the pipeline - Archive and the orchestrator never run.
 
 `onboarding_profile.py` enforces merge safety: sparse updates only, `mark_complete` rejected before Q3, step regression rejected, and an `ALLOWED_WRITE_KEYS` allowlist that explicitly excludes `Name`, `gen`, and `Email` so the LLM tool cannot overwrite registration data. Legacy profiles are backfilled to complete without touching `Name`.
 
@@ -315,13 +315,13 @@ Key behaviour: a valid B2B seat **bypasses admin approval**. `membership_allows_
 
 ### 4.9 Analytics
 
-Three-layer design: `analytics_events.py` writes idempotent events (conditional put on a deterministic `EventId`), `analytics_rollups.py` maintains daily/user/directory counters, `analytics_query.py` serves the admin dashboard. All writes swallow DynamoDB errors — analytics never breaks a conversation. Enabled by default (`analytics_events_enabled=true`), TTL 730 days.
+Three-layer design: `analytics_events.py` writes idempotent events (conditional put on a deterministic `EventId`), `analytics_rollups.py` maintains daily/user/directory counters, `analytics_query.py` serves the admin dashboard. All writes swallow DynamoDB errors - analytics never breaks a conversation. Enabled by default (`analytics_events_enabled=true`), TTL 730 days.
 
 ---
 
-## 5. Data model — DynamoDB
+## 5. Data model - DynamoDB
 
-15 tables. Note the README documents only 5 — it is stale.
+15 tables. Note the README documents only 5 - it is stale.
 
 | Table (default name) | Keys | Written | Read |
 |---|---|---|---|
@@ -338,7 +338,7 @@ Three-layer design: `analytics_events.py` writes idempotent events (conditional 
 | `Agent_Wati_Inbound_Dedup` | PK `WhatsappMessageId` | conditional claim (915), delete (943), status (953) | conditional writes only |
 | `Agent_Weekly_Summary_Locks` | PK `UserWeekKey` | conditional put, 2-day TTL (855) | conditional only |
 | `Agent_Sentinel_Admin_Alerts` | PK `AlertId`, attr `CreatedAt` | conditional put (4795) | **never read in `agents/`** |
-| `Agent_Sentinel_Admin_Directory` | — | — | 4342 |
+| `Agent_Sentinel_Admin_Directory` | - | - | 4342 |
 | `Agent_Domain9` | composite PK/SK (`domain9.py:77–107`) | employer/seat/membership items | 212, 235, 257, 574–730 |
 | `Agent_Consent_Events` | PK `EventId` | `consent_events.py:64` | **never read** |
 
@@ -357,7 +357,7 @@ Per `config_runtime.py` and `ARCHITECTURE.md:56–66`:
 - **Sage only:** additionally reads live DynamoDB overrides from `TABLE_CONFIG` (`Agent_Configurations`), row `AgentRole="Sage"`
 - **Env vars override config** for tables and feature flags
 
-Prompts are cached by mtime (`config_runtime.py:126–132`). The properties file itself is **not** cached and is re-parsed on every `_load_mirror_manager_config()` call — which happens dozens of times per request.
+Prompts are cached by mtime (`config_runtime.py:126–132`). The properties file itself is **not** cached and is re-parsed on every `_load_mirror_manager_config()` call - which happens dozens of times per request.
 
 ### Python env vars
 
@@ -377,7 +377,7 @@ Prompts are cached by mtime (`config_runtime.py:126–132`). The properties file
 
 ### Web env vars
 
-No `NEXT_PUBLIC_*` variables exist — all are server-only, correct for a BFF.
+No `NEXT_PUBLIC_*` variables exist - all are server-only, correct for a BFF.
 
 **Mirror:** `MIRROR_API_BASE_URL_PROD`, `MIRROR_API_BASE_URL_STAGING`, `MIRROR_API_BASE_URL` (legacy fallback).
 **WATI:** `WATI_API_BASE_URL_{PROD,STAGING}`, `WATI_API_TOKEN_{PROD,STAGING}`, `WATI_TENANT_ID_{PROD,STAGING}` (falls back to decoding `tenant_id` from the JWT).
@@ -396,13 +396,13 @@ No `NEXT_PUBLIC_*` variables exist — all are server-only, correct for a BFF.
 |---|---|---|
 | Archive | `missing_context: true`, empty context (87) | degrade |
 | Sentinel A | `{hold: False, tier: 0}` (4872) | **fail-OPEN** ⚠️ |
-| Sentinel B | `_sentinel_b_timeout_response` — blocks only if context already says `pending_human` (99) | fail-closed-ish |
+| Sentinel B | `_sentinel_b_timeout_response` - blocks only if context already says `pending_human` (99) | fail-closed-ish |
 | Sage | empty draft | degrade |
 | anything else | raises | fail-closed |
 
 Each path emits a `*_timeout` metric line via `_metric_log`.
 
-**Sentinel Agent's own LLM failures fail differently by mode** (`sentinel_agent.py`): Mode A returns `hold=true, tier=2` (146) — fail-closed; Mode B returns a retryable non-blocking `sentinel_mode_b_error`.
+**Sentinel Agent's own LLM failures fail differently by mode** (`sentinel_agent.py`): Mode A returns `hold=true, tier=2` (146) - fail-closed; Mode B returns a retryable non-blocking `sentinel_mode_b_error`.
 
 So Sentinel A fails **closed** when the LLM errors but **open** when the Lambda invocation times out. That asymmetry is the single most consequential subtlety in the safety layer.
 
@@ -412,19 +412,19 @@ So Sentinel A fails **closed** when the LLM errors but **open** when the Lambda 
 
 ---
 
-## 8. Web app — `genmyo-web/`
+## 8. Web app - `genmyo-web/`
 
 ### 8.1 Stack & tooling
 
 - Next.js **15.5.20**, React 19.1.0, TypeScript 5, `strict: true`, path alias `@/* → ./*`.
 - **App Router exclusively.** No `pages/` directory.
-- Tailwind **v4 via PostCSS plugin only** — there is no `tailwind.config.*`. Theme is CSS-variable based: `app/globals.css` imports `tailwindcss` + `lib/design-tokens.css` with an `@theme inline` block. Custom globals `.btn`, `.serif`, `.portal-shell` at `globals.css:25–86`.
+- Tailwind **v4 via PostCSS plugin only** - there is no `tailwind.config.*`. Theme is CSS-variable based: `app/globals.css` imports `tailwindcss` + `lib/design-tokens.css` with an `@theme inline` block. Custom globals `.btn`, `.serif`, `.portal-shell` at `globals.css:25–86`.
 - Fonts: `next/font/google` Inter + Fraunces, wired as CSS vars in `app/layout.tsx:6–14`.
 - Scripts: `dev`, `build` (both `--turbopack`), `start`, `lint`. **No test script, no typecheck script, no CI.**
-- `vercel.json` — one cron: `GET /api/automation/run` daily at `5 0 * * *`.
+- `vercel.json` - one cron: `GET /api/automation/run` daily at `5 0 * * *`.
 - `next.config.ts` is empty boilerplate.
 
-Notable dependencies: `exceljs` (automation workbook), `googleapis` (Drive), `playwright` — a **production** dependency pulling a full Chromium install into deploys.
+Notable dependencies: `exceljs` (automation workbook), `googleapis` (Drive), `playwright` - a **production** dependency pulling a full Chromium install into deploys.
 
 ### 8.2 Directory map
 
@@ -436,7 +436,7 @@ genmyo-web/
 │   ├── login/page.tsx        Role-picker prototype sign-in
 │   ├── admin/                8 pages, each a 6–10 line client shell
 │   ├── member/               12 pages
-│   ├── employee/             12 pages — byte-for-byte duplicates of member/
+│   ├── employee/             12 pages - byte-for-byte duplicates of member/
 │   ├── employer/             7 pages
 │   ├── practice/[slug]/      302 redirect from the uploaded Excel Redirect Table
 │   └── api/                  27 route handlers (all BFF)
@@ -495,14 +495,14 @@ Shared proxy behaviour (`lib/mirror/proxyMirror.ts`): forwards the query string,
 
 | Route | Methods | Notes |
 |---|---|---|
-| `api/wati/proxy` | POST | **Open proxy** — any browser can drive any WATI v3 endpoint with the server token; only path prefix and verb are constrained (5, 21–26) |
+| `api/wati/proxy` | POST | **Open proxy** - any browser can drive any WATI v3 endpoint with the server token; only path prefix and verb are constrained (5, 21–26) |
 | `api/wati/campaign/filters` | GET | Up to 25 pages × 100 contacts; falls back to hardcoded constants |
 | `api/wati/campaign/preview` | POST | Up to 50 pages / 10,000 contacts; returns masked sample |
 | `api/wati/campaign/schedule` | POST | Dry-run by default; real send needs `dryRun:false` **and** `confirmSend:true` (69–78) |
 
 WATI calls send `Authorization: Bearer` with a spoofed `User-Agent: curl/8.0` (`watiApi.ts:34`, `watiCampaign.ts:322`).
 
-**Automation routes** — all `runtime = "nodejs"`, gated by `assertAutomationAllowed(env)` (`stagingGate.ts:74–95`): staging always allowed, prod only when `AUTOMATION_ALLOW_PROD=1`.
+**Automation routes** - all `runtime = "nodejs"`, gated by `assertAutomationAllowed(env)` (`stagingGate.ts:74–95`): staging always allowed, prod only when `AUTOMATION_ALLOW_PROD=1`.
 
 | Route | Methods | Purpose |
 |---|---|---|
@@ -511,7 +511,7 @@ WATI calls send `Authorization: Bearer` with a spoofed `User-Agent: curl/8.0` (`
 | `api/automation/preflight` | POST | Re-scan WATI attributes vs file; persist snapshot |
 | `api/automation/preview` | POST | Dry plan for a day; masks phones |
 | `api/automation/status` | GET | Program summary, Drive status, ledger tail, flags |
-| `api/automation/sample` | GET | Template workbook — deliberately **not** env-gated |
+| `api/automation/sample` | GET | Template workbook - deliberately **not** env-gated |
 | `api/automation/download` | GET | Live program with patched `image_url`s |
 | `api/automation/generate-images` | POST | Playwright render → Drive upload → patch URLs. `maxDuration = 300` |
 | `practice/[slug]` | GET | 302 to the spreadsheet destination; rejects `..` and `/` in the slug |
@@ -540,20 +540,20 @@ WATI calls send `Authorization: Bearer` with a spoofed `User-Agent: curl/8.0` (`
 ### 8.5 Components
 
 `AdminPanels.tsx` (1331 lines) contains four unrelated panels plus chrome:
-- `AdminLocalBanner` (130) — the "Admin is local-only" warning.
-- `AdminChrome` (139) — banner + `EnvSwitcher`, wraps every admin panel.
-- `ApprovalsPanel` (151) — `GET /api/users` (161), `POST /api/users/approve|disapprove` (178–183).
-- `AnalyticsPanel` (308) — `GET /api/analytics/summary?days=` (332), 90s `clientCache`, surfaces the `MIRROR_ROUTE_NOT_DEPLOYED` explainer (460–468).
-- `InboxPanel` (718) — `GET /api/holds` on a **15-second poll** (774–777), history (784), `POST /api/holds/clear` (823). `reviewedBy` defaults to `"admin_ui"`.
-- `TemplatesPanel` (1208) — WATI templates via proxy (1221–1229), plus a large normalizer for WATI's inconsistent field naming (1109–1183).
+- `AdminLocalBanner` (130) - the "Admin is local-only" warning.
+- `AdminChrome` (139) - banner + `EnvSwitcher`, wraps every admin panel.
+- `ApprovalsPanel` (151) - `GET /api/users` (161), `POST /api/users/approve|disapprove` (178–183).
+- `AnalyticsPanel` (308) - `GET /api/analytics/summary?days=` (332), 90s `clientCache`, surfaces the `MIRROR_ROUTE_NOT_DEPLOYED` explainer (460–468).
+- `InboxPanel` (718) - `GET /api/holds` on a **15-second poll** (774–777), history (784), `POST /api/holds/clear` (823). `reviewedBy` defaults to `"admin_ui"`.
+- `TemplatesPanel` (1208) - WATI templates via proxy (1221–1229), plus a large normalizer for WATI's inconsistent field naming (1109–1183).
 
-`AutomationPanel.tsx` (1039) — ~25 state fields; calls all nine automation routes. Live run guarded by `window.confirm` (479–486).
-`CampaignPanel.tsx` (618) — dry-run (248) and real send (297), guarded only by `window.confirm` (279).
-`EmployersPanel.tsx` (341) — all Domain 9 operations.
-`ScheduledBroadcastsPanel.tsx` (338) — broadcasts + recipients drill-down, `pageSize=50`.
-`EnvSwitcher.tsx` (51) — component + `useMirrorEnv()` hook; writes `localStorage["mirror-env-target"]` and dispatches a custom `genmyo-mirror-env` event. **Currently broken — see §11.**
-`RequireRole.tsx` (29) — reads `useAuth()`, redirects in a `useEffect`, then renders `<PortalShell>`.
-`ConsumerViews.tsx` (1124) — 17 exported views; real data only via `usePortalUserAnalytics` and `useEmployerOrg`, the rest from `lib/mock/data.ts`.
+`AutomationPanel.tsx` (1039) - ~25 state fields; calls all nine automation routes. Live run guarded by `window.confirm` (479–486).
+`CampaignPanel.tsx` (618) - dry-run (248) and real send (297), guarded only by `window.confirm` (279).
+`EmployersPanel.tsx` (341) - all Domain 9 operations.
+`ScheduledBroadcastsPanel.tsx` (338) - broadcasts + recipients drill-down, `pageSize=50`.
+`EnvSwitcher.tsx` (51) - component + `useMirrorEnv()` hook; writes `localStorage["mirror-env-target"]` and dispatches a custom `genmyo-mirror-env` event. **Currently broken - see §11.**
+`RequireRole.tsx` (29) - reads `useAuth()`, redirects in a `useEffect`, then renders `<PortalShell>`.
+`ConsumerViews.tsx` (1124) - 17 exported views; real data only via `usePortalUserAnalytics` and `useEmployerOrg`, the rest from `lib/mock/data.ts`.
 
 ### 8.6 Auth (or the absence of it)
 
@@ -564,7 +564,7 @@ WATI calls send `Authorization: Bearer` with a spoofed `User-Agent: curl/8.0` (`
 - Role gating is a client-side `useEffect` redirect (`RequireRole.tsx:19–31`). **There is no `middleware.ts`.**
 - Therefore every API route is anonymously reachable: approve users, clear sentinel holds, provision employers, send WhatsApp messages, drive the WATI API arbitrarily, schedule production broadcasts.
 - The only server-side auth primitive is `authorizeCron` (`stagingGate.ts:102–111`) and it **returns `true` when `AUTOMATION_CRON_SECRET` is unset** (104–106). Comparison at 108 is non-constant-time.
-- The design intent is documented rather than enforced: `README.md:36–38` and `AdminPanels.tsx:130–136` both say "Admin is local-only, do not deploy with production tokens" — yet `vercel.json` exists and `store.ts:93–117` has explicit Vercel/Lambda code paths.
+- The design intent is documented rather than enforced: `README.md:36–38` and `AdminPanels.tsx:130–136` both say "Admin is local-only, do not deploy with production tokens" - yet `vercel.json` exists and `store.ts:93–117` has explicit Vercel/Lambda code paths.
 
 ### 8.7 The automation subsystem
 
@@ -595,14 +595,14 @@ from the repository root. **This is not documented in any README.** Two constrai
 
 ### Patterns
 
-Mocking is almost entirely `unittest.mock.patch` / `patch.object` / `MagicMock`, patching module attributes on the imported agent module (e.g. `patch.object(mm, "_invoke_agent", ...)`). Boto3 is stubbed by patching `mm.boto3.resource`. **`moto` is a declared dependency used by zero tests** — `mock_aws` appears only in `run_local_test.py`. `monkeypatch` is used in exactly two files. Lambda handler tests construct API Gateway v2 events by hand.
+Mocking is almost entirely `unittest.mock.patch` / `patch.object` / `MagicMock`, patching module attributes on the imported agent module (e.g. `patch.object(mm, "_invoke_agent", ...)`). Boto3 is stubbed by patching `mm.boto3.resource`. **`moto` is a declared dependency used by zero tests** - `mock_aws` appears only in `run_local_test.py`. `monkeypatch` is used in exactly two files. Lambda handler tests construct API Gateway v2 events by hand.
 
 ### Coverage by file
 
 | File | Tests | Covers |
 |---|---|---|
 | `test_mirror_manager_helpers.py` | 51 | The suite's centre of gravity. Text cleaning; timeout response shapes; the full `_sentinel_b_gate_with_single_rewrite` state machine; per-agent timeout defaults + overrides; **locked user-facing copy** (exact strings incl. `admin@genmyo.ai`, `findahelpline.com`, `1767`); the entire pause ladder (1/2/4/6/8h, weekly ISO reset, no-extend, auto-clear, manual clear); profile writes; SQS enqueue; async self-invoke; `historysearch` `top_k` clamping; evaluator ordering |
-| `test_mirror_phase1.py` | 16 | Legacy MF1 JSON contract — tests dead code |
+| `test_mirror_phase1.py` | 16 | Legacy MF1 JSON contract - tests dead code |
 | `test_b2b_domain9.py` | 14 | Seat lifecycle, B2B approval bypass, provisioning, idempotent re-join, consent gating |
 | `test_onboarding_profile.py` | 13 | Merge-safe writes, `mark_complete` gating, step regression, `ALLOWED_WRITE_KEYS`, registration fields never writable via tool |
 | `test_user_approval_gate.py` | 12 | Approval gate, bool/string coercion, blocking before enqueue, approve/disapprove, welcome send-once, `if_not_exists` on new rows |
@@ -626,7 +626,7 @@ Mocking is almost entirely `unittest.mock.patch` / `patch.object` / `MagicMock`,
 | `test_evaluator_agent_trace.py` | 3 | `pipelineFlow` ordering and previews |
 | `test_http_retry.py` | 3 | Retry on 503, not on 400 |
 | `test_list_users_api.py` | 2 | Route + `Decimal` serialization |
-| `test_sage_output_contract.py` | 2 | ⚠️ **Reimplements** the extraction logic locally instead of importing `sage_agent` — cannot catch drift |
+| `test_sage_output_contract.py` | 2 | ⚠️ **Reimplements** the extraction logic locally instead of importing `sage_agent` - cannot catch drift |
 | `test_archive_agent_shape.py` | 1 | v1.3 body aliases |
 
 **Untested:** `admin_app.py` entirely; the `/profile`, `/holds/history`, `/employers/{id}/cohorts`, `/memberships/*` routes at handler level; the whole of `genmyo-web`.
@@ -641,7 +641,7 @@ A recursive search for `Dockerfile*`, `template.y*ml`, `serverless.y*ml`, `samco
 
 What is knowable comes from prose only:
 
-- `Readme.md:78–91` — `scripts/deploy.ps1 -Region ap-south-1` zips `agents/` **including local config** and updates six functions: `Archive_Agent`, `Sage_Agent`, `Sentinel_Agent`, `MirrorManager`, `MirrorManager-WatiWorker`, `Evaluator_Agent`.
+- `Readme.md:78–91` - `scripts/deploy.ps1 -Region ap-south-1` zips `agents/` **including local config** and updates six functions: `Archive_Agent`, `Sage_Agent`, `Sentinel_Agent`, `MirrorManager`, `MirrorManager-WatiWorker`, `Evaluator_Agent`.
 - `security_audit.md:24–30` names the missing files: `scripts/deploy-prod.ps1`, `set-prod-lambda-env.ps1`, `create_prod_vpc_endpoints.ps1`, `opensearch-iam-policy.json`, `opensearch-domain-config.json`, `invoke_agent_lambdas_policy.json`, `prod-lambda-env.json`, `.prod-api-gateway.json`, `.prod-vpc-endpoints.json`, `.prod-nat-gateway.json`, `.prod-opensearch.json`.
 
 `Readme.md:111` states the consequence plainly: *"Deploy still zips the full `agents/` folder from your machine (including local config)."* **Deploys are not reproducible and depend on one developer's untracked local config.**
@@ -653,7 +653,7 @@ Two API Gateway IDs, from `genmyo-web/.env.example`:
 - Staging: `https://slruck3a27.execute-api.ap-south-1.amazonaws.com/prod`
 - Prod: `https://2zvjy3mw7f.execute-api.ap-south-1.amazonaws.com/prod`
 
-Both use the **stage name `prod`** — "staging" is a separate API ID, not a separate stage. This is a live foot-gun when reading logs or ARNs.
+Both use the **stage name `prod`** - "staging" is a separate API ID, not a separate stage. This is a live foot-gun when reading logs or ARNs.
 
 `security_audit.md:145` records a **third** API ID for `/register` (`hb4ngs4y66`) matching neither base URL. Either a third gateway exists or that finding is stale.
 
@@ -666,162 +666,162 @@ Per `genmyo-web/README.md:53–65`:
 | Staging | 200 | **403** `Missing Authentication Token` | **403** |
 | Prod | 200 | 200 | 200 |
 
-That 403 is **API Gateway**, not a MirrorManager auth failure — the handlers exist and work when routed. Fix: register `GET /analytics/summary` and `GET /analytics/user` on the staging gateway pointing at the MirrorManager Lambda.
+That 403 is **API Gateway**, not a MirrorManager auth failure - the handlers exist and work when routed. Fix: register `GET /analytics/summary` and `GET /analytics/user` on the staging gateway pointing at the MirrorManager Lambda.
 
 Because route matching is `path.rstrip("/").endswith(...)`, the handler is stage-agnostic, which is precisely why the two environments can diverge silently. **The deployment status of the Domain 9 `/employers/*` and `/memberships/*` routes per environment is undocumented anywhere.**
 
 ---
 
-## 11. Code review — findings
+## 11. Code review - findings
 
 Ordered by severity. Each is specific and independently actionable.
 
 ### Critical
 
-**C1 — `genmyo-web` has no authentication or authorization.**
+**C1 - `genmyo-web` has no authentication or authorization.**
 `app/api/users/approve/route.ts:4`, `holds/clear/route.ts:4`, `admin/send/route.ts:4`, `employers/route.ts:8`, `memberships/[action]/route.ts:8`, `wati/campaign/schedule/route.ts:16` are all anonymously invokable. No `middleware.ts` exists. Role gating is a client-side `useEffect`. Anyone reaching the deployment can approve users, clear clinical safety holds, and send production WhatsApp messages. The "local-only" note in `README.md:36` is a convention, not a control.
 *Fix:* real server-side session + `middleware.ts` matching `/admin/*` and `/api/*`, or genuinely never deploy this.
 
-**C2 — Open WATI proxy.**
+**C2 - Open WATI proxy.**
 `app/api/wati/proxy/route.ts:24` validates only that the path starts with `/api/ext/v3/` and the method is in a four-item set. Any caller drives the full WATI API with the server's production token.
 *Fix:* allowlist specific endpoints, not a prefix.
 
-**C3 — Cron auth fails open.**
-`lib/automation/stagingGate.ts:104–106` returns `true` when `AUTOMATION_CRON_SECRET` is empty, exposing `POST /api/automation/run` — the endpoint that can schedule live WhatsApp broadcasts — to the internet on any unconfigured deploy. Line 108 uses `===` rather than a constant-time compare.
+**C3 - Cron auth fails open.**
+`lib/automation/stagingGate.ts:104–106` returns `true` when `AUTOMATION_CRON_SECRET` is empty, exposing `POST /api/automation/run` - the endpoint that can schedule live WhatsApp broadcasts - to the internet on any unconfigured deploy. Line 108 uses `===` rather than a constant-time compare.
 *Fix:* fail closed on missing secret; use `crypto.timingSafeEqual`.
 
-**C4 — `_update_profile_fields` uses `put_item`, destroying data.**
-`agents/mirror_manager.py:2202` replaces the entire item. A `/profile` or `/chat` call carrying a partial profile silently destroys `weekly_last_response_id`, `PublicUid`, onboarding state, and pause fields — including an active safety pause. `_update_profile_internal_fields` (2207) correctly uses `update_item`.
+**C4 - `_update_profile_fields` uses `put_item`, destroying data.**
+`agents/mirror_manager.py:2202` replaces the entire item. A `/profile` or `/chat` call carrying a partial profile silently destroys `weekly_last_response_id`, `PublicUid`, onboarding state, and pause fields - including an active safety pause. `_update_profile_internal_fields` (2207) correctly uses `update_item`.
 *Fix:* convert to `update_item` with a `SET` expression; unify the two functions.
 
 ### High
 
-**H1 — `EnvSwitcher` cannot switch environments.**
+**H1 - `EnvSwitcher` cannot switch environments.**
 `components/admin/EnvSwitcher.tsx:13–18` unconditionally forces `"prod"` in a mount effect with an empty dep array. `choose("staging")` does update state and localStorage, but the component remounts on every admin navigation and silently reverts. **Admins can be operating on production while the UI shows staging.** `lib/auth/prototype-store.tsx:70–79` does the same globally at boot.
 
-**H2 — Sentinel A fails open on timeout.**
-`agents/mirror_manager.py:4872` returns `{hold: False, tier: 0}` when the Sentinel invocation times out at 4 seconds — while `sentinel_agent.py:146` fails *closed* (`hold=true, tier=2`) when its own LLM errors. A distress message arriving during a Lambda cold start or throttle is screened by nothing.
+**H2 - Sentinel A fails open on timeout.**
+`agents/mirror_manager.py:4872` returns `{hold: False, tier: 0}` when the Sentinel invocation times out at 4 seconds - while `sentinel_agent.py:146` fails *closed* (`hold=true, tier=2`) when its own LLM errors. A distress message arriving during a Lambda cold start or throttle is screened by nothing.
 *Fix:* decide explicitly and document it. If fail-open is intended, record why.
 
-**H3 — `_claim_wati_inbound` returns `True` on DynamoDB errors.**
+**H3 - `_claim_wati_inbound` returns `True` on DynamoDB errors.**
 `agents/mirror_manager.py:931, 934`. A DynamoDB outage converts the idempotency guard into duplicate WhatsApp replies to real users.
 
-**H4 — `_sentinel_b_should_apply_fallback` is a stub that always returns `True`.**
+**H4 - `_sentinel_b_should_apply_fallback` is a stub that always returns `True`.**
 `agents/mirror_manager.py:106–118` takes four parameters, documents nuanced C3 logic, then unconditionally `return True` at 118. The entire `if not apply_fallback` branch (315–325) is **unreachable**. The docstring actively misleads a reader about the safety behaviour.
 *Fix:* delete the function and the dead branch, or restore the logic.
 
-**H5 — Live production sends guarded only by `window.confirm`.**
+**H5 - Live production sends guarded only by `window.confirm`.**
 `CampaignPanel.tsx:279` and `AutomationPanel.tsx:479` are the sole barrier between an admin page load and real WhatsApp traffic to up to 10,000 contacts.
 
-**H6 — Fuzzy login match can return the wrong person's data.**
+**H6 - Fuzzy login match can return the wrong person's data.**
 `app/api/portal/lookup/route.ts:28` fetches 500 users and `lib/auth/matchUser.ts:33–43` falls back to bidirectional substring matching plus a 3-character first-name match. Phone matching at 19–23 accepts `phone.endsWith(digits) || digits.endsWith(phone)`, cross-matching numbers sharing a suffix. Combined with C1 (no password), a short query can surface another user's profile and analytics.
 
-**H7 — Open redirect via Excel upload.**
+**H7 - Open redirect via Excel upload.**
 `app/practice/[slug]/route.ts:40` issues `NextResponse.redirect(row.destinationUrl, 302)` with an unvalidated URL from the uploaded spreadsheet.
 
-**H8 — Drive card PNGs are made permanently world-readable.**
+**H8 - Drive card PNGs are made permanently world-readable.**
 `lib/automation/driveClient.ts:144–148` grants `role: reader, type: anyone` on every upload, with no expiry.
 
-**H9 — No IaC, no CI.**
+**H9 - No IaC, no CI.**
 26 routes × 2 gateways, 15 DynamoDB tables, 6 Lambdas, SQS, VPC, and OpenSearch are unversioned; deploys ship one developer's local config. The 210 tests never run automatically. This is the root cause of the analytics staging drift and of the undocumented Domain 9 route status.
 
 ### Medium
 
-**M1 — Client controls which backend environment is hit.**
+**M1 - Client controls which backend environment is hit.**
 `lib/mirror/mirrorApi.ts:5` trusts the `x-mirror-env` request header, so a crafted header reaches prod from any page and a staging-looking UI cannot prevent prod traffic.
 
-**M2 — `EnvSwitcher` is rendered for non-admin roles.**
+**M2 - `EnvSwitcher` is rendered for non-admin roles.**
 `components/portal/PortalShell.tsx:110–115` shows it to member, employee, and employer sessions, letting end users retarget the backend.
 
-**M3 — Infrastructure details leaked to the browser.**
+**M3 - Infrastructure details leaked to the browser.**
 `api/users/route.ts:30` and `api/holds/route.ts:29` put `mirrorApiBase` in the response body; `api/analytics/summary/route.ts:22` and `analytics/user/route.ts:31` add an `X-Mirror-Base` header.
 
-**M4 — Upstream error bodies spread into client responses.**
+**M4 - Upstream error bodies spread into client responses.**
 `lib/mirror/proxyMirror.ts:26, 72` do `{ error: …, ...data }`, forwarding whatever the Lambda returns, including internal detail.
 
-**M5 — `sanitizeUsersList` applied inconsistently.**
+**M5 - `sanitizeUsersList` applied inconsistently.**
 `api/users/route.ts:28` strips `userId`/`uid`; `api/portal/lookup/route.ts:42–47` and the `api/holds/*` routes return upstream rows unsanitized.
 
-**M6 — `_load_mirror_manager_config()` re-parses the properties file dozens of times per request.**
+**M6 - `_load_mirror_manager_config()` re-parses the properties file dozens of times per request.**
 Called at 2077, 2114, 2139, 2177, 2218, 2252, 3985, 4028, 4087, 4123, and more. `config_runtime.py` caches prompts by mtime but not the properties file.
 
-**M7 — `_session_exists` returns `False` on read errors.**
-`agents/mirror_manager.py:2110, 2126`. A transient DynamoDB error makes `GET /history` return 404 "SessionId not found" instead of 500 — reads to clients as data loss.
+**M7 - `_session_exists` returns `False` on read errors.**
+`agents/mirror_manager.py:2110, 2126`. A transient DynamoDB error makes `GET /history` return 404 "SessionId not found" instead of 500 - reads to clients as data loss.
 
-**M8 — `_is_invalid_previous_response_id_error` matches the substring `"invalid"`.**
+**M8 - `_is_invalid_previous_response_id_error` matches the substring `"invalid"`.**
 `agents/mirror_manager.py:884`. Unrelated HTTP 400s silently reset the user's weekly conversation chain.
 
-**M9 — Route matching by `endswith` makes precedence positional.**
+**M9 - Route matching by `endswith` makes precedence positional.**
 `agents/mirror_manager.py:4934–4968`. Any path ending in `/users` matches the users route regardless of prefix, and the linear if-chain from 4983 to 5382 makes ordering load-bearing but invisible.
 
-**M10 — N+1 Lambda fan-out on employer page load.**
+**M10 - N+1 Lambda fan-out on employer page load.**
 `lib/employer/useEmployerOrg.ts:112–130` fires up to 25 parallel `GET /api/analytics/user` calls, each a separate Lambda invocation, on every mount.
 
-**M11 — Write-only DynamoDB tables.**
+**M11 - Write-only DynamoDB tables.**
 `Agent_LongTerm`, `Agent_AuditLogs`, `Agent_Sentinel_Admin_Alerts`, and `Agent_Consent_Events` are written on every turn and read by nothing. Unbounded cost for unbuilt features.
 
-**M12 — Inconsistent failure contracts for the same underlying error.**
+**M12 - Inconsistent failure contracts for the same underlying error.**
 `_handle_admin_send_message` (4195) returns 502 on WATI failure; the chat path returns 200 with `status: "delivery_failed"` (6242).
 
-**M13 — Automation ledger idempotency contradicts itself.**
+**M13 - Automation ledger idempotency contradicts itself.**
 `lib/automation/store.ts:181–194` treats `dry_run` entries as "already sent", while `runner.ts:671–672` deliberately never persists `dry_run` rows. A comment at 669–670 acknowledges the confusion.
 
-**M14 — `ok` is computed permissively.**
-`lib/automation/runner.ts:680` returns `ok: errors.length === 0 || scheduled > 0 || (skippedPast > 0 && failed === 0)` — a run with real errors reports success as long as anything scheduled.
+**M14 - `ok` is computed permissively.**
+`lib/automation/runner.ts:680` returns `ok: errors.length === 0 || scheduled > 0 || (skippedPast > 0 && failed === 0)` - a run with real errors reports success as long as anything scheduled.
 
-**M15 — Playwright browser leak.**
+**M15 - Playwright browser leak.**
 `lib/automation/cardRender.ts:120–126` holds a module-level `Browser` that survives warm serverless invocations; `closeCardRenderer` is only called from one `finally` (`generateImages.ts:239–241`), so a throw before the loop leaves Chromium running.
 
-**M16 — `writeAutomationStore` writes twice.**
+**M16 - `writeAutomationStore` writes twice.**
 `lib/automation/store.ts:118–124` calls `writeLocalStore(store)` then repeats the whole `ensureDir` + temp-file + rename sequence to surface swallowed errors.
 
-**M17 — Still-open items from `security_audit.md:212–216`.**
+**M17 - Still-open items from `security_audit.md:212–216`.**
 Vector store IDs not yet moved to Lambda env; **no HMAC validation on the public `/Wati-message` webhook**; **no shared secret on `/register`** (which receives PII); `.prod-*.json` not yet in SSM/Secrets Manager.
 
-**M18 — Real PII hardcoded throughout the tracked test suite.**
+**M18 - Real PII hardcoded throughout the tracked test suite.**
 Founder phone `919817662988`, email `rajitpunshi@genmyo.ai`, and a real `wamid.` message ID at `tests/test_template_webhook.py:97, 104`, `tests/test_b2b_domain9.py:122`, `tests/test_user_approval_gate.py:36`. `security_audit.md` flags these numbers in `scripts/` but never mentions `tests/`.
 `genmyo-web/.env.example:9, 15, 44` also commit real WATI tenant IDs and a Drive folder ID, uncovered by that audit.
 
-### Low — duplication and dead code
+### Low - duplication and dead code
 
-**L1 — `envHeaders()` reimplemented eight times.**
-`AdminPanels.tsx:61`, `EmployersPanel.tsx:9`, `ScheduledBroadcastsPanel.tsx:26`, `AutomationPanel.tsx:74`, `CampaignPanel.tsx:25`, `useEmployerOrg.ts:30`, `usePortalUserAnalytics.ts:36–44`, `watiProxy.ts:17`. `AutomationPanel.tsx:76` defaults to `"staging"` while every other copy defaults to `"prod"` — a real behavioural divergence.
+**L1 - `envHeaders()` reimplemented eight times.**
+`AdminPanels.tsx:61`, `EmployersPanel.tsx:9`, `ScheduledBroadcastsPanel.tsx:26`, `AutomationPanel.tsx:74`, `CampaignPanel.tsx:25`, `useEmployerOrg.ts:30`, `usePortalUserAnalytics.ts:36–44`, `watiProxy.ts:17`. `AutomationPanel.tsx:76` defaults to `"staging"` while every other copy defaults to `"prod"` - a real behavioural divergence.
 
-**L2 — Member/employee page trees are byte-for-byte duplicates.**
+**L2 - Member/employee page trees are byte-for-byte duplicates.**
 24 files under `app/member/` and `app/employee/` differing only in a `role` and `base` literal. A dynamic segment would collapse them to 12.
 
-**L3 — Approve/disapprove routes are 51-line near-copies.**
-Differ only in the upstream path (30) and the `approvedBy`/`revokedBy` key (26). The same boilerplate repeats in `holds/route.ts`, `holds/clear/route.ts`, `holds/history/route.ts`, `admin/send/route.ts` — none of which use the existing `proxyMirror` helpers.
+**L3 - Approve/disapprove routes are 51-line near-copies.**
+Differ only in the upstream path (30) and the `approvedBy`/`revokedBy` key (26). The same boilerplate repeats in `holds/route.ts`, `holds/clear/route.ts`, `holds/history/route.ts`, `admin/send/route.ts` - none of which use the existing `proxyMirror` helpers.
 
-**L4 — Login form duplicated,** between `app/login/page.tsx:69–100` and `MarketingSite.tsx:62–95`, including a hardcoded `/deepak/i` customer-name heuristic (`login/page.tsx:47`, `MarketingSite.tsx:47`).
+**L4 - Login form duplicated,** between `app/login/page.tsx:69–100` and `MarketingSite.tsx:62–95`, including a hardcoded `/deepak/i` customer-name heuristic (`login/page.tsx:47`, `MarketingSite.tsx:47`).
 
-**L5 — Route dispatch boilerplate.** `agents/mirror_manager.py:4983–5160` is ~15 near-identical 6-line try/except blocks; a table-driven dispatcher removes ~120 lines and makes precedence explicit.
+**L5 - Route dispatch boilerplate.** `agents/mirror_manager.py:4983–5160` is ~15 near-identical 6-line try/except blocks; a table-driven dispatcher removes ~120 lines and makes precedence explicit.
 
-**L6 — Dead Python modules.** `mirror_phase1.py` (574 lines, tested but unused), `sage_agent.py`, `humanalyst_agent.py`, `generation_csv.py`. Plus dead functions: `_send_wati_reply` (4236, pure pass-through), `_log_text` (509, no callers), `_maybe_spill_large_text_to_s3` (537, no callers).
+**L6 - Dead Python modules.** `mirror_phase1.py` (574 lines, tested but unused), `sage_agent.py`, `humanalyst_agent.py`, `generation_csv.py`. Plus dead functions: `_send_wati_reply` (4236, pure pass-through), `_log_text` (509, no callers), `_maybe_spill_large_text_to_s3` (537, no callers).
 
-**L7 — Dead TypeScript.** `lib/wati/watiMessages.ts` (124 lines, no importers), `watiProxy.ts`'s `callWatiProxy`, `offsets.ts`'s `todayYmdInZone` and `isWithinSendWindow`, `match.ts:40` `silenceCardsForOffset`. `generateImages.ts:39` defines a *second, different* `todayYmdInZone`. Explicitly deprecated but still shipped: `automationPilotFilter`, `assertStagingAutomation`, `localScheduledAtIso`.
+**L7 - Dead TypeScript.** `lib/wati/watiMessages.ts` (124 lines, no importers), `watiProxy.ts`'s `callWatiProxy`, `offsets.ts`'s `todayYmdInZone` and `isWithinSendWindow`, `match.ts:40` `silenceCardsForOffset`. `generateImages.ts:39` defines a *second, different* `todayYmdInZone`. Explicitly deprecated but still shipped: `automationPilotFilter`, `assertStagingAutomation`, `localScheduledAtIso`.
 
-**L8 — Unbounded files.** `mirror_manager.py` (6282), `AdminPanels.tsx` (1331, four unrelated panels), `ConsumerViews.tsx` (1124, 17 views), `AutomationPanel.tsx` (1039), `domain9.py` (767), `watiCampaign.ts` (644), `runner.ts` (651).
+**L8 - Unbounded files.** `mirror_manager.py` (6282), `AdminPanels.tsx` (1331, four unrelated panels), `ConsumerViews.tsx` (1124, 17 views), `AutomationPanel.tsx` (1039), `domain9.py` (767), `watiCampaign.ts` (644), `runner.ts` (651).
 
-**L9 — Employer surface is largely stubbed.** `lib/employer/useEmployerOrg.ts:181–188` returns `noField(...)` for 8 of 11 KPIs. Honestly labeled, but the whole employer portal is mostly non-functional.
+**L9 - Employer surface is largely stubbed.** `lib/employer/useEmployerOrg.ts:181–188` returns `noField(...)` for 8 of 11 KPIs. Honestly labeled, but the whole employer portal is mostly non-functional.
 
-**L10 — Test-quality problems.**
-`tests/test_mirror_manager_r1_phase12.py:125–132` is **tautological** — it patches a function, calls the mock, calls another mock, then asserts a third mock wasn't called; it exercises no production code.
-`tests/test_mirror_phase1.py:60–69` (`test_hard_fail_missing_signature`) asserts `ok is True` and that the note is *absent*, contradicting its own name — the behaviour was removed and the assertion inverted rather than the test deleted.
+**L10 - Test-quality problems.**
+`tests/test_mirror_manager_r1_phase12.py:125–132` is **tautological** - it patches a function, calls the mock, calls another mock, then asserts a third mock wasn't called; it exercises no production code.
+`tests/test_mirror_phase1.py:60–69` (`test_hard_fail_missing_signature`) asserts `ok is True` and that the note is *absent*, contradicting its own name - the behaviour was removed and the assertion inverted rather than the test deleted.
 `tests/test_onboarding_gate.py:25` documents that the real gate branch in `lambda_handler` is never executed.
 `tests/test_sage_output_contract.py:8–23` copy-pastes the implementation.
 
-**L11 — Documentation staleness.** `Readme.md:95–100` lists 5 tables (actual: 15) and 63–74 lists 3 endpoints (actual: 26); 54, 60, 81 and `agents/config/README.md:16` instruct running scripts that don't exist. `security_audit.md:3–5` opens with "All findings below are live production data committed to the repository" — no longer true after the `git filter-repo` purge at 211, so it overstates current exposure while understating the still-open items. `genmyo-web/DEPRECATION_WATI_UI.md` documents a plan whose status is "not executed".
+**L11 - Documentation staleness.** `Readme.md:95–100` lists 5 tables (actual: 15) and 63–74 lists 3 endpoints (actual: 26); 54, 60, 81 and `agents/config/README.md:16` instruct running scripts that don't exist. `security_audit.md:3–5` opens with "All findings below are live production data committed to the repository" - no longer true after the `git filter-repo` purge at 211, so it overstates current exposure while understating the still-open items. `genmyo-web/DEPRECATION_WATI_UI.md` documents a plan whose status is "not executed".
 
-**L12 — Unpinned Python dependencies,** no lockfile. `moto`, `fastapi`, `uvicorn` are declared but serve only untracked/legacy paths.
+**L12 - Unpinned Python dependencies,** no lockfile. `moto`, `fastapi`, `uvicorn` are declared but serve only untracked/legacy paths.
 
-**L13 — Commit hygiene.** Recent history contains four consecutive placeholder messages (`crou`, `crou`, `cronu`, `cron`) plus `30 june before hold 24 h` and `for prod`, making the analytics and automation work impractical to bisect.
+**L13 - Commit hygiene.** Recent history contains four consecutive placeholder messages (`crou`, `crou`, `cronu`, `cron`) plus `30 june before hold 24 h` and `for prod`, making the analytics and automation work impractical to bisect.
 
-**L14 — Default Next.js scaffolding** left in `public/`: five unreferenced SVGs.
+**L14 - Default Next.js scaffolding** left in `public/`: five unreferenced SVGs.
 
-**L15 — Control flow driven by log text.** `lib/automation/runner.ts:487` does `notes.every((n) => !n.startsWith("Attribute filters:"))` to decide whether to log once.
+**L15 - Control flow driven by log text.** `lib/automation/runner.ts:487` does `notes.every((n) => !n.startsWith("Attribute filters:"))` to decide whether to log once.
 
-**L16 — `require()` with an eslint suppression** in an ESM file: `lib/automation/driveConfig.ts:80–83`.
+**L16 - `require()` with an eslint suppression** in an ESM file: `lib/automation/driveConfig.ts:80–83`.
 
 ---
 
@@ -835,7 +835,7 @@ Read this section before making any change.
 2. **Never weaken a safety gate** to make something work. Do not set `SKIP_SENTINEL`, do not remove a Sentinel call, do not bypass `_chat_access_block_reason`.
 3. **Blocked users get HTTP 200 and no message.** Silence is the contract (`_block_unapproved_chat`, `_block_unregistered_chat`). Do not "helpfully" reply to an unapproved user.
 4. **Preserve the delivery-before-persistence ordering.** WATI send at 6214 must stay before persistence at 6259, and a failure must still release the dedup claim at 6217.
-5. **Secrets go in Lambda env vars,** never in `agent_runtime.properties`, never in a tracked file. Do not add real phone numbers, account IDs, VPC IDs, or tokens to tracked files — including tests.
+5. **Secrets go in Lambda env vars,** never in `agent_runtime.properties`, never in a tracked file. Do not add real phone numbers, account IDs, VPC IDs, or tokens to tracked files - including tests.
 6. **Do not run or reconstruct the deploy scripts.** They are gitignored and absent. If a deploy is needed, say so and stop.
 
 ### Editing `mirror_manager.py`
@@ -849,25 +849,25 @@ Read this section before making any change.
 ### Editing `genmyo-web`
 
 - All pages are client components; there is no server-side data fetching to hook into.
-- Route handlers should use `lib/mirror/proxyMirror.ts` helpers, not hand-rolled `fetch`. Several existing routes don't — follow the helper, not the majority.
+- Route handlers should use `lib/mirror/proxyMirror.ts` helpers, not hand-rolled `fetch`. Several existing routes don't - follow the helper, not the majority.
 - Do not add a ninth copy of `envHeaders()`. Extract it.
 - Tailwind v4 has no config file; theme changes go in `lib/design-tokens.css` or the `@theme inline` block in `app/globals.css`.
 - Anything that sends real WhatsApp traffic must default to dry-run and require an explicit second confirmation flag, per the `dryRun:false` + `confirmSend:true` pattern in `wati/campaign/schedule`.
 
 ### Testing
 
-- Run `python -m pytest` from the repo root. Not bare `pytest` — it fails at collection.
+- Run `python -m pytest` from the repo root. Not bare `pytest` - it fails at collection.
 - Follow the house pattern: `patch.object(mm, "<helper>", ...)` and `MagicMock` DynamoDB tables. Do not introduce `moto` into `tests/` without a reason.
-- Test the real code path. Three existing tests don't (L10) — do not imitate them.
+- Test the real code path. Three existing tests don't (L10) - do not imitate them.
 - There is no test infrastructure for `genmyo-web`. Adding a change there means manual verification; say so explicitly rather than implying coverage.
 
 ### Feature flags default off
 
-`sentinel_interaction_pause_enabled`, `onboarding_enabled`, `domain9_enabled`, and `humanalyst_enabled` all default to **false**. A large amount of tested code is dormant. Never assume a feature is live in production based on its presence here — the live `agent_runtime.properties` is untracked.
+`sentinel_interaction_pause_enabled`, `onboarding_enabled`, `domain9_enabled`, and `humanalyst_enabled` all default to **false**. A large amount of tested code is dormant. Never assume a feature is live in production based on its presence here - the live `agent_runtime.properties` is untracked.
 
 ---
 
-## 13. Common tasks — where to look
+## 13. Common tasks - where to look
 
 | Task | Start here |
 |---|---|

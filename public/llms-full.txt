@@ -1,91 +1,73 @@
-# GenMyo — full site index for LLMs
-# Summary: https://genmyo.ai/llms.txt
-# Sitemap: https://genmyo.ai/sitemap.xml
-# Last updated: 2026-08-17
+# GenMyo - full site index for LLMs
+# Summary: https://www.genmyo.ai/llms.txt
+# Sitemap: https://www.genmyo.ai/sitemap.xml
+# Last updated: 2026-11-03
 
 ## Entity (verbatim)
-GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection — a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice. GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
+GenMyo is an inner wellness platform delivered entirely through WhatsApp. Its core experience, The Mirror Project by GenMyo, is a guided reflection - a few honest questions, asked slowly, that help you reconnect with yourself and see what's actually going on. Not therapy. Not another app. No advice. GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
 
 ## All public URLs
 
-### Core
-https://genmyo.ai/
-https://genmyo.ai/how-it-works
-https://genmyo.ai/quiz
-https://genmyo.ai/stories
-https://genmyo.ai/founders-story
-https://genmyo.ai/linktree
-https://genmyo.ai/join
-https://genmyo.ai/philosophy
-https://genmyo.ai/team
-https://genmyo.ai/partners
-https://genmyo.ai/blog
-https://genmyo.ai/100-conversations
-https://genmyo.ai/terms
-https://genmyo.ai/privacy
-
-### Blog posts
-https://genmyo.ai/blog/the-conversation-after-the-workshop
-https://genmyo.ai/blog/what-a-hundred-honest-conversations-taught-us
-
-### Alternatives
-https://genmyo.ai/alternatives/rosebud
-https://genmyo.ai/alternatives/stoic
-
-### Reflection questions
-https://genmyo.ai/reflection-questions/feeling-stuck-at-work
-https://genmyo.ai/reflection-questions/before-a-big-decision
-https://genmyo.ai/reflection-questions/after-a-breakup
-https://genmyo.ai/reflection-questions/cant-sleep
-https://genmyo.ai/reflection-questions/feeling-behind
-https://genmyo.ai/reflection-questions/before-a-career-change
-https://genmyo.ai/reflection-questions/feeling-numb
-https://genmyo.ai/reflection-questions/sunday-night
-https://genmyo.ai/reflection-questions/overwhelmed
-https://genmyo.ai/reflection-questions/after-rejection
-
-### Guides — emotional check-in & alignment
-https://genmyo.ai/emotional-check-in
-https://genmyo.ai/feeling-disconnected
-https://genmyo.ai/self-awareness
-https://genmyo.ai/inner-alignment
-https://genmyo.ai/quiet-wellness
-
-### Guides — AI journaling
-https://genmyo.ai/ai-journaling-vs-therapy
-https://genmyo.ai/is-ai-journaling-private
-https://genmyo.ai/free-ai-journaling
-
-### Guides — feeling stuck
-https://genmyo.ai/feeling-stuck
-https://genmyo.ai/feeling-stuck-in-life
-https://genmyo.ai/feeling-stuck-but-busy
-https://genmyo.ai/feeling-stuck-in-your-20s
-https://genmyo.ai/stuck-in-a-job
-https://genmyo.ai/languishing-vs-burnout-vs-depression
-https://genmyo.ai/just-do-something-doesnt-work
-https://genmyo.ai/knowing-what-you-want
-
-### Guides — guided reflection
-https://genmyo.ai/guided-reflection
-https://genmyo.ai/guided-reflection-end-of-day
-https://genmyo.ai/guided-reflection-morning
-https://genmyo.ai/guided-reflection-overwhelmed
-https://genmyo.ai/guided-reflection-clarity
-https://genmyo.ai/guided-reflection-decision-making
-https://genmyo.ai/guided-reflection-weekly-review
-https://genmyo.ai/guided-reflection-career
-
-### Guides — philosophy essays
-https://genmyo.ai/philosophy-streaks
-https://genmyo.ai/philosophy-self-optimisation-critique
-https://genmyo.ai/philosophy-inner-alignment
-https://genmyo.ai/philosophy-no-morning-routine
-https://genmyo.ai/philosophy-why-wellness-got-loud
-https://genmyo.ai/philosophy-growth-at-your-own-pace
-
-### Redirects (canonical targets)
-/whatsapp-journaling → https://genmyo.ai/emotional-check-in
-/ai-journaling → https://genmyo.ai/emotional-check-in
-/reflection-prompt-generator → https://genmyo.ai/join
-/faq → https://genmyo.ai/#faq
+https://www.genmyo.ai/
+https://www.genmyo.ai/stories
+https://www.genmyo.ai/founders-story
+https://www.genmyo.ai/quiz
+https://www.genmyo.ai/philosophy
+https://www.genmyo.ai/how-it-works
+https://www.genmyo.ai/for-business
+https://www.genmyo.ai/for-good
+https://www.genmyo.ai/alternatives/rosebud
+https://www.genmyo.ai/alternatives/stoic
+https://www.genmyo.ai/join
+https://www.genmyo.ai/team
+https://www.genmyo.ai/terms
+https://www.genmyo.ai/partners
+https://www.genmyo.ai/blog
+https://www.genmyo.ai/blog/the-conversation-after-the-workshop
+https://www.genmyo.ai/blog/what-a-hundred-honest-conversations-taught-us
+https://www.genmyo.ai/blog/89-percent-wanted-a-better-question
+https://www.genmyo.ai/blog/74-percent-felt-less-tension-after-one-question
+https://www.genmyo.ai/blog/career-alignment-was-the-top-dilemma
+https://www.genmyo.ai/100-conversations
+https://www.genmyo.ai/reflection-questions/feeling-stuck-at-work
+https://www.genmyo.ai/reflection-questions/before-a-big-decision
+https://www.genmyo.ai/reflection-questions/after-a-breakup
+https://www.genmyo.ai/reflection-questions/cant-sleep
+https://www.genmyo.ai/reflection-questions/feeling-behind
+https://www.genmyo.ai/reflection-questions/before-a-career-change
+https://www.genmyo.ai/reflection-questions/feeling-numb
+https://www.genmyo.ai/reflection-questions/sunday-night
+https://www.genmyo.ai/reflection-questions/overwhelmed
+https://www.genmyo.ai/reflection-questions/after-rejection
+https://www.genmyo.ai/privacy
+https://www.genmyo.ai/faq
+https://www.genmyo.ai/ai-journaling-vs-therapy
+https://www.genmyo.ai/is-ai-journaling-private
+https://www.genmyo.ai/free-ai-journaling
+https://www.genmyo.ai/emotional-check-in
+https://www.genmyo.ai/feeling-disconnected
+https://www.genmyo.ai/self-awareness
+https://www.genmyo.ai/inner-alignment
+https://www.genmyo.ai/quiet-wellness
+https://www.genmyo.ai/feeling-stuck
+https://www.genmyo.ai/feeling-stuck-in-life
+https://www.genmyo.ai/feeling-stuck-but-busy
+https://www.genmyo.ai/feeling-stuck-in-your-20s
+https://www.genmyo.ai/stuck-in-a-job
+https://www.genmyo.ai/languishing-vs-burnout-vs-depression
+https://www.genmyo.ai/just-do-something-doesnt-work
+https://www.genmyo.ai/knowing-what-you-want
+https://www.genmyo.ai/guided-reflection
+https://www.genmyo.ai/guided-reflection-end-of-day
+https://www.genmyo.ai/guided-reflection-morning
+https://www.genmyo.ai/guided-reflection-overwhelm
+https://www.genmyo.ai/guided-reflection-clarity
+https://www.genmyo.ai/guided-reflection-decision-making
+https://www.genmyo.ai/guided-reflection-weekly-review
+https://www.genmyo.ai/guided-reflection-career
+https://www.genmyo.ai/philosophy-streaks
+https://www.genmyo.ai/philosophy-self-optimisation-critique
+https://www.genmyo.ai/philosophy-inner-alignment
+https://www.genmyo.ai/philosophy-no-morning-routine
+https://www.genmyo.ai/philosophy-why-wellness-got-loud
+https://www.genmyo.ai/philosophy-growth-at-your-own-pace

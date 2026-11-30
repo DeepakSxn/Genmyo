@@ -44,7 +44,7 @@ const HeroMirrorPanel = () => {
         <HeroPhoneShell className="h-full w-full">
           <iframe
             src="/mirror-demo.html?embed=1"
-            title="The Mirror — conversation preview"
+            title="The Mirror - conversation preview"
             className="absolute inset-0 block h-full w-full border-0 bg-transparent"
             onLoad={() => setDemoReady(true)}
             scrolling="no"

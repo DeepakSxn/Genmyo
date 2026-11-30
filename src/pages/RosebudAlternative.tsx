@@ -11,16 +11,16 @@ const RosebudAlternative = () => {
   const rosebudSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "The Best App-Free Rosebud Journal Alternative | GenMyo",
-    "description": "Looking for a quiet, app-free alternative to Rosebud? Compare Rosebud with The Mirror Project by GenMyo to find the right guided journaling tool.",
-    "lastReviewed": "2026-07-14"
+    "name": "Rosebud Journal Alternative (2026) | GenMyo",
+    "description": "Compare Rosebud Journal with The Mirror Project by GenMyo - WhatsApp-native guided reflection after Rosebud retired its free plan.",
+    "lastReviewed": "2026-11-03"
   };
 
   return (
     <Layout>
       <SEO
-        title="Rosebud Journal Alternative — Quiet & App-Free Reflection"
-        description="Looking for an alternative to Rosebud? Compare Rosebud with The Mirror Project by GenMyo. Learn why WhatsApp-native reflection is the quiet choice."
+        title="Rosebud Journal Alternative (2026) - GenMyo"
+        description="Looking for a Rosebud alternative after the free plan retired? Compare Rosebud Bloom pricing with The Mirror Project on WhatsApp."
         jsonSchema={rosebudSchema}
       />
 
@@ -31,16 +31,19 @@ const RosebudAlternative = () => {
             Alternative Comparison
           </p>
           <h1 className="heading-display text-foreground mb-8 animate-fade-up delay-100">
-            The App-Free Alternative to Rosebud
+            Rosebud Journal Alternative (2026)
           </h1>
-          <div className="text-sm text-muted-foreground mb-8 flex justify-center gap-4 animate-fade-up delay-150">
-            <span>Last updated: July 14, 2026</span>
+          <div className="text-sm text-muted-foreground mb-4 flex justify-center gap-4 animate-fade-up delay-150">
+            <span>Last updated: 3 Nov 2026</span>
           </div>
+          <p className="text-xs text-muted-foreground mb-8 max-w-xl animate-fade-up delay-150">
+            We make The Mirror Project. Here&apos;s when another tool is the better choice.
+          </p>
 
           {/* 2-Sentence Standalone Answer Up Top */}
           <div className="bg-cream rounded-2xl p-6 border border-border/80 text-left max-w-2xl mx-auto mb-10 animate-fade-up delay-200">
             <p className="text-body-large text-foreground font-serif leading-relaxed">
-              <strong>The best app-free alternative to Rosebud is The Mirror Project by GenMyo, which runs entirely inside WhatsApp without any downloads or subscriptions.</strong> While Rosebud offers structured desktop dashboards and habit tracker grids, GenMyo prioritizes a quiet, text-native conversational interface to eliminate setup friction and app fatigue.
+              <strong>If you want guided reflection without installing another journaling app, The Mirror Project by GenMyo runs inside WhatsApp after a short sign-up.</strong> Rosebud remains a strong choice when you want a dedicated AI journal with long-term memory dashboards - note its ongoing free plan was retired on 30 Sep 2026.
             </p>
           </div>
         </div>
@@ -81,18 +84,27 @@ const RosebudAlternative = () => {
                   <td className="p-4 md:p-6 text-muted-foreground"><Check size={18} className="inline mr-1 text-green-600" /> Required</td>
                 </tr>
                 <tr>
-                  <td className="p-4 md:p-6 font-medium text-foreground">Friction level</td>
-                  <td className="p-4 md:p-6 text-accent font-semibold">1-click to start</td>
-                  <td className="p-4 md:p-6 text-muted-foreground">Requires sign-up & tour</td>
+                  <td className="p-4 md:p-6 font-medium text-foreground">Getting started</td>
+                  <td className="p-4 md:p-6 text-accent font-semibold">~30-second web sign-up → WhatsApp</td>
+                  <td className="p-4 md:p-6 text-muted-foreground">Install app + account</td>
                 </tr>
                 <tr>
-                  <td className="p-4 md:p-6 font-medium text-foreground">Premium paywall</td>
-                  <td className="p-4 md:p-6 text-accent font-semibold">100% Free</td>
-                  <td className="p-4 md:p-6 text-muted-foreground">Limited free / $12.99 month</td>
+                  <td className="p-4 md:p-6 font-medium text-foreground">Pricing (as of 3 Nov 2026)</td>
+                  <td className="p-4 md:p-6 text-accent font-semibold">Free to start (Mirror)</td>
+                  <td className="p-4 md:p-6 text-muted-foreground">
+                    Free plan retired 30 Sep 2026; Bloom ~$12.99/mo or ~$107.99/yr
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+            Sources:{" "}
+            <a className="underline" href="https://help.rosebud.app/account/changes-to-the-free-plan" target="_blank" rel="noopener noreferrer">
+              Rosebud help - free plan changes
+            </a>
+            ; Rosebud site Bloom pricing checked 3 Nov 2026. Prices vary by region/store.
+          </p>
         </div>
       </section>
 
@@ -102,7 +114,7 @@ const RosebudAlternative = () => {
           <div>
             <h2 className="font-serif text-2xl font-semibold text-foreground mb-3">Why journal on WhatsApp instead of Rosebud?</h2>
             <p className="text-[#4A463E] leading-relaxed">
-              Friction is the single biggest reason self-reflection routines fail. Setting up Rosebud requires installing an application, configuring accounts, and responding to notifications. The Mirror Project by GenMyo utilizes WhatsApp because it is already part of your daily routine. Reflecting requires no new habits—just replying to a message.
+              Friction is the single biggest reason self-reflection routines fail. Setting up Rosebud requires installing an application, configuring accounts, and responding to notifications. The Mirror Project by GenMyo utilizes WhatsApp because it is already part of your daily routine. Reflecting requires no new habits-just replying to a message.
             </p>
           </div>
 
@@ -130,7 +142,7 @@ const RosebudAlternative = () => {
               Start your reflection →
             </Link>
             <p className="text-xs text-primary-foreground/60 mt-4 leading-relaxed">
-              Free · No app, no account, no card
+              Free · No app download · 30-second sign-up
               <br />
               Your reflections are private. <Link to="/privacy" className="underline hover:text-gold transition-colors font-medium">What we store →</Link>
             </p>
