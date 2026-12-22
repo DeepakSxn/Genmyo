@@ -112,7 +112,7 @@ const FAQ = () => {
   };
 
   return (
-    <Layout>
+    <Layout showFAQ={false}>
       <SEO
         title="GenMyo FAQ - Is It Free? Is It Private? Is It Therapy?"
         description="Straight answers about The Mirror Project: cost, privacy, data, whether AI reads your reflections, whether this replaces therapy, and how to stop at any time."

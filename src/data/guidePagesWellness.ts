@@ -544,7 +544,7 @@ const checkInQuestions: GuidePageData = {
         "Don't problem-solve on the spot. Thank people, then follow up privately if needed.",
         "For team patterns, keep check-ins anonymous and only report groups large enough that no one can be identified.",
       ],
-      links: [{ href: "/for-business", label: "Anonymous team check-ins with GenMyo for Business" }],
+      links: [{ href: "/organisations", label: "Anonymous team check-ins with GenMyo for Business" }],
     },
     {
       id: "guided-check-in",
@@ -606,7 +606,7 @@ const checkInQuestions: GuidePageData = {
     { href: "/self-reflection-questions", label: "40 self-reflection questions" },
     { href: "/how-to-start-journaling", label: "How to start journaling" },
     { href: "/burnout", label: "Signs of burnout" },
-    { href: "/for-business", label: "GenMyo for Business" },
+    { href: "/organisations", label: "GenMyo for Business" },
   ],
   closingHeading: "One honest question a day.",
 };
@@ -1156,7 +1156,7 @@ const burnout: GuidePageData = {
         "Notice effort.",
         "Run regular anonymous check-ins so problems surface early.",
       ],
-      links: [{ href: "/for-business", label: "Anonymous team check-ins with GenMyo for Business" }],
+      links: [{ href: "/organisations", label: "Anonymous team check-ins with GenMyo for Business" }],
     },
     {
       id: "guided-reflection",
@@ -1222,7 +1222,7 @@ const burnout: GuidePageData = {
     { href: "/emotional-check-in-questions", label: "Emotional check-in questions" },
     { href: "/feeling-empty", label: "Why you feel empty" },
     { href: "/stuck-in-a-job", label: "Stuck in a job" },
-    { href: "/for-business", label: "GenMyo for Business" },
+    { href: "/organisations", label: "GenMyo for Business" },
   ],
   closingHeading: "Name what's draining you. Then take one step.",
 };

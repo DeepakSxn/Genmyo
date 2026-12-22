@@ -101,7 +101,7 @@ export function BusinessPilotForm({
     if (started.current) return;
     started.current = true;
     trackFormStart("business_pilot");
-    trackGAEvent("business_form_start", { page_path: "/for-business" });
+    trackGAEvent("business_form_start", { page_path: "/organisations" });
   };
 
   const utmBlob = () => {
@@ -187,7 +187,7 @@ export function BusinessPilotForm({
 
     // Intent signal (always) - conversion only after server 200
     trackGAEvent("business_form_submit", {
-      page_path: "/for-business",
+      page_path: "/organisations",
       trust_pack: d.trustPack,
       headcount_band: d.headcount,
     });
@@ -213,13 +213,13 @@ export function BusinessPilotForm({
       }
 
       trackGAEvent("business_pilot_submit", {
-        page_path: "/for-business",
+        page_path: "/organisations",
         trust_pack: d.trustPack,
         headcount_band: d.headcount,
       });
       if (d.trustPack) {
         trackGAEvent("business_trust_pack_request", {
-          page_path: "/for-business",
+          page_path: "/organisations",
         });
       }
 

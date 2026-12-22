@@ -16,7 +16,9 @@ const ROUTE_SOURCES = {
   "/quiz": ["src/pages/Quiz.tsx"],
   "/philosophy": ["src/pages/Philosophy.tsx"],
   "/how-it-works": ["src/pages/HowItWorks.tsx"],
-  "/for-business": ["src/pages/ForBusiness.tsx"],
+  "/inner-wellness": ["src/pages/InnerWellness.tsx"],
+  "/offerings": ["src/pages/Offerings.tsx"],
+  "/organisations": ["src/pages/ForBusiness.tsx"],
   "/for-good": ["src/pages/ForGood.tsx"],
   "/alternatives/rosebud": ["src/pages/RosebudAlternative.tsx"],
   "/alternatives/stoic": ["src/pages/StoicAlternative.tsx"],
@@ -98,7 +100,9 @@ const routes = [
   "/quiz",
   "/philosophy",
   "/how-it-works",
-  "/for-business",
+  "/inner-wellness",
+  "/offerings",
+  "/organisations",
   "/for-good",
   "/alternatives/rosebud",
   "/alternatives/stoic",
@@ -200,7 +204,7 @@ function stripTemplateSeoTags(html) {
 
 function sitemapPriority(route) {
   if (route === "/") return "1.0";
-  if (["/join", "/how-it-works", "/quiz", "/for-business"].includes(route)) return "0.9";
+  if (["/join", "/how-it-works", "/inner-wellness", "/offerings", "/quiz", "/organisations"].includes(route)) return "0.9";
   if (["/guides", "/self-reflection-questions", "/alternatives"].includes(route)) return "0.85";
   if (["/overthinking", "/how-to-start-journaling", "/whatsapp-journaling", "/understand-your-emotions", "/feeling-empty", "/emotional-check-in-questions", "/feeling-lost-in-life", "/self-discovery", "/burnout"].includes(route)) return "0.85";
   if (route.startsWith("/blog/") || route.startsWith("/reflection-questions/")) return "0.7";
@@ -217,7 +221,7 @@ function sitemapPriority(route) {
 }
 
 function sitemapChangefreq(route) {
-  if (route === "/" || route === "/blog" || route === "/for-business") return "weekly";
+  if (route === "/" || route === "/blog" || route === "/organisations") return "weekly";
   return "monthly";
 }
 
@@ -256,6 +260,8 @@ function writeLlmsTxt(distDir, lastmod) {
   const core = [
     "/",
     "/how-it-works",
+    "/inner-wellness",
+    "/offerings",
     "/quiz",
     "/join",
     "/stories",
@@ -265,7 +271,7 @@ function writeLlmsTxt(distDir, lastmod) {
     "/blog",
     "/team",
     "/partners",
-    "/for-business",
+    "/organisations",
     "/for-good",
     "/faq",
     "/guides",
@@ -279,6 +285,8 @@ function writeLlmsTxt(distDir, lastmod) {
     const labels = {
       "/": "Home",
       "/how-it-works": "How it works",
+      "/inner-wellness": "Inner Wellness",
+      "/offerings": "Offerings",
       "/quiz": "Inner weather quiz",
       "/join": "Join / register",
       "/stories": "Stories",
@@ -288,7 +296,7 @@ function writeLlmsTxt(distDir, lastmod) {
       "/blog": "Blog",
       "/team": "Team",
       "/partners": "Partners",
-      "/for-business": "For business",
+      "/organisations": "Organisations",
       "/for-good": "For good",
       "/faq": "FAQ",
       "/privacy": "Privacy",

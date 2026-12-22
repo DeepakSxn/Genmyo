@@ -53,6 +53,10 @@ const FoundersStory = () => {
           <h1 className="heading-display text-foreground mb-6 animate-fade-up delay-100">
             The GenMyō Story
           </h1>
+          <p className="max-w-2xl mx-auto mb-4 animate-fade-up delay-150 text-foreground">
+            <span className="font-serif font-semibold">Gen</span>, across generations.{" "}
+            <span className="font-serif font-semibold">Myō</span>, to revive, rejuvenate, light up.
+          </p>
           <p className="text-body-large max-w-2xl mx-auto animate-fade-up delay-150 text-muted-foreground leading-relaxed italic font-serif">
             A letter from our founder, Rajit Punshi.
           </p>
@@ -173,7 +177,7 @@ const FoundersStory = () => {
                 None of this is wishful thinking. Beneath the simple conversation sits a framework we have spent years building, grounded in behavioural science and neuroscience. You never see the machinery. You are only meant to feel understood, because the brain is not fixed. It reshapes itself, at any age, through small things done often.
               </p>
               <p className="text-muted-foreground leading-relaxed mt-4">
-                What it builds in you has a name. Inner Wellness Intelligence™. Like IQ for the mind or EQ for emotions, it is the lifelong capacity to understand your inner world, steady it when life shakes it, and keep lifting it, so you can thrive in your outer one. Gen, for generations. Myō, for bringing light. Generations, renewing together.
+                What it builds in you has a name. Inner Wellness Intelligence™. Like IQ for the mind or EQ for emotions, it is the lifelong capacity to understand your inner world, steady it when life shakes it, and keep lifting it, so you can thrive in your outer one. Gen, across generations. Myō, to revive, rejuvenate, light up. Generations, renewing together.
               </p>
             </div>
 
@@ -275,7 +279,7 @@ const FoundersStory = () => {
               <img src={personaSaptajit} alt="Saptajit Banerjee" className="w-20 h-20 rounded-full object-cover object-center mb-4 border" />
               <h3 className="font-serif font-semibold text-foreground text-lg">Saptajit Banerjee</h3>
               <p className="text-xs text-accent font-medium uppercase tracking-wider mb-2 leading-snug">
-                Social Media &amp; Growth Lead
+                Founding Team: Social Media &amp; Growth
               </p>
             </div>
           </div>

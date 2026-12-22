@@ -53,7 +53,7 @@ const teamSchema = {
     {
       "@type": "Person",
       name: "Saptajit Banerjee",
-      jobTitle: "Social Media & Growth Lead",
+      jobTitle: "Founding Team: Social Media & Growth",
       worksFor: { "@type": "Organization", name: "GenMyo" },
       description:
         "Leads social media, content, and growth at GenMyo, across content, community, organic and paid campaigns, partner outreach, and B2B acquisition.",
@@ -86,6 +86,11 @@ const Team = () => {
             GenMyo is built by people who understand both the systems that shape us
             and the inner work required to navigate them.
           </p>
+          <p className="mt-6">
+            <Link to="/founders-story" className="text-sm font-medium text-accent hover:underline">
+              Read the founder’s story
+            </Link>
+          </p>
         </div>
       </section>
       {/* Rajit */}
@@ -112,6 +117,12 @@ const Team = () => {
                   <Linkedin size={16} />
                   <span>LinkedIn</span>
                 </a>
+                <blockquote className="mt-6 font-serif text-xl md:text-2xl italic leading-snug text-foreground">
+                  “I didn’t build GenMyo and then believe in it. I believed in it because I lived it first.”{" "}
+                  <Link to="/founders-story" className="not-italic font-sans text-base font-medium text-accent hover:underline">
+                    Read my story →
+                  </Link>
+                </blockquote>
               </div>
             </div>
             <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
@@ -207,6 +218,9 @@ const Team = () => {
                   <Linkedin size={16} />
                   <span>LinkedIn</span>
                 </a>
+                <blockquote className="mt-6 font-serif text-xl md:text-2xl italic leading-snug text-foreground">
+                  “I believed in GenMyo because I wanted to build something that could help people at scale.”
+                </blockquote>
               </div>
             </div>
             <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
@@ -251,6 +265,9 @@ const Team = () => {
                   <Linkedin size={16} />
                   <span>LinkedIn</span>
                 </a>
+                <blockquote className="mt-6 font-serif text-xl md:text-2xl italic leading-snug text-foreground">
+                  “I believed in GenMyo because it felt like an opportunity to build something meaningful, take ownership, and be part of something that grows beyond just a product.”
+                </blockquote>
               </div>
             </div>
             <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
@@ -281,7 +298,7 @@ const Team = () => {
               </div>
               <div>
                 <p className="text-sm font-medium tracking-widest uppercase text-accent mb-4">
-                  Social Media & Growth Lead
+                  Founding Team: Social Media & Growth
                 </p>
                 <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground mb-4">
                   Saptajit Banerjee
@@ -295,6 +312,9 @@ const Team = () => {
                   <Linkedin size={16} />
                   <span>LinkedIn</span>
                 </a>
+                <blockquote className="mt-6 font-serif text-xl md:text-2xl italic leading-snug text-foreground">
+                  “We’ve got more information than ever, and still less clarity. GenMyo plugs that gap, so I really believe in its purpose.”
+                </blockquote>
               </div>
             </div>
             <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">

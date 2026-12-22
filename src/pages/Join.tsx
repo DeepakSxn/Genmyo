@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { z } from "zod";
+import { isValid, parse } from "date-fns";
+import { isAdultDob } from "@/lib/ageFloor";
 import Layout from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { useSearchParams, Link } from "react-router-dom";
@@ -265,7 +267,14 @@ const formSchema = z.object({
     .min(1, "Email is required")
     .email("Please enter a valid email")
     .max(255, "Email is too long"),
-  dob: z.string().trim().min(1, "Date of birth is required"),
+  dob: z
+    .string()
+    .trim()
+    .min(1, "Date of birth is required")
+    .refine((value) => {
+      const parsed = parse(value, "dd/MM/yyyy", new Date());
+      return isValid(parsed) && isAdultDob(parsed, new Date());
+    }, "GenMyo is for adults 18 and over."),
   countryCode: z.string().min(1, "Select a country code"),
   whatsapp: z
     .string()
@@ -300,7 +309,7 @@ const joinSchema = {
     {
       "@type": "HowToStep",
       name: "Share your details",
-      text: "Answer a few quiet questions â€” name, email, country, date of birth, and WhatsApp.",
+      text: "Answer a few quiet questions: name, email, country, date of birth, and WhatsApp.",
     },
     {
       "@type": "HowToStep",
@@ -475,7 +484,7 @@ const Join = () => {
     const contextPayload = [
       quizFromNav || quizDone ? "Path: from_quiz" : "Path: direct_whatsapp",
       quizDone ? "Quiz completed: yes" : null,
-      isCrisisHigh ? "Crisis hold: yes â€” Mirror blocked" : null,
+      isCrisisHigh ? "Crisis hold: yes - Mirror blocked" : null,
       leadId ? `lead_id: ${leadId}` : null,
       clientId ? `ga_client_id: ${clientId}` : null,
       sessionId ? `ga_session_id: ${sessionId}` : null,
@@ -530,24 +539,6 @@ const Join = () => {
             ga_session_id: sessionId,
           }),
         });
-
-        fetch("/api/send-email", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            firstName: fullName,
-            fullName,
-            email: emailValue,
-            whatsapp: fullWhatsapp,
-            dob: dobValue,
-            country: countryValue,
-            city: cityValue,
-            context: formData.context || "",
-            crisis: true,
-          }),
-        }).catch((err) =>
-          console.error("Crisis email notification error:", err),
-        );
 
         if (!crisisResponse.ok) {
           const err = await crisisResponse.json().catch(() => ({}));

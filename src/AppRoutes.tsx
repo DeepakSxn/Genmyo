@@ -13,6 +13,8 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Privacy from "./pages/Privacy";
 import HowItWorks from "./pages/HowItWorks";
+import InnerWellness from "./pages/InnerWellness";
+import Offerings from "./pages/Offerings";
 import RosebudAlternative from "./pages/RosebudAlternative";
 import StoicAlternative from "./pages/StoicAlternative";
 import ClusterArticle from "./pages/ClusterArticle";
@@ -34,7 +36,8 @@ export const AppRoutes = () => (
     <ScrollToTop />
     <Routes>
       <Route path="/" element={<Index />} />
-      <Route path="/for-business" element={<ForBusiness />} />
+      <Route path="/organisations" element={<ForBusiness />} />
+      <Route path="/for-business" element={<Navigate to="/organisations" replace />} />
       <Route path="/for-good" element={<ForGood />} />
       <Route path="/quiz" element={<Quiz />} />
       <Route path="/linktree" element={<Linktree />} />
@@ -42,6 +45,10 @@ export const AppRoutes = () => (
       <Route path="/founders-story" element={<FoundersStory />} />
       <Route path="/philosophy" element={<Philosophy />} />
       <Route path="/how-it-works" element={<HowItWorks />} />
+      <Route path="/inner-wellness" element={<InnerWellness />} />
+      <Route path="/offerings" element={<Offerings />} />
+      <Route path="/membership" element={<Navigate to="/offerings#membership" replace />} />
+      <Route path="/resources" element={<Navigate to="/offerings#resources" replace />} />
       <Route path="/faq" element={<FAQ />} />
       {/* Demand-led guide pages (plan P5) — content in src/data/guidePages.ts */}
       {/* Hub pages (plan P4-1) — content in src/data/hubPages.ts */}

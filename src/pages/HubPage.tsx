@@ -92,14 +92,14 @@ const HubPage = ({ path }: HubPageProps) => {
         <ReadingProgress />
 
         {/* ------------------------------------------------------------ Hero */}
-        <header className="relative -mt-20 overflow-hidden bg-hero-dark text-primary-foreground">
+        <header className="relative -mt-[var(--site-nav-h)] overflow-hidden bg-hero-dark text-primary-foreground">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
             style={{ background: "radial-gradient(45% 60% at 82% 40%, hsl(var(--gold) / 0.10), transparent 70%)" }}
           />
           <div
-            className={`relative mx-auto max-w-6xl px-6 pt-28 md:px-12 ${page.answer ? "pb-32" : "pb-20"}`}
+            className={`relative mx-auto max-w-6xl px-6 pt-32 md:px-12 xl:pt-28 ${page.answer ? "pb-32" : "pb-20"}`}
           >
             <nav aria-label="Breadcrumb" className="mb-8 text-sm text-primary-foreground/55">
               <ol className="flex flex-wrap items-center gap-2">

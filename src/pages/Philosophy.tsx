@@ -39,6 +39,12 @@ const Philosophy = () => {
           <p className="text-xs text-muted-foreground max-w-xl mx-auto animate-fade-up delay-300">
             GenMyo is not therapy, not a diagnostic tool, and not a crisis service.
           </p>
+          <p className="text-sm text-muted-foreground max-w-xl mx-auto mt-6 animate-fade-up delay-300">
+            Gen means across generations. Myō means to revive, rejuvenate, light up.{" "}
+            <Link to="/founders-story" className="underline underline-offset-2 hover:text-foreground">
+              Read the founder’s story
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -177,9 +183,17 @@ const Philosophy = () => {
           <h2 className="font-serif text-4xl md:text-5xl font-medium mb-6">
             Experience It Yourself
           </h2>
+          <p className="text-xl text-primary-foreground/80 max-w-xl mx-auto mb-4">
+            Happiness is our purpose. Inner Wellness is the pathway and your journey. GenMyo is your guide.
+          </p>
           <p className="text-xl text-primary-foreground/80 max-w-xl mx-auto mb-10">
             The best way to understand what we're building is to experience
             it. Start reflecting natively inside WhatsApp today.
+          </p>
+          <p className="mb-8">
+            <Link to="/founders-story" className="underline underline-offset-2 hover:text-gold">
+              Read the founder’s story
+            </Link>
           </p>
           <div className="flex flex-col items-center">
             <Link

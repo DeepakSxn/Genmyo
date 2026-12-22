@@ -61,6 +61,19 @@ export default {
         gold: {
           DEFAULT: "hsl(var(--gold))",
           foreground: "hsl(var(--gold-foreground))",
+          lt: "hsl(var(--gold-lt))",
+          mark: "hsl(var(--gold-mark))",
+        },
+        ink: "hsl(var(--ink))",
+        body: "hsl(var(--body))",
+        clay: {
+          DEFAULT: "hsl(var(--clay))",
+          dk: "hsl(var(--clay-dk))",
+          ink: "hsl(var(--clay-ink))",
+        },
+        line: {
+          DEFAULT: "hsl(var(--line))",
+          strong: "hsl(var(--line-strong))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

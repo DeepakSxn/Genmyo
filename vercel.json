@@ -20,6 +20,21 @@
       "source": "/register",
       "destination": "/join",
       "permanent": true
+    },
+    {
+      "source": "/membership",
+      "destination": "/offerings#membership",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/offerings#resources",
+      "permanent": true
+    },
+    {
+      "source": "/for-business",
+      "destination": "/organisations",
+      "permanent": true
     }
   ],
   "rewrites": [

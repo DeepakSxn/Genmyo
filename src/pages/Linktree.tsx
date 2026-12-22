@@ -64,7 +64,7 @@ const Linktree = () => {
         jsonSchema={linktreeSchema}
       />
 
-      <section className="relative overflow-hidden -mt-20 text-primary-foreground bg-hero-dark min-h-screen flex items-center justify-center py-28 px-4 sm:px-6">
+      <section className="relative overflow-hidden -mt-[var(--site-nav-h)] text-primary-foreground bg-hero-dark min-h-screen flex items-center justify-center py-32 px-4 sm:px-6 xl:py-28">
         {/* Ambient glow */}
         <div
           className="absolute inset-0 pointer-events-none"

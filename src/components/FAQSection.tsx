@@ -61,7 +61,7 @@ export const FAQSection = () => {
 
   return (
     <>
-      <section id="faq" className="section-padding bg-background border-t border-border/20 scroll-mt-20">
+      <section id="faq" className="section-padding scroll-mt-[var(--site-nav-h)] bg-background border-t border-border/20">
         <div className="container-narrow">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <p className="text-sm font-medium tracking-widest uppercase text-accent mb-4">Support & Info</p>

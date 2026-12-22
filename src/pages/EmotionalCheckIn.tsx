@@ -78,7 +78,7 @@ const emotionalCheckInSchema = {
 
 const EmotionalCheckIn = () => {
   return (
-    <Layout>
+    <Layout showFAQ={false}>
       <SEO
         title="How to Do an Emotional Check-In - Without the Pressure | GenMyo"
         description="A daily or weekly emotional check-in helps you name what you're feeling before you react. No blank page, no app - just one guided question at a time inside WhatsApp."

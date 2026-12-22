@@ -26,6 +26,9 @@ interface CountryCodeComboboxProps {
   countries: CountryCode[];
   value: string;
   onChange: (value: string) => void;
+  /** Which country row is selected when several share a dial code. */
+  selectedCountry?: string;
+  onPick?: (row: CountryCode) => void;
   placeholder?: string;
   ariaLabel?: string;
   hasError?: boolean;
@@ -35,17 +38,22 @@ const CountryCodeCombobox = ({
   countries,
   value,
   onChange,
+  selectedCountry,
+  onPick,
   placeholder = "Country code",
   ariaLabel = "Country code",
   hasError = false,
 }: CountryCodeComboboxProps) => {
   const [open, setOpen] = useState(false);
-  const selected = countries.find(
-    (c) => c.code.trim() === value.trim() || c.code === value
-  );
+  const selected =
+    (selectedCountry
+      ? countries.find((c) => c.country === selectedCountry)
+      : undefined) ||
+    countries.find((c) => c.code.trim() === value.trim() || c.code === value);
 
-  const handleSelect = (code: string) => {
-    onChange(code.trim());
+  const handleSelect = (row: CountryCode) => {
+    onChange(row.code.trim());
+    onPick?.(row);
     setOpen(false);
   };
 
@@ -98,8 +106,8 @@ const CountryCodeCombobox = ({
                   <CommandItem
                     key={`${c.country}-${codeClean}`}
                     value={searchValue}
-                    onSelect={() => handleSelect(codeClean)}
-                    onClick={() => handleSelect(codeClean)}
+                    onSelect={() => handleSelect(c)}
+                    onClick={() => handleSelect(c)}
                     className="cursor-pointer py-2 px-2 text-xs"
                   >
                     <Check

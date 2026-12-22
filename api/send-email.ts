@@ -56,31 +56,31 @@ export default async function handler(
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; width: 140px; background: #f9f7f3;">Name</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${fullName || firstName || "N/A"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(fullName || firstName || "N/A")}</td>
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">Email</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${email || "N/A"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(email || "N/A")}</td>
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">WhatsApp</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${whatsapp || "N/A"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(whatsapp || "N/A")}</td>
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">Date of Birth</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${dob || "N/A"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(dob || "N/A")}</td>
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">Country</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${country || "N/A"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(country || "N/A")}</td>
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">City</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${city || "N/A"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(city || "N/A")}</td>
         </tr>
         <tr>
           <td style="padding: 8px 12px; border: 1px solid #e0ddd7; font-weight: 600; background: #f9f7f3;">What's on their mind</td>
-          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${context || "-"}</td>
+          <td style="padding: 8px 12px; border: 1px solid #e0ddd7;">${escapeHtml(context || "-")}</td>
         </tr>
       </table>
       <p style="font-size: 12px; color: #999; margin-top: 20px;">Sent automatically by the GenMyō registration serverless function.</p>
@@ -119,7 +119,7 @@ export default async function handler(
                 <td style="padding: 36px 40px 32px;">
 
                   <p style="margin: 0 0 20px; font-family: Georgia, serif; font-size: 21px; font-weight: 400; line-height: 1.3; color: #1C1A16;">
-                    Hi ${firstName || "there"},
+                    Hi ${escapeHtml(firstName || "there")},
                   </p>
 
                   <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.7; color: #4A463E;">

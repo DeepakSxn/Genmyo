@@ -279,7 +279,7 @@ function resolveCtaLocation(el: Element): string {
   if (path === "/") return "hero";
   if (path.startsWith("/quiz")) return "quiz_result";
   if (path.startsWith("/how-it-works")) return "how_it_works";
-  if (path.startsWith("/for-business")) return "for_business";
+  if (path.startsWith("/organisations") || path.startsWith("/for-business")) return "for_business";
   if (path.startsWith("/stories")) return "stories";
   if (path.startsWith("/founders-story")) return "founders_story";
   return "content";
