@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f5">
+<title>GenMyō | Hear yourself more clearly</title>
+<meta name="description" content="GenMyō is your guide to inner wellness, on WhatsApp. The Mirror, your 24x7 AI agent, brings you reflection cards, wellness practices, guides and your life journey's journal. Free to begin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palette read from the live genmyo.ai/join page */
+:root{
+  --paper:#faf8f5; --card:#fffdf9; --sand:#f4f0e7;
+  --ink:#1c1a16; --text:#30261d; --body:#5c564c; --muted:#847362;
+  --gold:#c2a053; --gold-lt:#e2c77d; --clay:#c99368; --clay-dk:#b0703e; --eyebrow:#a87548;
+  --line:#e9e1d4; --line2:#ddd3c2; --cream:#f6ecdd;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--text);font:400 15px/1.55 var(--sans)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:600;line-height:1.08;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.2vw,3.4rem)}
+h2{font-size:1.75rem}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.95);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font:500 1.45rem/1 var(--serif);letter-spacing:.16em;text-transform:uppercase}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.links a{color:var(--body);text-decoration:none;font-size:14px}
+.links a:hover{color:var(--ink);text-decoration:underline}
+.jump{background:var(--gold);color:var(--ink);padding:9px 20px;border:0;border-radius:99px;font-weight:600;cursor:pointer}
+
+/* intro */
+.brief{max-width:900px;margin:36px auto 28px;padding:0 24px;text-align:center}
+.brief h1{font-size:clamp(2.6rem,5.2vw,4.1rem);letter-spacing:-.015em;margin:0 0 .3em}
+.lead{font-size:18px;line-height:1.6;color:var(--body);max-width:56ch;margin:0 auto 14px}
+.meaning{font-size:14px;color:var(--body);margin:0 0 16px}
+.story{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0}
+.pill{display:inline-block;padding:9px 20px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill-gold{background:var(--gold);color:var(--ink)}
+.pill-ink{background:var(--ink);color:var(--cream)}
+.lead strong{color:var(--ink);font-weight:600}
+
+/* stage: The Mirror in the middle, offerings branch out from it */
+.stage{position:relative;max-width:1200px;width:calc(100% - 32px);margin:0 auto;background:radial-gradient(circle at 50% 38%,#f8f2e4 0,var(--sand) 62%);border-radius:32px;min-height:860px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px 60px;overflow:hidden}
+.branches{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.branch{fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;opacity:.9;stroke-dasharray:1;animation:draw 1.5s ease-out .4s both}
+.branches.static .branch{animation:none}
+.bud{fill:var(--gold)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.center{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.more{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:italic 500 1.2rem/1.2 var(--serif);color:var(--body);margin:0;z-index:1}
+
+
+.halo{position:relative;width:clamp(210px,38vh,330px);isolation:isolate}
+.halo::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:-10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(194,160,83,.34) 55%,transparent 72%);transition:transform var(--secs,4s) ease-in-out}
+.halo.breathing::before{background:radial-gradient(circle,rgba(201,147,104,.5) 60%,transparent 72%);transform:scale(.85)}
+.halo.breathing.in::before{transform:scale(1.28)}
+.mirror-hit{position:absolute;left:6%;right:6%;top:0;aspect-ratio:1;border-radius:50%;background:none;border:0;cursor:pointer}
+.buddy{width:100%}
+.buddy svg{width:100%;display:block;overflow:visible}
+.shadow{fill:#30261d;opacity:.08}
+.frame{fill:var(--gold)}
+.stem{fill:var(--eyebrow)}
+.shine{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}
+.rim{fill:none;stroke:var(--eyebrow);stroke-width:1.5;opacity:.28}
+.mark{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;opacity:.6;transform-origin:80px 76px;transition:opacity .5s,transform 1.2s}
+.mark circle{fill:var(--gold);stroke:none}
+.buddy[data-mood=listen] .mark{opacity:1}
+.buddy[data-mood=joy] .mark{opacity:1;transform:rotate(15deg)}
+.buddy[data-mood=calm] .mark{opacity:.85;transform:rotate(-15deg)}
+.tap{margin:22px 0 0;font:italic 500 1.1rem/1.2 var(--serif);color:var(--body)}
+
+
+/* the four offerings, each with a big friendly illustration */
+.node{position:absolute;z-index:1;width:clamp(200px,22vw,285px);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;text-align:center;border-radius:28px}
+.n-practice{left:3%;top:4%}
+.n-guides{left:5%;top:52%}
+.n-reflection{right:3%;top:4%}
+.n-journal{right:5%;top:52%}
+.blob{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:58% 42% 55% 45% / 50% 56% 44% 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.n-guides .blob,.n-reflection .blob{border-radius:44% 56% 46% 54% / 54% 46% 56% 44%}
+.node:hover .blob{transform:scale(1.05) rotate(-1.5deg)}
+.node[aria-pressed=true] .blob{box-shadow:0 0 0 4px var(--sand),0 0 0 7px var(--ink)}
+.node.matched:not([aria-pressed=true]) .blob{box-shadow:0 0 0 4px var(--sand),0 0 0 7px var(--clay-dk)}
+.c-practice{background:#ecd5c0} .c-guides{background:#dfd6c3} .c-reflection{background:#f1e2b8} .c-journal{background:#f0d6c6}
+.node b{font:600 clamp(1.3rem,1.9vw,1.6rem)/1.1 var(--serif);color:var(--ink)}
+.node small{font-size:13px;color:var(--body);line-height:1.3}
+.plus{position:absolute;right:8%;top:8%;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:600 19px/1 var(--sans);font-style:normal;transition:transform .3s}
+.node:hover .plus{transform:rotate(90deg)}
+
+.art{display:block;width:94%;overflow:visible;fill:none;stroke:var(--text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.art .ink{fill:var(--text)}
+.art .faint{opacity:.35}
+.art .skin{fill:#f3dcc4}
+.art .cloth{fill:#efe0cc}
+.art .cloth2{fill:#d8c9ad}
+.art .clay{fill:#d9a77f}
+.art .gold{fill:#e2c77d}
+.art .card{fill:#fffdf9}
+.art .spark{fill:var(--gold);stroke:none}
+
+/* pop-up that tells more about an offering */
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;visibility:hidden;pointer-events:none;transition:visibility 0s .4s}
+.pop.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.pop::before{content:"";position:absolute;inset:0;background:rgba(28,26,22,.38);backdrop-filter:blur(2px);opacity:0;transition:opacity .35s}
+.pop.open::before{opacity:1}
+.pop-card{position:relative;width:min(420px,100%);background:var(--card);border-radius:30px;padding:30px 26px 26px;text-align:center;box-shadow:0 30px 60px -20px rgba(28,26,22,.5);opacity:0;transform:translateY(22px) scale(.88);transition:opacity .3s,transform .5s cubic-bezier(.2,1.25,.3,1)}
+.pop.open .pop-card{opacity:1;transform:none}
+.pop-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--sand);font-size:22px;line-height:1;cursor:pointer}
+.pop-close:hover{background:var(--line2)}
+.pop-art{width:150px;margin:0 auto 12px}
+.pop-art .art{width:96%}
+.pop-card h3{font-size:1.7rem;margin-bottom:.3em}
+.pop-card p{color:var(--body);font-size:15.5px;line-height:1.55;max-width:34ch;margin:0 auto 14px}
+.pop-card .soon{display:inline-block;background:var(--sand);border:1px solid var(--line2);border-radius:99px;padding:4px 14px;font-size:13px;color:var(--text);margin-bottom:16px}
+
+/* sign-up: three steps */
+.join{max-width:520px;margin:64px auto 0;padding:0 24px;text-align:center}
+.moment{font:italic 500 1.1rem/1.2 var(--serif);color:var(--clay-dk);margin:0 0 14px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:33.33%;background:var(--gold);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.stepno{font-size:12.5px;color:var(--body);margin:8px 0 14px}
+.join h2{font-size:clamp(2rem,4vw,2.6rem);margin-bottom:.3em}
+.buddy.mini{width:128px;margin:6px auto 22px;filter:drop-shadow(0 0 22px rgba(194,160,83,.4))}
+form{width:100%;text-align:left}
+form label{display:block;font-size:13.5px;font-weight:500;color:var(--text);margin:14px 0 6px}
+form input:not([type=checkbox]),form select{width:100%;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:16px}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.hint{font-size:12.5px;color:var(--body);margin:6px 0 0}
+label.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.error{color:#9b2c1f;font-size:13.5px;min-height:1.4em;margin:10px 0 4px}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:1px solid var(--gold);border-radius:99px;padding:10px 24px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.04)}
+.btn.quiet{background:transparent;border-color:var(--line2);font-weight:500}
+.btn:disabled{opacity:.55;cursor:wait}
+.done{padding:8px 0 4px}
+.done p{font-size:16px;color:var(--body);margin-bottom:16px}
+.trust{font-size:13px;color:var(--body);margin:22px auto 0;max-width:44ch}
+.trust a{text-underline-offset:3px}
+.preview{font-size:12.5px;color:var(--body);margin:6px 0 0}
+.next{margin:26px auto 0;text-align:left;max-width:360px}
+.next h3{font:600 .9rem/1.2 var(--sans);color:var(--clay-dk);margin:0 0 8px;letter-spacing:.02em}
+.next ol{margin:0;padding-left:20px;color:var(--text);font-size:14px;line-height:1.8}
+
+.closing{max-width:1200px;width:calc(100% - 32px);margin:72px auto 32px;background:var(--ink);color:var(--cream);border-radius:28px;padding:52px 24px;text-align:center}
+.closing h2{color:var(--cream);font-size:clamp(2rem,4vw,3rem);margin:0 0 22px}
+
+@media (max-width:1020px){
+  .top{padding:10px 16px}
+  .links{display:none}
+  .brief{margin:22px auto 22px;padding:0 18px}
+  .lead{font-size:16px}
+  .stage{width:calc(100% - 20px);border-radius:30px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:22px;justify-items:center;align-content:start;padding:24px 14px 56px;min-height:0}
+  .center{grid-column:1/-1;order:1;margin-bottom:56px}
+  .node{position:static;order:2;width:100%;max-width:190px}
+  .node small{display:none}
+  .more{order:3;grid-column:1/-1;position:static;font-size:1.05rem;margin-top:8px}
+  .halo{width:220px}
+  .join{margin-top:48px;padding:0 18px}
+  .closing{margin-top:48px;padding:40px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <a class="brand" href="https://www.genmyo.ai/">
+    <img src="https://www.genmyo.ai/genmyo-orb-gold.png" alt="" width="30" height="30" onerror="this.remove()">
+    <span>GenMyō</span>
+  </a>
+  <nav class="links" aria-label="More about GenMyō">
+    <a href="https://www.genmyo.ai/how-it-works" target="_blank" rel="noopener">How it works</a>
+    <a href="https://www.genmyo.ai/privacy" target="_blank" rel="noopener">Privacy</a>
+    <a href="https://www.genmyo.ai/for-business" target="_blank" rel="noopener">For business</a>
+  </nav>
+  <button class="jump js-join" id="jump" type="button">Sign up free</button>
+</header>
+
+<section class="brief" aria-labelledby="headline">
+  <h1 id="headline">Hear yourself more clearly.</h1>
+  <p class="lead">Life moves fast. GenMyō puts The Mirror, your <strong>24x7 AI agent</strong>, by your side, so clarity, practices and guides are always <strong>one message away</strong>. Free to begin, so don't wait for a harder day.</p>
+  <p class="meaning">Gen means across generations. Myō means to revive, rejuvenate and light up.</p>
+  <p class="story">
+    <a class="pill pill-gold" href="https://www.genmyo.ai/founders-story" target="_blank" rel="noopener">Read the founder's story</a>
+    <a class="pill pill-ink" href="https://www.genmyo.ai/philosophy" target="_blank" rel="noopener">Explore our philosophy</a>
+  </p>
+</section>
+
+<main class="stage" id="stage">
+  <svg class="branches" id="branches" aria-hidden="true"></svg>
+
+  <button class="node n-practice" type="button" data-topic="practice" aria-haspopup="dialog">
+    <span class="blob c-practice">
+      <svg class="art" viewBox="0 0 160 104" aria-hidden="true"><g filter="url(#sketch)">
+        <ellipse class="gold" cx="80" cy="93" rx="56" ry="8"/>
+        <path class="cloth" d="M71 47c-8 7-10 18-9 29h36c2-11-1-22-9-29z"/>
+        <path class="clay" d="M62 75c-14 3-31 7-30 14s26 7 48-1c21 9 47 8 49 1s-16-12-31-14z"/>
+        <path class="skin" d="M80 17c8 0 13 6 12 14s-6 13-13 13-12-6-12-14 6-13 13-13z"/>
+        <path d="M68 28c-3-10 8-18 17-14 5 2 8 7 7 13-8 0-15-3-18-8-1 4-3 7-6 9z" class="ink"/>
+        <path d="M80 13c-3-6 7-9 8-3" class="ink"/>
+        <path d="M72 31q3 3 6 0M83 31q3 3 6 0M76 38q4 3 8 0"/>
+        <path d="M71 47c-8 7-10 18-9 29M89 47c8 7 11 18 9 29"/>
+        <path d="M69 51c-6 12-13 21-27 25M91 51c6 12 13 21 27 25"/>
+        <path d="M42 76q-4 3 0 6 5 1 6-3M118 76q4 3 0 6-5 1-6-3"/>
+        <path d="M62 75c-14 3-31 7-30 14s26 7 48-1c21 9 47 8 49 1s-16-12-31-14"/>
+        <path d="M62 85c12-5 25-7 38-8M98 85c-11-5-22-7-35-8"/>
+        <path class="gold" d="M30 38q-8-2-9-10 9 0 9 10zM30 38q1-9 8-11 1 8-8 11zM131 30q7-2 9-9-8 0-9 9zM131 30q0-8-7-10-1 7 7 10z"/>
+        <path class="spark" d="M22 62l2-5 2 5 5 2-5 2-2 5-2-5-5-2zM136 56l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"/>
+      </g></svg>
+      <i class="plus" aria-hidden="true">+</i>
+    </span>
+    <b>Wellness practices</b>
+    <small id="line-practice">Audio, video and breathing</small>
+  </button>
+
+  <button class="node n-guides" type="button" data-topic="guides" aria-haspopup="dialog">
+    <span class="blob c-guides">
+      <svg class="art" viewBox="0 0 160 104" aria-hidden="true"><g filter="url(#sketch)">
+        <path class="cloth" d="M28 49c-8 8-9 19-8 30l33-1c0-8-3-17-13-29z"/>
+        <path class="cloth2" d="M132 49c8 8 9 19 8 30l-33-1c0-8 3-17 13-29z"/>
+        <path class="skin" d="M35 24c7 0 12 5 11 12s-5 12-12 11-11-5-10-12 4-11 11-11z"/>
+        <path d="M24 33c-2-9 7-15 15-12 5 2 8 5 8 10-8 1-13-2-16-5-1 3-4 6-7 7z" class="ink"/>
+        <path d="M39 36q2-2 4 0M38 41q3 3 6 0"/>
+        <path d="M28 49c-8 8-9 19-8 30M40 49c5 6 6 14 6 23M33 58c5 8 12 10 21 7M20 79c10 2 24 1 33-1l3 18M24 80l-2 17M16 50c-3 15-2 28 1 31"/>
+        <path class="skin" d="M125 24c-7 0-12 5-11 12s5 12 12 11 11-5 10-12-4-11-11-11z"/>
+        <path d="M137 41c5-8 2-20-8-22-9-2-16 3-17 10 7 2 15 0 18-4 1 6 3 12 7 16z" class="ink"/>
+        <path d="M117 36q2-2 4 0M116 41q3 3 6 0"/>
+        <path d="M132 49c8 8 9 19 8 30M120 49c-5 6-6 14-6 23M127 58c-5 8-12 10-21 7M140 79c-10 2-24 1-33-1l-3 18M136 80l2 17M144 50c3 15 2 28-1 31"/>
+        <path d="M66 76c9-2 19-2 28 0M80 77v19M71 97h18"/>
+        <path class="gold" d="M74 65h11v6q-1 4-6 4t-5-4zM85 66q5 0 4 3t-4 3"/>
+        <path d="M77 60q-3-3 0-6M82 60q-3-3 0-6"/>
+        <path class="card" d="M60 20c7-5 18-3 18 4s-8 10-15 8l-7 4 2-7c-3-2-2-6 2-9zM100 33c-6-5-17-3-17 4s8 9 14 8l7 4-2-7c3-3 2-6-2-9z"/>
+        <path class="spark" d="M82 12l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"/>
+      </g></svg>
+      <i class="plus" aria-hidden="true">+</i>
+    </span>
+    <b>Guides</b>
+    <small id="line-guides">Mindfulness guides and mentors</small>
+  </button>
+
+  <button class="node n-reflection" type="button" data-topic="reflection" aria-haspopup="dialog">
+    <span class="blob c-reflection">
+      <svg class="art" viewBox="0 0 160 104" aria-hidden="true"><g filter="url(#sketch)">
+        <g transform="rotate(9 80 52)"><rect class="clay" x="52" y="12" width="62" height="80" rx="8"/></g>
+        <g transform="rotate(-6 80 52)">
+          <rect class="card" x="46" y="10" width="64" height="82" rx="8"/>
+          <circle class="gold" cx="78" cy="38" r="10"/>
+          <path d="M78 22v-5M78 54v5M62 38h-5M94 38h5M66.7 26.7l-3.5-3.5M89.3 49.3l3.5 3.5M89.3 26.7l3.5-3.5M66.7 49.3l-3.5 3.5"/>
+          <path d="M58 70q5-4 10 0t10 0t10 0t10 0M62 80q5-4 10 0t10 0t10 0"/>
+        </g>
+        <path class="spark" d="M26 24l2-6 2 6 6 2-6 2-2 6-2-6-6-2zM132 20l2-5 2 5 5 2-5 2-2 5-2-5-5-2zM128 78l2-5 2 5 5 2-5 2-2 5-2-5-5-2zM30 76l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z"/>
+      </g></svg>
+      <i class="plus" aria-hidden="true">+</i>
+    </span>
+    <b>Daily Reflection Cards</b>
+    <small>A gentle thought each day</small>
+  </button>
+
+  <button class="node n-journal" type="button" data-topic="journal" aria-haspopup="dialog">
+    <span class="blob c-journal">
+      <svg class="art" viewBox="0 0 160 104" aria-hidden="true"><g filter="url(#sketch)">
+        <path class="card" d="M20 30q30-8 58 4v52q-28-10-58-4zM82 34q28-12 58-4v52q-30-6-58 4z"/>
+        <path d="M80 34v52"/>
+        <path d="M30 46h36M30 56h36M30 66h26" class="faint"/>
+        <path d="M94 74c10-14 18 4 28-12s-6-14 6-20"/>
+        <path class="gold" d="M129 34l2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1z"/>
+        <path class="clay" d="M102 84v14l4-4 4 4V84z"/>
+        <path class="gold" d="M22 92l30-17 4 7-30 17z"/>
+        <path d="M52 75l4 7"/>
+        <path class="spark" d="M24 20l2-5 2 5 5 2-5 2-2 5-2-5-5-2zM138 70l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z"/>
+      </g></svg>
+      <i class="plus" aria-hidden="true">+</i>
+    </span>
+    <b>Your life journey's journal</b>
+    <small>Your journey, kept</small>
+  </button>
+
+  <section class="center" aria-label="The Mirror">
+    <div class="halo" id="halo">
+      <div class="buddy" id="buddy" data-mood="smile" role="img" aria-label="The Mirror">
+        <svg viewBox="0 0 160 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#efe3cc"/>
+            </linearGradient>
+          </defs>
+          <ellipse class="shadow" cx="80" cy="182" rx="46" ry="6"/>
+          <g class="body">
+            <path class="stem" d="M72 138h16l4 28H68z"/>
+            <rect class="stem" x="52" y="162" width="56" height="12" rx="6"/>
+            <circle class="frame" cx="80" cy="76" r="68"/>
+            <circle cx="80" cy="76" r="55" fill="url(#glass)"/>
+            <circle class="rim" cx="80" cy="76" r="55"/>
+            <g class="mark"><path d="M80.0 67.0L80.0 46.0M84.5 68.2L91.0 56.9M87.8 71.5L106.0 61.0M89.0 76.0L102.0 76.0M87.8 80.5L106.0 91.0M84.5 83.8L91.0 95.1M80.0 85.0L80.0 106.0M75.5 83.8L69.0 95.1M72.2 80.5L54.0 91.0M71.0 76.0L58.0 76.0M72.2 71.5L54.0 61.0M75.5 68.2L69.0 56.9"/><circle cx="80" cy="76" r="3.2"/></g>
+            <path class="shine" d="M40 58c6-14 18-23 31-26"/>
+            </g>
+        </svg>
+      </div>
+      <button class="mirror-hit" id="mirror-hit" type="button" aria-label="About The Mirror" aria-haspopup="dialog"></button>
+    </div>
+    <p class="tap">Tap The Mirror, or anything around it, to explore</p>
+  </section>
+
+  <p class="more">Everything reaches you through The Mirror, and so much more.</p>
+</main>
+
+<section class="join" id="join" aria-labelledby="join-h">
+  <p class="moment">My First Moment · about a minute</p>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="stepno" id="stepno">Step 1 of 3</p>
+  <h2 id="join-h">What should we call you?</h2>
+
+  <div class="buddy mini" data-mood="listen" role="img" aria-label="The Mirror">
+    <svg viewBox="0 0 160 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="glass2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#efe3cc"/>
+        </linearGradient>
+      </defs>
+      <ellipse class="shadow" cx="80" cy="182" rx="46" ry="6"/>
+      <g class="body">
+        <path class="stem" d="M72 138h16l4 28H68z"/>
+        <rect class="stem" x="52" y="162" width="56" height="12" rx="6"/>
+        <circle class="frame" cx="80" cy="76" r="68"/>
+        <circle cx="80" cy="76" r="55" fill="url(#glass2)"/>
+        <circle class="rim" cx="80" cy="76" r="55"/>
+        <g class="mark"><path d="M80.0 67.0L80.0 46.0M84.5 68.2L91.0 56.9M87.8 71.5L106.0 61.0M89.0 76.0L102.0 76.0M87.8 80.5L106.0 91.0M84.5 83.8L91.0 95.1M80.0 85.0L80.0 106.0M75.5 83.8L69.0 95.1M72.2 80.5L54.0 91.0M71.0 76.0L58.0 76.0M72.2 71.5L54.0 61.0M75.5 68.2L69.0 56.9"/><circle cx="80" cy="76" r="3.2"/></g>
+        <path class="shine" d="M40 58c6-14 18-23 31-26"/>
+      </g>
+    </svg>
+  </div>
+
+  <form id="joinForm" novalidate>
+    <div class="step" data-step="0">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="60">
+    </div>
+    <div class="step" data-step="1" hidden>
+      <label for="f-country">Country</label>
+      <select id="f-country" name="country"></select>
+      <label for="f-whatsapp">WhatsApp number</label>
+      <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="Include your country code">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email">
+    </div>
+    <div class="step" data-step="2" hidden>
+      <label for="f-birthDate">Date of birth</label>
+      <input id="f-birthDate" name="birthDate" type="date" autocomplete="bday">
+      <p class="hint">GenMyō is for adults, aged 18 or older.</p>
+      <label class="check" for="f-terms"><input id="f-terms" name="terms" type="checkbox"><span>I am 18 or older and I agree to the <a href="https://www.genmyo.ai/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://www.genmyo.ai/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    </div>
+    <p class="error" id="joinError" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn quiet" id="back">Cancel</button>
+      <button type="submit" class="btn" id="next">Continue</button>
+    </div>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <p id="doneText"></p>
+    <a class="btn" id="doneLink" target="_blank" rel="noopener" hidden></a>
+  </div>
+
+  <p class="trust" id="trust">AI-guided reflection, not medical or crisis care. Free to begin. <a href="https://www.genmyo.ai/crisis" target="_blank" rel="noopener">In crisis? Get help here.</a></p>
+  <p class="preview" id="previewNote"></p>
+
+  <div class="next">
+    <h3>What happens next</h3>
+    <ol>
+      <li>Share a few details here</li>
+      <li>Open WhatsApp</li>
+      <li>Say hi. The Mirror begins your first reflection</li>
+    </ol>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-h">
+  <h2 id="closing-h">Begin your journey now</h2>
+  <button class="btn js-join" type="button">Sign up free</button>
+</section>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+  <div class="pop-card">
+    <button class="pop-close" id="pop-close" type="button" aria-label="Close">×</button>
+    <div class="blob pop-art" id="pop-art" hidden></div>
+    <h3 id="pop-title"></h3>
+    <p id="pop-text"></p>
+    <p class="soon" id="pop-soon" hidden></p>
+    <button class="btn" id="pop-cta" type="button"></button>
+  </div>
+</div>
+
+<script>
+// Connect the page to the real product here.
+// While signupEndpoint is empty the page runs in PREVIEW mode: nothing is sent or saved.
+window.GENMYO_CONFIG = {
+  signupEndpoint: "",          // URL that accepts a JSON POST of the signup fields
+  whatsappNumber: "",          // digits only, with country code
+  whatsappMessage: "Hello",
+  liveJoinUrl: "https://www.genmyo.ai/join",
+  signInUrl: ""                // real sign-in page; falls back to liveJoinUrl until set
+};
+
+</script>
+<script>
+(() => {
+  const CFG = window.GENMYO_CONFIG || {};
+  const PREVIEW = !CFG.signupEndpoint;
+  const calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+  /* What each offering says in its pop-up, and what "Try it" does */
+  const OFFERINGS = {
+    mirror: { title: "The Mirror", text: "Your 24x7 AI agent and your point of contact. Cards, journal, practices and guides all reach you through The Mirror.", soon: "My GenMyō dashboard: coming soon" },
+    practice: { title: "Wellness practices", text: "Audio, video and breathing practices that meet your mood or need. Ask The Mirror any time, 24x7." },
+    guides: { title: "Guides", text: "Mindfulness guides for meditation, sleep, anxiety and stress, and mentors for life and career. The Mirror connects you when you want." },
+    reflection: { title: "Daily Reflection Cards", text: "A gentle home truth to try on, every day. Reflections come to you once you sign up." },
+    journal: { title: "Your life journey's journal", text: "A place to keep your journey as it unfolds, always reachable through The Mirror." }
+  };
+  const COUNTRIES = [["India", "91"], ["Singapore", "65"], ["United States", "1"], ["United Kingdom", "44"], ["United Arab Emirates", "971"], ["Australia", "61"], ["Canada", "1"], ["Other", ""]];
+  const isAdult = (iso) => {
+    const d = new Date(iso + "T00:00:00"), limit = new Date();
+    limit.setFullYear(limit.getFullYear() - 18);
+    return d.getFullYear() > 1900 && d <= limit;
+  };
+
+  const buddy = $("buddy");
+  let finished = false;
+  const mood = (m) => { buddy.dataset.mood = m; };
+
+  /* ---------- Pop-up for each offering ---------- */
+  let popFrom = null;
+  function openPop(key, from) {
+    const o = OFFERINGS[key], blob = from.querySelector(".blob");
+    popFrom = from; mood("listen");
+    $("pop-title").textContent = o.title;
+    $("pop-text").textContent = o.text;
+    $("pop-soon").hidden = !o.soon; $("pop-soon").textContent = o.soon || "";
+    $("pop-cta").textContent = "Begin your journey";
+    const art = $("pop-art");
+    art.hidden = !blob;
+    if (blob) { art.className = "blob pop-art " + [...blob.classList].find((c) => c.startsWith("c-")); art.innerHTML = blob.querySelector("svg").outerHTML; }
+    $("pop").classList.add("open");
+    $("pop-close").focus({ preventScroll: true });
+  }
+  function closePop(restoreFocus = true) {
+    $("pop").classList.remove("open"); mood("smile");
+    if (restoreFocus && popFrom) popFrom.focus({ preventScroll: true });
+  }
+  $("pop-close").addEventListener("click", () => closePop());
+  $("pop").addEventListener("click", (e) => { if (e.target === $("pop")) closePop(); });
+  $("pop-cta").addEventListener("click", () => { closePop(false); goJoin(); });
+  document.addEventListener("keydown", (e) => {
+    if (!$("pop").classList.contains("open")) return;
+    if (e.key === "Escape") closePop();
+    if (e.key === "Tab") {
+      const f = [$("pop-close"), $("pop-cta")];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  document.querySelectorAll(".node").forEach((n) => n.addEventListener("click", () => openPop(n.dataset.topic, n)));
+  $("mirror-hit").addEventListener("click", (e) => openPop("mirror", e.currentTarget));
+
+  /* ---------- Branches: lines that grow out of The Mirror to each offering ---------- */
+  let drawn = false;
+  function drawBranches() {
+    const svg = $("branches"), st = $("stage").getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${st.width} ${st.height}`);
+    const b = $("buddy").getBoundingClientRect(), cb = document.querySelector(".center").getBoundingClientRect();
+    const cx = b.left - st.left + b.width / 2, cy = b.top - st.top + b.height * 0.4, r = b.width * 0.46;
+    const mobile = matchMedia("(max-width:1020px)").matches;
+    let out = "";
+    document.querySelectorAll(".node").forEach((n) => {
+      const k = n.querySelector(".blob").getBoundingClientRect();
+      const nx = k.left - st.left + k.width / 2, ny = k.top - st.top + k.height / 2, nr = k.width / 2;
+      let d, ex, ey;
+      if (mobile) {
+        const sx = cx, sy = cb.bottom - st.top + 6; ex = nx; ey = k.top - st.top - 4;
+        const my = (sy + ey) / 2;
+        d = `M${sx} ${sy}C${sx} ${my} ${ex} ${my} ${ex} ${ey}`;
+      } else {
+        const dx = nx - cx, dy = ny - cy, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        const sx = cx + ux * (r + 8), sy = cy + uy * (r + 8);
+        ex = nx - ux * (nr * 0.82); ey = ny - uy * (nr * 0.82);
+        const mx = (sx + ex) / 2 - uy * L * 0.14, my = (sy + ey) / 2 + ux * L * 0.14;
+        d = `M${sx} ${sy}Q${mx} ${my} ${ex} ${ey}`;
+      }
+      out += `<path class="branch" pathLength="1" d="${d}"/><circle class="bud" cx="${ex}" cy="${ey}" r="6"/>`;
+    });
+    svg.innerHTML = out;
+    svg.classList.toggle("static", drawn);
+    drawn = true;
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(() => drawBranches()).observe($("stage"));
+  window.addEventListener("resize", drawBranches);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawBranches);
+
+  /* ---------- Sign-up: three steps ---------- */
+  const form = $("joinForm"), stepEls = [...form.querySelectorAll(".step")];
+  const HEADS = ["What should we call you?", "How can we reach you?", "One last thing"];
+  const f = (id) => $("f-" + id);
+  let cur = 0;
+  f("country").append(el("option", { value: "", textContent: "Choose a country" }), ...COUNTRIES.map(([n]) => el("option", { value: n, textContent: n })));
+  const lastCode = () => (COUNTRIES.find((x) => x[0] === f("country").value) || [])[1];
+  let prefilled = "";
+  f("country").addEventListener("change", () => {
+    const code = lastCode(), w = f("whatsapp"), v = w.value.trim();
+    if (code && (!v || v === prefilled.trim())) { prefilled = `+${code} `; w.value = prefilled; }
+  });
+
+  const CHECKS = [
+    () => f("name").value.trim() ? null : [f("name"), "Please type a name or nickname to continue."],
+    () => {
+      if (!f("country").value) return [f("country"), "Please choose a country."];
+      const w = f("whatsapp").value.trim(), digits = w.replace(/\D/g, "");
+      if (!/^\+?[\d\s\-()]+$/.test(w) || digits.length < 8 || digits.length > 15) return [f("whatsapp"), "Please enter the full number, with country code."];
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f("email").value.trim())) return [f("email"), "Please enter an email like name@example.com."];
+      return null;
+    },
+    () => {
+      const v = f("birthDate").value;
+      if (!v) return [f("birthDate"), "Please choose your date of birth."];
+      if (!isAdult(v)) return [f("birthDate"), "GenMyō is for adults, so you will need to be 18 or older."];
+      if (!f("terms").checked) return [f("terms"), "Please tick the box to agree before continuing."];
+      return null;
+    }
+  ];
+
+  function showStep(n) {
+    cur = n;
+    stepEls.forEach((s, i) => (s.hidden = i !== n));
+    $("join-h").textContent = HEADS[n];
+    $("stepno").textContent = `Step ${n + 1} of ${stepEls.length}`;
+    $("bar").style.width = ((n + 1) / stepEls.length) * 100 + "%";
+    $("back").textContent = n ? "Back" : "Cancel";
+    $("next").textContent = n === stepEls.length - 1 ? "Create my Mirror" : "Continue";
+    $("joinError").textContent = "";
+  }
+  const focusStep = () => { const c = stepEls[cur].querySelector("input,select"); c && c.focus({ preventScroll: true }); };
+
+  $("back").addEventListener("click", () => {
+    if (cur === 0) { $("stage").scrollIntoView(); return; }
+    showStep(cur - 1); focusStep();
+  });
+  form.addEventListener("input", () => ($("joinError").textContent = ""));
+  form.addEventListener("change", () => ($("joinError").textContent = ""));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const problem = CHECKS[cur]();
+    if (problem) { $("joinError").textContent = problem[1]; problem[0].focus(); return; }
+    if (cur < stepEls.length - 1) { showStep(cur + 1); focusStep(); return; }
+    const data = {
+      name: f("name").value.trim(), country: f("country").value, whatsapp: f("whatsapp").value.trim(),
+      email: f("email").value.trim(), birthDate: f("birthDate").value,
+      reflection: "", terms: f("terms").checked
+    };
+    if (!PREVIEW) {
+      const next = $("next"); next.disabled = true; next.textContent = "Creating…";
+      try {
+        const res = await fetch(CFG.signupEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(res.status);
+      } catch {
+        $("joinError").textContent = "We couldn't create your account. Check your connection and try again.";
+        next.disabled = false; next.textContent = "Create my Mirror"; return;
+      }
+    }
+    finished = true; finish(data.name);
+  });
+
+  function finish(name) {
+    const live = !PREVIEW && CFG.whatsappNumber;
+    form.hidden = true; $("done").hidden = false; $("stepno").hidden = true;
+    $("bar").style.width = "100%";
+    $("join-h").textContent = PREVIEW ? `That's the whole sign-up, ${name}.` : `You're in, ${name}.`;
+    $("doneText").textContent = PREVIEW
+      ? "This preview did not create an account. To join for real, please use the GenMyō sign-up page."
+      : live ? "Open WhatsApp and say hi. The Mirror will begin your first reflection." : "Your details are saved. Watch WhatsApp for your first message.";
+    const link = $("doneLink");
+    link.hidden = !(PREVIEW || live);
+    if (PREVIEW || live) {
+      link.href = PREVIEW ? CFG.liveJoinUrl : `https://wa.me/${CFG.whatsappNumber}?text=${encodeURIComponent(CFG.whatsappMessage)}`;
+      link.textContent = PREVIEW ? "Go to genmyo.ai/join" : "Open WhatsApp";
+    }
+    $("previewNote").textContent = "";
+    if (!link.hidden) link.focus({ preventScroll: true });
+  }
+  $("previewNote").textContent = PREVIEW ? "This is a preview, so nothing you type is sent or saved." : "";
+
+  function goJoin() {
+    $("join").scrollIntoView();
+    if (!finished) focusStep();
+  }
+  document.querySelectorAll(".js-join").forEach((b) => b.addEventListener("click", goJoin));
+
+  showStep(0);
+})();
+
+</script>
+</body>
+</html>

@@ -147,6 +147,12 @@
       ]
     },
     {
+      "source": "/landing",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/linktree",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }

@@ -10,6 +10,7 @@ const SITE_URL = "https://www.genmyo.ai";
 /** Route → primary source files used for sitemap lastmod (git commit date). */
 const ROUTE_SOURCES = {
   "/": ["src/pages/Index.tsx"],
+  "/landing": ["src/pages/Landing.tsx"],
   "/linktree": ["src/pages/Linktree.tsx"],
   "/stories": ["src/pages/Stories.tsx"],
   "/founders-story": ["src/pages/FoundersStory.tsx"],
@@ -94,6 +95,7 @@ function lastmodForRoute(route, fallback) {
 // Routes to pre-render (also drives sitemap + llms.txt generation)
 const routes = [
   "/",
+  "/landing",
   "/linktree",
   "/stories",
   "/founders-story",
@@ -188,7 +190,7 @@ const routes = [
 
 /** Routes that must stay reachable but should not be indexed or listed in sitemap. */
 // /burnout: health-adjacent guide awaiting qualified review (needsReview in guidePagesWellness.ts). Remove after sign-off.
-const NOINDEX_ROUTES = new Set(["/crisis", "/linktree", "/burnout"]);
+const NOINDEX_ROUTES = new Set(["/crisis", "/linktree", "/burnout", "/landing"]);
 
 function stripTemplateSeoTags(html) {
   // Remove homepage template tags so Helmet's per-route tags are the only ones.

@@ -30,12 +30,14 @@ import ForBusiness from "./pages/ForBusiness";
 import ForGood from "./pages/ForGood";
 import GuidePage from "./pages/GuidePage";
 import HubPage from "./pages/HubPage";
+import Landing from "./pages/Landing";
 
 export const AppRoutes = () => (
   <>
     <ScrollToTop />
     <Routes>
       <Route path="/" element={<Index />} />
+      <Route path="/landing" element={<Landing />} />
       <Route path="/organisations" element={<ForBusiness />} />
       <Route path="/for-business" element={<Navigate to="/organisations" replace />} />
       <Route path="/for-good" element={<ForGood />} />
